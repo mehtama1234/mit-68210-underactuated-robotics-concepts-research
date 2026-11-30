@@ -1,0 +1,10 @@
+{
+  "title": "MIT 6.8210: Underactuated Robotics",
+  "short_title": "MIT 6.8210 (Underactuated Robotics)",
+  "institution": "MIT CSAIL",
+  "term": "Russ Tedrake (Updated 2026)",
+  "official_url": "https://underactuated.csail.mit.edu/",
+  "hero_question": "How do humans, birds, and agile robots move dynamically when they have fewer motors than degrees of freedom?",
+  "hero_answer": "Instead of fighting gravity with brute torque, underactuated controllers pump energy into natural dynamics, certify stability with Lyapunov bowls, and plan trajectories around physical limits.",
+  "source_count": 1
+}

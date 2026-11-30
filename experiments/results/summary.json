@@ -1,0 +1,91 @@
+{
+  "experiments": [
+    {
+      "id": "energy_shaping_swingup",
+      "title": "Experiment 1: Torque-Limited Pendulum (u_max = 31% of Gravity) Static vs Energy Pump",
+      "limit": "boundary_constraint",
+      "finding": "Constant max torque stalls at height 0.16 m (out of 2.00 m upright), while energy-shaping pumping reaches 1.99 m (full upright top!).",
+      "chart_title": "Max Height Reached (m, upright top = 2.00 m) With Weak Motor",
+      "bars": [
+        {
+          "label": "Brute-force constant torque",
+          "value": 0.16,
+          "display": "0.16 m (stalled)",
+          "highlight": false
+        },
+        {
+          "label": "Energy-shaping swing-up",
+          "value": 1.99,
+          "display": "1.99 m (reaches top!)",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "lyapunov_decay",
+      "title": "Experiment 2: Lyapunov Bowl V(x) Decreases Monotonically Along Motion",
+      "limit": "sample_support",
+      "finding": "Starting from x=2.0 (V=2.00), Lyapunov energy shrinks monotonically to 1.56 (1s), 0.35 (2.5s), and 0.25 (4s), proving convergence.",
+      "chart_title": "Lyapunov Energy V(x) Over Time (strictly non-increasing)",
+      "bars": [
+        {
+          "label": "t = 0.0 s",
+          "value": 2.0,
+          "display": "V = 2.000",
+          "highlight": false
+        },
+        {
+          "label": "t = 1.0 s",
+          "value": 1.561,
+          "display": "V = 1.561",
+          "highlight": false
+        },
+        {
+          "label": "t = 2.5 s",
+          "value": 0.348,
+          "display": "V = 0.348",
+          "highlight": false
+        },
+        {
+          "label": "t = 4.0 s",
+          "value": 0.249,
+          "display": "V = 0.249",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "curse_of_dimensionality",
+      "title": "Experiment 3: Grid Size Explodes From 400 Cells (2D) to 10^15.6 Cells (12D)",
+      "limit": "boundary_constraint",
+      "finding": "At just 20 grid points per axis, a 2D pendulum needs 400 cells while a 12D quadrotor needs 4.1 x 10^15 cells\u2014making dense global grid DP impossible.",
+      "chart_title": "Log10 of Dense Grid Cells (k=20 per axis)",
+      "bars": [
+        {
+          "label": "2D Pendulum",
+          "value": 2.6,
+          "display": "10^2.6 cells",
+          "highlight": false
+        },
+        {
+          "label": "4D Cart-Pole",
+          "value": 5.2,
+          "display": "10^5.2 cells",
+          "highlight": false
+        },
+        {
+          "label": "6D Quadrotor planar",
+          "value": 7.81,
+          "display": "10^7.8 cells",
+          "highlight": false
+        },
+        {
+          "label": "12D 3D Quadrotor",
+          "value": 15.61,
+          "display": "10^15.6 cells",
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Pumping Natural Momentum Swings Up a Weak-Motor Pendulum Gravity Alone Blocks — MIT 6.8210 (Underactuated Robotics)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.8210 (Underactuated Robotics)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit68210-energy-shaping · boundary_constraint</div>
+      <h1>Why Pumping Natural Momentum Swings Up a Weak-Motor Pendulum Gravity Alone Blocks</h1>
+      <p class="sd-lead">How can a weak motor lift a heavy pendulum all the way upside down when it cannot even hold the weight sideways?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> weak, pump, swing, energy, top</p>
+        <p>A weak motor pushing steadily in one direction stalls halfway up against gravity. Instead, push gently along the motion on each pass to pump extra energy into the swing until total energy matches the top. Once the pendulum coasts near the top, a gentle balance rule catches and holds it upright.</p>
+        <p><strong>What flips the answer:</strong> If the motor is already stronger than gravity, it can simply hoist the arm straight up in one direct move without pumping.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Energy-shaping control adds torque in the direction of velocity whenever total mechanical energy is below the upright target, then hands off to a local balancing controller near the top.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Pumping small bursts of energy across several swings accumulates enough kinetic energy to reach the upright peak even when the motor is far too weak to lift the arm statically.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>Actuator torque limits make direct brute-force lifting physically impossible, forcing controllers to cooperate with natural gravity and inertia.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Pumping your legs on a playground swing in rhythm with gravity to climb higher than your legs could ever push you from a dead stop.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If you apply constant maximum torque in one fixed direction when motor strength is half of gravity, the pendulum stalls partway up and never reaches the top.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Rocking a car stuck in a snow rut back and forth in rhythm so momentum carries it over the lip.</p>
+        <p><strong>What the analogy does not preserve:</strong> Car tires rely on nonlinear snow friction, whereas an energy-shaping pendulum controller uses an exact closed-form mechanical energy formula to stop pumping right at the upright level.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A small acrobatic drone with limited thrust must flip through a narrow gap. Why does diving briefly to build speed before pitching up succeed when brute-force hovering upward fails?</p>
+        <p><strong>Same mechanism:</strong> Trading potential/kinetic energy along natural dynamics overcomes instantaneous actuator torque limits.</p>
+        <p><strong>Strong answer:</strong> Explains actuator torque limits, energy pumping along natural dynamics, and handing off to a local stabilizer near the upright equilibrium.</p>
+        <p><strong>Partial answer:</strong> Says swinging builds momentum without mentioning energy targeting and local top stabilization.</p>
+        <p><strong>Misconception:</strong> Thinks stronger feedback gains on a naive position error will lift a torque-limited pendulum straight up.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Underactuated system</strong></td><td>A mechanical system that cannot instantaneously accelerate in every direction due to fewer actuators or torque limits.</td></tr><tr><td><strong>Energy-shaping control</strong></td><td>Pumping or bleeding mechanical energy until the system enters the capture basin of a local upright stabilizer.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-underactuated-toc.html</code> (SHA-256: <code>1079c237088e43b9...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers torque-limited swing-up from MIT 6.8210; exact friction damping requires matching the energy pump above friction losses.</p>
+        <ul><li><code>raw-material/sources/mit-underactuated-toc.html: Acrobot, Cart-Pole, and Swing-up Energy Shaping</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.8210: Underactuated Robotics</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

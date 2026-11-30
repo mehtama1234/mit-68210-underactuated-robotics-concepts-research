@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:mit68210-curse-of-dimensionality",
+  "title": "Why Grid-Based Exact Optimal Control Hits an Exponential Wall Past Four Dimensions",
+  "kind": "course_lecture",
+  "provenance": {
+    "source": "raw-material/sources/mit-underactuated-toc.html",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "1079c237088e43b94fa75d31f4cb71a6eb65d1027718bfcfea813ff005791985"
+  },
+  "why_ladder": {
+    "what_changed": "Hamilton-Jacobi-Bellman (HJB) dynamic programming solves global optimal control exactly on a discretized state grid, revealing why high-dimensional robots must switch to local trajectory optimization or function approximation.",
+    "why_it_helps": "Understanding that a 50-point grid per axis grows as 50^d explains exactly why global tabular DP works miraculously for a 2D pendulum (2,500 cells) yet exceeds the atoms in the universe for a 12D drone.",
+    "why_that_matters": "State-space volume grows exponentially with degrees of freedom, imposing an absolute computational wall on global grid enumeration.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Checking 10 positions along a 1-meter string takes 10 checks; checking every 10 cm inside a 10-dimensional room takes ten billion checks.",
+    "disproof_test": "If a 12-joint system decouples into six completely independent 2-joint subsystems, each 2D grid stays tiny and avoids the 12D product explosion."
+  },
+  "mml": {
+    "question_and_purpose": "Why can we compute the exact globally best policy for a simple pendulum in two seconds, yet never do the same grid calculation for a walking humanoid?",
+    "everyday_words": [
+      "grid",
+      "axes",
+      "joint",
+      "wall",
+      "fast"
+    ],
+    "layer_1_plain_answer": "A simple pendulum only has two numbers to track—angle and speed—so a 50-by-50 grid has just 2,500 squares and solves fast. Every extra joint adds two new axes and multiplies the grid size by 2,500 again. By six joints, the grid hits an impossible wall larger than all memory on Earth, forcing local or approximate methods.",
+    "answer_changing_condition": "If a big robot splits into completely separate independent limbs that never affect each other, small grids still work for each limb alone.",
+    "familiar_situation": "Guessing a 2-digit bike lock (100 tries) versus guessing a 12-digit vault code (one trillion tries).",
+    "what_analogy_does_not_preserve": "Physical robot dynamics are smooth and structured, which is why local trajectory optimization, LQR, and neural value approximations can still succeed where blind grids fail.",
+    "transfer": {
+      "unfamiliar_puzzle": "An engineer uses exact grid value iteration on a 2-state battery controller and tries to extend the same grid code to a 10-state microgrid. Why does RAM overflow instantly?",
+      "same_mechanism_note": "Exponential growth k^d in grid cells makes tabular dynamic programming intractable beyond ~4–5 continuous dimensions."
+    },
+    "rubric": {
+      "strong": "Computes k^d exponential grid growth and recommends switching to MPC, trajectory optimization, LQR, or approximate RL for the 10-state microgrid.",
+      "partial": "Says 10 states is too many for a grid without quantifying exponential growth or naming scalable alternatives.",
+      "misconception": "Thinks a faster GPU cluster can run exact dense 10D grid value iteration."
+    },
+    "precise_terms": [
+      {
+        "term": "Curse of dimensionality",
+        "plain_meaning": "Exponential k^d growth in grid cells as continuous state dimensions d increase."
+      },
+      {
+        "term": "Hamilton-Jacobi-Bellman (HJB) equation",
+        "plain_meaning": "The continuous-time global optimality condition solvable by grids in low dimensions and approximated in high dimensions."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/mit-underactuated-toc.html: Dynamic Programming and Curse of Dimensionality"
+      ],
+      "evidence_boundaries": "Covers grid-based HJB scaling from MIT 6.8210.",
+      "verification_script": "none"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

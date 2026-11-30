@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why a Downhill Energy Bowl Certifies Safety Without Simulating Every Possible Trajectory — MIT 6.8210 (Underactuated Robotics)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.8210 (Underactuated Robotics)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit68210-lyapunov-certificates · sample_support</div>
+      <h1>Why a Downhill Energy Bowl Certifies Safety Without Simulating Every Possible Trajectory</h1>
+      <p class="sd-lead">How can an engineer prove a drone stabilizer will recover from any gust up to 20 mph without running infinite test flights?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> bowl, rim, inside, downhill, proof</p>
+        <p>Running a thousand test flights still leaves untested gaps where a gust could flip the drone. Instead, construct a virtual energy bowl around the steady state and check that the motion points strictly downhill at every spot inside the rim. Since nothing can roll uphill across the rim, every start inside the bowl has a complete proof of safe recovery.</p>
+        <p><strong>What flips the answer:</strong> If a gust pushes the drone past the bowl&#x27;s outer rim where motor limits saturate, the downhill guarantee no longer holds.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Lyapunov analysis searches for an abstract positive bowl function V(x) whose time derivative is strictly negative everywhere inside a region around the target state.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>If every state inside the bowl strictly loses V(x) over time, no trajectory starting inside that bowl can ever escape, proving stability for infinitely many initial states at once.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (sample_support)</div><p>Testing 10,000 random simulations can still miss one fatal corner; a Lyapunov bowl provides a formal mathematical guarantee across an entire continuous region.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Knowing a marble placed anywhere inside a greased funnel must reach the drain because every single spot on the funnel wall slopes strictly downward—without rolling a million test marbles.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>Find even one point inside the claimed safe region where the system moves uphill in V(x), and the safety certificate is immediately invalidated.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Proving water in a bathtub will reach the drain by checking that the floor slopes downward everywhere toward the drain.</p>
+        <p><strong>What the analogy does not preserve:</strong> A bathtub slopes downward in physical height, whereas a control Lyapunov bowl is a mathematical function of both position and velocity that often requires convex optimization to find.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A power-grid inverter passes 500 Monte Carlo fault simulations, yet regulators demand a formal guarantee that voltage returns to normal for all initial phase errors up to 15 degrees. What tool certifies all states inside 15 degrees at once?</p>
+        <p><strong>Same mechanism:</strong> Certifying a negative-derivative Lyapunov level set (region of attraction) proves convergence for every state inside the set simultaneously.</p>
+        <p><strong>Strong answer:</strong> Constructs a Lyapunov energy bowl whose derivative is strictly negative inside the 15-degree level set, certifying the entire continuous region without exhaustive simulation.</p>
+        <p><strong>Partial answer:</strong> Suggests running more dense grid simulations without offering a formal bowl-slope certificate.</p>
+        <p><strong>Misconception:</strong> Thinks local linear stability at zero automatically guarantees recovery from large disturbances.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Lyapunov function V(x)</strong></td><td>A generalized positive bowl function that strictly shrinks along system motion to prove stability.</td></tr><tr><td><strong>Region of attraction (ROA)</strong></td><td>The certified safe rim of initial states guaranteed to converge back to the target equilibrium.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-underactuated-toc.html</code> (SHA-256: <code>1079c237088e43b9...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers continuous-time Lyapunov certificates from MIT 6.8210; model mismatch between equations and real hardware can shrink the true ROA.</p>
+        <ul><li><code>raw-material/sources/mit-underactuated-toc.html: Lyapunov Analysis and Sums-of-Squares Verification</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.8210: Underactuated Robotics</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Grid-Based Exact Optimal Control Hits an Exponential Wall Past Four Dimensions — MIT 6.8210 (Underactuated Robotics)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.8210 (Underactuated Robotics)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit68210-curse-of-dimensionality · boundary_constraint</div>
+      <h1>Why Grid-Based Exact Optimal Control Hits an Exponential Wall Past Four Dimensions</h1>
+      <p class="sd-lead">Why can we compute the exact globally best policy for a simple pendulum in two seconds, yet never do the same grid calculation for a walking humanoid?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> grid, axes, joint, wall, fast</p>
+        <p>A simple pendulum only has two numbers to track—angle and speed—so a 50-by-50 grid has just 2,500 squares and solves fast. Every extra joint adds two new axes and multiplies the grid size by 2,500 again. By six joints, the grid hits an impossible wall larger than all memory on Earth, forcing local or approximate methods.</p>
+        <p><strong>What flips the answer:</strong> If a big robot splits into completely separate independent limbs that never affect each other, small grids still work for each limb alone.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Hamilton-Jacobi-Bellman (HJB) dynamic programming solves global optimal control exactly on a discretized state grid, revealing why high-dimensional robots must switch to local trajectory optimization or function approximation.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Understanding that a 50-point grid per axis grows as 50^d explains exactly why global tabular DP works miraculously for a 2D pendulum (2,500 cells) yet exceeds the atoms in the universe for a 12D drone.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>State-space volume grows exponentially with degrees of freedom, imposing an absolute computational wall on global grid enumeration.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Checking 10 positions along a 1-meter string takes 10 checks; checking every 10 cm inside a 10-dimensional room takes ten billion checks.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If a 12-joint system decouples into six completely independent 2-joint subsystems, each 2D grid stays tiny and avoids the 12D product explosion.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Guessing a 2-digit bike lock (100 tries) versus guessing a 12-digit vault code (one trillion tries).</p>
+        <p><strong>What the analogy does not preserve:</strong> Physical robot dynamics are smooth and structured, which is why local trajectory optimization, LQR, and neural value approximations can still succeed where blind grids fail.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> An engineer uses exact grid value iteration on a 2-state battery controller and tries to extend the same grid code to a 10-state microgrid. Why does RAM overflow instantly?</p>
+        <p><strong>Same mechanism:</strong> Exponential growth k^d in grid cells makes tabular dynamic programming intractable beyond ~4–5 continuous dimensions.</p>
+        <p><strong>Strong answer:</strong> Computes k^d exponential grid growth and recommends switching to MPC, trajectory optimization, LQR, or approximate RL for the 10-state microgrid.</p>
+        <p><strong>Partial answer:</strong> Says 10 states is too many for a grid without quantifying exponential growth or naming scalable alternatives.</p>
+        <p><strong>Misconception:</strong> Thinks a faster GPU cluster can run exact dense 10D grid value iteration.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Curse of dimensionality</strong></td><td>Exponential k^d growth in grid cells as continuous state dimensions d increase.</td></tr><tr><td><strong>Hamilton-Jacobi-Bellman (HJB) equation</strong></td><td>The continuous-time global optimality condition solvable by grids in low dimensions and approximated in high dimensions.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-underactuated-toc.html</code> (SHA-256: <code>1079c237088e43b9...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers grid-based HJB scaling from MIT 6.8210.</p>
+        <ul><li><code>raw-material/sources/mit-underactuated-toc.html: Dynamic Programming and Curse of Dimensionality</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.8210: Underactuated Robotics</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

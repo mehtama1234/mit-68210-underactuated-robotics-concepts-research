@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Local Linearization Turns Nonlinear Balancing Into One Optimal Feedback Gain — MIT 6.8210 (Underactuated Robotics)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.8210 (Underactuated Robotics)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit68210-lqr-balancing · feedback_or_delay</div>
+      <h1>Why Local Linearization Turns Nonlinear Balancing Into One Optimal Feedback Gain</h1>
+      <p class="sd-lead">How can a robot balance a ten-joint upright body automatically without an engineer hand-tuning dozens of fighting knobs?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> tilt, small, cost, effort, balance</p>
+        <p>For any small tilt near upright, curved robot physics acts almost like a clean straight-line rule. Writing down a simple cost that weighs tilt error against motor effort lets one exact equation compute the best coupled balance rule for every joint at once. No manual knob guessing is needed.</p>
+        <p><strong>What flips the answer:</strong> Once a tilt grows large, the straight-line approximation stops matching the real curved physics and nonlinear planning must take over.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Linear Quadratic Regulator (LQR) linearizes nonlinear robot dynamics around an upright point (or nominal trajectory) and solves the Riccati equation for the exact optimal linear feedback gain K.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Solving one small matrix equation automatically balances state error against motor effort across all coupled joints simultaneously—even in 10+ dimensions where hand-tuning PID gains fails.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (feedback_or_delay)</div><p>High-dimensional coupled systems like humanoids or quadrotors have cross-coupled dynamics where tuning one joint&#x27;s gain destabilizes another.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Balancing a broomstick on your palm by moving your hand in exact proportion to both tilt angle and tilt speed, calculated once from the broom&#x27;s length and weight.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>Tilt the broomstick 60 degrees away from upright: the linear tangent approximation breaks down and pure linear LQR fails to catch it.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Zooming in on a tiny piece of a curved road until it looks straight so simple steering corrections hold the lane cleanly.</p>
+        <p><strong>What the analogy does not preserve:</strong> Driving a straight lane has one steering wheel, whereas LQR automatically computes coupled cross-terms across every joint and velocity simultaneously.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A reusable rocket balances vertically during landing with coupled pitch, lateral drift, and gimbal angle. Why does one LQR matrix outperform three separate hand-tuned single-axis controllers?</p>
+        <p><strong>Same mechanism:</strong> LQR accounts for cross-coupling between lateral position and pitch angle while minimizing a unified state-and-fuel quadratic cost.</p>
+        <p><strong>Strong answer:</strong> Explains local linearization around hover plus Riccati optimal gain handling coupled states and actuator effort tradeoffs, noting large-angle limits.</p>
+        <p><strong>Partial answer:</strong> Says LQR is optimal without naming local linearization or cross-coupled state handling.</p>
+        <p><strong>Misconception:</strong> Thinks LQR works globally for arbitrarily large flips and 180-degree swings.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Linear Quadratic Regulator (LQR)</strong></td><td>The exact optimal linear feedback law minimizing quadratic state error plus control effort on linearized dynamics.</td></tr><tr><td><strong>Algebraic Riccati Equation</strong></td><td>The matrix equation whose solution gives both the optimal feedback gain and a local Lyapunov cost-to-go bowl.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-underactuated-toc.html</code> (SHA-256: <code>1079c237088e43b9...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers infinite-horizon and time-varying LQR from MIT 6.8210; ignores hard actuator saturation limits unless paired with MPC.</p>
+        <ul><li><code>raw-material/sources/mit-underactuated-toc.html: Linear Quadratic Regulators</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.8210: Underactuated Robotics</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>
