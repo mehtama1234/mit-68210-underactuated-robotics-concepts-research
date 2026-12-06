@@ -1,54 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evidence Ledger — MIT 6.8210 (Underactuated Robotics)</title>
-  <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="reader.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · MIT 6.8210: Underactuated Robotics, 2024 notes</title>
+<link rel="stylesheet" href="sd-kit/site.css">
+<noscript><style>.sd-cu__btn { display: none; }</style></noscript>
 </head>
-<body>
-  <nav class="sd-nav">
-    <div class="sd-brand"><a href="index.html">MIT 6.8210 (Underactuated Robotics)</a></div>
-    <div>
-      <a href="index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="sources.html">Evidence Ledger</a>
-      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
-    </div>
-  </nav>
-  
-  <header class="sd-hero">
-    <div class="sd-wrap">
-      <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
-      <h1>Pinned Sources &amp; Review Gate</h1>
-      <p class="sd-lead">Official course URL: <a style="color:#f7c7a9" href="https://underactuated.csail.mit.edu/">https://underactuated.csail.mit.edu/</a></p>
-    </div>
-  </header>
-  <main class="sd-wrap"><section class="sd-section">
-    <table class="sd-table">
-      <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
-      <tbody><tr><td>course_concept:mit68210-curse-of-dimensionality</td><td><code>raw-material/sources/mit-underactuated-toc.html</code></td><td><code>1079c237088e43b9...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit68210-direct-collocation</td><td><code>raw-material/sources/mit-underactuated-toc.html</code></td><td><code>1079c237088e43b9...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit68210-energy-shaping</td><td><code>raw-material/sources/mit-underactuated-toc.html</code></td><td><code>1079c237088e43b9...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit68210-lqr-balancing</td><td><code>raw-material/sources/mit-underactuated-toc.html</code></td><td><code>1079c237088e43b9...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit68210-lyapunov-certificates</td><td><code>raw-material/sources/mit-underactuated-toc.html</code></td><td><code>1079c237088e43b9...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit68210-limit-cycles</td><td><code>raw-material/sources/mit-underactuated-toc.html</code></td><td><code>1079c237088e43b9...</code></td><td>draft_awaiting_meaning_review</td></tr></tbody>
-    </table>
-  </section></main>
-
-  <footer class="sd-footer">
-    <div class="sd-wrap">
-      <strong>MIT 6.8210: Underactuated Robotics</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
-    </div>
-  </footer>
-  <script>
-    (function () {
-      var btn = document.getElementById("themeToggle");
-      var saved = localStorage.getItem("sd-theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
-      btn.addEventListener("click", function () {
-        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", cur);
-        localStorage.setItem("sd-theme", cur);
-      });
-    })();
-  </script>
+<body class="sx-page">
+<main class="sx-wrap"><p class="sx-kicker">MIT 6.8210: Underactuated Robotics, 2024 notes</p><h1 class="sx-h1">Sources</h1><p class="sx-lede">Source: the open textbook for MIT 6.8210, Underactuated Robotics (2024 notes): its chapter list, six short concept notes written from it, and a small re-run of three of the ideas.</p><section aria-label="Notes"><ul class="sx-notes"><li>The units are our grouping of neighbouring chapters; the textbook does not name them.</li><li>The material is the textbook's chapter list and six short concept notes. The chapters themselves are not held, so a chapter is named only where its title matches a note.</li><li>Every concept note is still a draft awaiting its meaning review, so each idea here is a first reading, not a settled one.</li><li>The numbers in the swing-up, grid and energy-bowl ideas come from short re-runs of our own that repeat the idea. They are not the textbook's own printed output.</li><li>The walking, balancing and checkpoint ideas have no number in the material, so their pictures are drawn without one.</li><li>Everyday pictures are analogies: each keeps the mechanism and drops detail.</li></ul></section><section aria-label="Reference"><div class="sx-table-wrap"><table class="sx-table"><caption>Reference</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Year of the course notes</td><td>2024</td><td></td><td>raw-material/sources/mit-underactuated-toc.html</td><td>Spring 2024 semester</td></tr>
+<tr><td>Chapter on the simple pendulum</td><td>2</td><td></td><td>raw-material/sources/mit-underactuated-toc.html</td><td>Chapter 2: The Simple Pendulum</td></tr>
+<tr><td>Chapter on simple models of walking and running</td><td>4</td><td></td><td>raw-material/sources/mit-underactuated-toc.html</td><td>Chapter 4: Simple Models</td></tr>
+<tr><td>Chapter on dynamic programming</td><td>7</td><td></td><td>raw-material/sources/mit-underactuated-toc.html</td><td>Chapter 7: Dynamic Programming</td></tr>
+<tr><td>Chapter on linear quadratic regulators</td><td>8</td><td></td><td>raw-material/sources/mit-underactuated-toc.html</td><td>Chapter 8: Linear Quadratic Regulators</td></tr>
+<tr><td>Chapter on Lyapunov analysis</td><td>9</td><td></td><td>raw-material/sources/mit-underactuated-toc.html</td><td>Chapter 9: Lyapunov</td></tr>
+<tr><td>Chapter on trajectory optimization</td><td>10</td><td></td><td>raw-material/sources/mit-underactuated-toc.html</td><td>Chapter 10: Trajectory</td></tr>
+</tbody></table></div></section><section aria-label="Moving with too few motors"><h2 class="sx-h2">Unit 1 · Moving with too few motors</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Moving with too few motors</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Pump the swing, do not push the weight: Motor strength against gravity</td><td>31 percent</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>u_max = 31% of Gravity</td></tr>
+<tr><td>Pump the swing, do not push the weight: Height reached, constant torque</td><td>0.16 m</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[0].bars[0].value</td></tr>
+<tr><td>Pump the swing, do not push the weight: Height reached, energy pumping</td><td>1.99 m</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[0].bars[1].value</td></tr>
+<tr><td>Pump the swing, do not push the weight: Height of the upright top</td><td>2 m</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>(out of 2.00 m upright)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Planning and balancing by optimizing"><h2 class="sx-h2">Unit 2 · Planning and balancing by optimizing</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Planning and balancing by optimizing</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>A grid of every pose hits a wall: Grid points per axis</td><td>20 points</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>(k=20 per axis)</td></tr>
+<tr><td>A grid of every pose hits a wall: Cells for a 2D pendulum</td><td>400 cells</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>a 2D pendulum needs 400 cells</td></tr>
+<tr><td>A grid of every pose hits a wall: Grid points per axis in the concept note</td><td>50 points</td><td>From a concept note</td><td>analysis/why-ladder/curse-of-dimensionality-dynamic-programming.json</td><td>a 50-point grid per axis</td></tr>
+<tr><td>A grid of every pose hits a wall: States in the transfer puzzle's microgrid</td><td>10 states</td><td>From a concept note</td><td>analysis/why-ladder/curse-of-dimensionality-dynamic-programming.json</td><td>10-state microgrid</td></tr>
+<tr><td>A grid of every pose hits a wall: Dimensions of the pendulum</td><td>2 dimensions</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>2D Pendulum</td></tr>
+<tr><td>A grid of every pose hits a wall: Dimensions of the cart-pole</td><td>4 dimensions</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>4D Cart-Pole</td></tr>
+<tr><td>A grid of every pose hits a wall: Dimensions of the planar quadrotor</td><td>6 dimensions</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>6D Quadrotor planar</td></tr>
+<tr><td>A grid of every pose hits a wall: Dimensions of the 3D quadrotor</td><td>12 dimensions</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>12D 3D Quadrotor</td></tr>
+<tr><td>A grid of every pose hits a wall: Grid size for 2 dimensions, as a power of ten</td><td>2.6 log10 of cells</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[2].bars[0].value</td></tr>
+<tr><td>A grid of every pose hits a wall: Grid size for 4 dimensions, as a power of ten</td><td>5.2 log10 of cells</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[2].bars[1].value</td></tr>
+<tr><td>A grid of every pose hits a wall: Grid size for 6 dimensions, as a power of ten</td><td>7.81 log10 of cells</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[2].bars[2].value</td></tr>
+<tr><td>A grid of every pose hits a wall: Grid size for 12 dimensions, as a power of ten</td><td>15.61 log10 of cells</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[2].bars[3].value</td></tr>
+<tr><td>Near upright, curved physics looks like a straight line: Tilt where the straight-line rule breaks</td><td>60 degrees</td><td>From a concept note</td><td>analysis/why-ladder/lqr-linearization-and-riccati-feedback.json</td><td>Tilt the broomstick 60 degrees away from upright</td></tr>
+</tbody></table></div></section>
+<section aria-label="Certifying and planning whole motions"><h2 class="sx-h2">Unit 3 · Certifying and planning whole motions</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Certifying and planning whole motions</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>A downhill bowl covers every start inside it: Simulated faults in the transfer puzzle</td><td>500 faults</td><td>From a concept note</td><td>analysis/why-ladder/lyapunov-region-of-attraction.json</td><td>500 Monte Carlo fault simulations</td></tr>
+<tr><td>A downhill bowl covers every start inside it: Phase error in the transfer puzzle</td><td>15 degrees</td><td>From a concept note</td><td>analysis/why-ladder/lyapunov-region-of-attraction.json</td><td>for all initial phase errors up to 15 degrees</td></tr>
+<tr><td>A downhill bowl covers every start inside it: Starting position</td><td>2 units</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Starting from x=2.0</td></tr>
+<tr><td>A downhill bowl covers every start inside it: Damping in the re-run</td><td>0.6 damping</td><td>Re-run of the lecture's idea</td><td>experiments/run_all.py</td><td>x'' = -x - 0.6 x'</td></tr>
+<tr><td>A downhill bowl covers every start inside it: Energy at the start</td><td>2 V</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[1].bars[0].value</td></tr>
+<tr><td>A downhill bowl covers every start inside it: Time of the second reading</td><td>1 s</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>t = 1.0 s</td></tr>
+<tr><td>A downhill bowl covers every start inside it: Energy after the second reading</td><td>1.561 V</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[1].bars[1].value</td></tr>
+<tr><td>A downhill bowl covers every start inside it: Time of the third reading</td><td>2.5 s</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>t = 2.5 s</td></tr>
+<tr><td>A downhill bowl covers every start inside it: Energy after the third reading</td><td>0.348 V</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[1].bars[2].value</td></tr>
+<tr><td>A downhill bowl covers every start inside it: Time of the last reading</td><td>4 s</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>t = 4.0 s</td></tr>
+<tr><td>A downhill bowl covers every start inside it: Energy after the last reading</td><td>0.249 V</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[1].bars[3].value</td></tr>
+</tbody></table></div></section></main>
+<nav class="sx-nav" aria-label="Pages"><a href="index.html">MIT 6.8210: Underactuated Robotics, 2024 notes</a></nav>
 </body>
 </html>

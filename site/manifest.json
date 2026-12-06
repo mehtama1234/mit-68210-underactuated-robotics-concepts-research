@@ -1,14 +1,14 @@
 {
   "files": {
-    "experiments.html": "060618e3fc1d9f0794e25ddfefebad233d52ef9e78930f2ca640d9de7fc8ec46",
-    "index.html": "7b573036cfa8a5a2a51c9e39525e975409a0f2b4c9eda1f198786e186ee1a283",
-    "packet-curse-of-dimensionality-dynamic-programming.html": "b4f82f97e107c16ef1bd7e9abfae15eb7c2e3e7862cdff2665bb1d9e30bd7e2f",
-    "packet-direct-collocation-trajectory-optimization.html": "bcd5113c6b00b9c5c4784732e0c50d820d18daf92ec7d53ba4e6bb1d7be17ff7",
-    "packet-energy-shaping-pendulum-swingup.html": "1a676fbbbca15b0956a221a3250cb428ec49abae66a1f86b9eb4c3a1defda4ef",
-    "packet-lqr-linearization-and-riccati-feedback.html": "64940607cb46a5b2488a2441a9bb8f3e7623bf1226615e0898775758a67fe0fa",
-    "packet-lyapunov-region-of-attraction.html": "27eb4a1e615892a603427f4b0da329e7b30ed257a65b8e4484611c1532d436ed",
-    "packet-passive-dynamic-walking-limit-cycles.html": "7a3a23e4de94cda6c6dacce451c8f134352f2343c496cc80e4ec629b92339935",
-    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f",
-    "sources.html": "6afaa38cd9880ed70bab7039e58341dbbea158ee7addc7d400a5231213897c0c"
+    "earlier-index.html": "6ac4471dcec857c14c65d396ae99837d2f7ddc7e39594283b2fb018d6cff0e58",
+    "earlier-sources.html": "d40c12e6dc12093e426369a7b3d1e17f6a8be7cda349ee4d284340a71c3120e0",
+    "experiments.html": "5dee5a8b127cbae67032fae2fd83825c45ec9b10bf4bba328a6ab02bec63e392",
+    "packet-curse-of-dimensionality-dynamic-programming.html": "a85e5ab9b1fdf03718fe5eda85a1a2878ea211859d88a472eff86b0f18200c8d",
+    "packet-direct-collocation-trajectory-optimization.html": "c694b8045d164904c7e87b40af0f9c06f6483e03d49795d7b117b73f57a4bdcb",
+    "packet-energy-shaping-pendulum-swingup.html": "6480993ce47c6f5b2a1ed6e04a5a8ab1bc9fbc93955820c620e83008e5df36e4",
+    "packet-lqr-linearization-and-riccati-feedback.html": "3fd5ab20bc2276e21859e8d5a1429fdf7e45e8c9dd29919f4d9584cd4311215d",
+    "packet-lyapunov-region-of-attraction.html": "f332d9f2393954c84927150117bf203d5749764cce95b99ed56ecf26caa06580",
+    "packet-passive-dynamic-walking-limit-cycles.html": "dfec8677fa15afcc3e97ba19e89e70d7176d839e01473780f0161667d6e03c4a",
+    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f"
   }
 }
