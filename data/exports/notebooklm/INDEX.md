@@ -1,0 +1,10 @@
+# mit-68210-underactuated-robotics-concepts-research — NotebookLM Source & First-Principles Companion Index
+
+Generated: `2026-12-09` | Drive subfolder: `Signal-Desk-NotebookLM/mit-68210-underactuated-robotics-concepts-research/`
+
+| Slug | Fundamental Limit | NotebookLM Source | Custom Host Prompt | Clean 3-Min Writeup |
+| --- | --- | --- | --- | --- |
+| `direct-collocation-trajectory-optimization` | `feedback_or_delay` | [`direct-collocation-trajectory-optimization-notebooklm-source.md`](direct-collocation-trajectory-optimization-notebooklm-source.md) | [`direct-collocation-trajectory-optimization-podcast-prompt.txt`](direct-collocation-trajectory-optimization-podcast-prompt.txt) | [`direct-collocation-trajectory-optimization-clean-writeup.md`](direct-collocation-trajectory-optimization-clean-writeup.md) |
+| `energy-shaping-pendulum-swingup` | `boundary_constraint` | [`energy-shaping-pendulum-swingup-notebooklm-source.md`](energy-shaping-pendulum-swingup-notebooklm-source.md) | [`energy-shaping-pendulum-swingup-podcast-prompt.txt`](energy-shaping-pendulum-swingup-podcast-prompt.txt) | [`energy-shaping-pendulum-swingup-clean-writeup.md`](energy-shaping-pendulum-swingup-clean-writeup.md) |
+| `lqr-linearization-and-riccati-feedback` | `feedback_or_delay` | [`lqr-linearization-and-riccati-feedback-notebooklm-source.md`](lqr-linearization-and-riccati-feedback-notebooklm-source.md) | [`lqr-linearization-and-riccati-feedback-podcast-prompt.txt`](lqr-linearization-and-riccati-feedback-podcast-prompt.txt) | [`lqr-linearization-and-riccati-feedback-clean-writeup.md`](lqr-linearization-and-riccati-feedback-clean-writeup.md) |
+| `lyapunov-region-of-attraction` | `sample_support` | [`lyapunov-region-of-attraction-notebooklm-source.md`](lyapunov-region-of-attraction-notebooklm-source.md) | [`lyapunov-region-of-attraction-podcast-prompt.txt`](lyapunov-region-of-attraction-podcast-prompt.txt) | [`lyapunov-region-of-attraction-clean-writeup.md`](lyapunov-region-of-attraction-clean-writeup.md) |

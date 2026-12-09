@@ -1,0 +1,84 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:energy-shaping-pendulum-swingup",
+  "kind": "domain_synthesis",
+  "domain_id": "mit-68210-underactuated-robotics-concepts-research",
+  "title": "Why Pumping Natural Momentum Swings Up a Weak-Motor Pendulum Gravity Alone Blocks",
+  "question_and_purpose": "How can a weak motor lift a heavy pendulum all the way upside down when it cannot even hold the weight sideways?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "weak",
+    "pump",
+    "swing",
+    "energy",
+    "top"
+  ],
+  "layer_1_plain_answer": "A weak motor pushing steadily in one direction stalls halfway up against gravity. Instead, push gently along the motion on each pass to pump extra energy into the swing until total energy matches the top. Once the pendulum coasts near the top, a gentle balance rule catches and holds it upright. If the motor is stronger than gravity, it can hoist straight up without pumping.",
+  "why_ladder": {
+    "what_changed": "Energy-shaping control adds torque in the direction of velocity whenever total mechanical energy is below the upright target, then hands off to a local balancing controller near the top.",
+    "why_it_helps": "Pumping small bursts of energy across several swings accumulates enough kinetic energy to reach the upright peak even when the motor is far too weak to lift the arm statically.",
+    "why_that_matters": "Actuator torque limits make direct brute-force lifting physically impossible, forcing controllers to cooperate with natural gravity and inertia.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Pumping your legs on a playground swing in rhythm with gravity to climb higher than your legs could ever push you from a dead stop.",
+    "disproof_test": "Apply constant maximum torque in one fixed direction when motor strength is 35 percent of peak gravity torque: the pendulum stalls partway up and never reaches the top."
+  },
+  "familiar_situation": {
+    "example": "Rocking a car stuck in a snow rut back and forth in rhythm so momentum carries it over the lip.",
+    "what_analogy_does_not_preserve": "Car tires rely on nonlinear snow friction, whereas an energy-shaping pendulum controller uses an exact closed-form mechanical energy formula to stop pumping right at the upright level."
+  },
+  "concepts": [
+    {
+      "word": "weak",
+      "meaning": "Having less peak motor torque than gravity exerts when the pendulum is horizontal."
+    },
+    {
+      "word": "pump",
+      "meaning": "Adding small pushes in the direction of motion so energy grows over multiple swings."
+    },
+    {
+      "word": "top",
+      "meaning": "The upright inverted equilibrium where a local balance rule takes over."
+    }
+  ],
+  "relationships": [
+    "Static torque limits prevent brute-force lifting past the horizontal stall angle.",
+    "Velocity-aligned pumping accumulates mechanical energy across swings until the upright level is reached."
+  ],
+  "mechanism": [
+    "Compute current mechanical energy E = 0.5*m*l^2*thetadot^2 - m*g*l*cos(theta).",
+    "Apply clipped torque u = -k * thetadot * (E - E_top) to pump energy toward E_top.",
+    "Switch to a local linear balance controller once the pendulum enters the top capture basin."
+  ],
+  "boundary": "If joint friction drains more energy per swing than the torque-limited motor can inject, the pendulum cannot reach the upright energy level.",
+  "precise_terms": [
+    {
+      "term": "Underactuated system",
+      "plain_anchor": "A mechanical system that cannot instantaneously accelerate in every direction due to fewer actuators or torque limits."
+    },
+    {
+      "term": "Energy-shaping control",
+      "plain_anchor": "Pumping or bleeding mechanical energy until the system enters the capture basin of a local upright stabilizer."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/energy-shaping-pendulum-swingup.md",
+    "source_sha256": "483c6ca3eafd101d0e6cb9dca2c5bc395d67f70671424657e214844cb66ab6a6",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Frictionless energy-shaping equations alone fail if unmodeled damping exceeds the motor's per-swing energy injection."
+  },
+  "challenge": "Could increasing proportional gain on angle error lift a torque-limited pendulum straight up? No—actuator saturation clips the torque below gravity regardless of gain.",
+  "transfer": {
+    "scenario": "A small acrobatic drone with limited thrust must flip through a narrow gap.",
+    "question": "Why does diving briefly to build speed before pitching up succeed when brute-force hovering upward fails?"
+  },
+  "rubric": {
+    "strong": "Explains actuator torque limits, energy pumping along natural dynamics, and handing off to a local stabilizer near the upright equilibrium.",
+    "partial": "Says swinging builds momentum without mentioning energy targeting and local top stabilization.",
+    "misconception": "Thinks stronger feedback gains on a naive position error will lift a torque-limited pendulum straight up."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

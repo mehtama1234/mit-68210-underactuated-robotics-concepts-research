@@ -1,0 +1,84 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:direct-collocation-trajectory-optimization",
+  "kind": "domain_synthesis",
+  "domain_id": "mit-68210-underactuated-robotics-concepts-research",
+  "title": "Why Optimizing States and Controls Together Beats Shooting Forward From Start to Finish",
+  "question_and_purpose": "Why is aiming a long robot motion strictly from the starting point so fragile compared to pinning checkpoints along the whole path?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "aim",
+    "pin",
+    "path",
+    "local",
+    "wild"
+  ],
+  "layer_1_plain_answer": "When you aim an unstable robot strictly from step zero, a tiny nudge at the start explodes into a wild miss ten seconds later. Instead, drop checkpoint pins along the whole path and ask each neighbor pair to obey local physics. Adjusting local pins together stays calm and finds smooth paths fast. If pins are spaced too far apart, the path can cheat physics between pins.",
+  "why_ladder": {
+    "what_changed": "Direct collocation makes both the trajectory states x(t_k) and controls u(t_k) explicit decision variables linked by local spline physics constraints instead of integrating forward from t=0 in one long shooting chain.",
+    "why_it_helps": "Local constraints create sparse banded gradients and avoid exponential sensitivity where a tiny tweak at t=0 wildly explodes the endpoint at t=T.",
+    "why_that_matters": "Long-horizon forward shooting gets numerically ill-conditioned on unstable systems like balancing robots, causing optimizers to stall or diverge.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Drawing a smooth curve between two cities by pinning thumbtacks every mile and adjusting neighboring tacks locally, instead of aiming a cannon from mile zero and praying it lands 100 miles away.",
+    "disproof_test": "Use too few time knots on a fast-oscillating motion: the smooth cubic spline between knots violates real physics mid-segment even when all knot constraints read zero error."
+  },
+  "familiar_situation": {
+    "example": "Planning a cross-country road trip by picking major highway junctions first instead of choosing one fixed steering angle in your driveway.",
+    "what_analogy_does_not_preserve": "Road junctions are static map points, whereas collocation enforces continuous differential equations (velocities and accelerations) across every knot pair."
+  },
+  "concepts": [
+    {
+      "word": "aim",
+      "meaning": "Choosing only controls at the start and rolling physics forward to see where the robot lands."
+    },
+    {
+      "word": "pin",
+      "meaning": "Making each intermediate state and control an explicit variable in the solver."
+    },
+    {
+      "word": "local",
+      "meaning": "Checking physics only between adjacent checkpoint pairs so errors never compound exponentially."
+    }
+  ],
+  "relationships": [
+    "Forward integration across unstable dynamics amplifies early control tweaks exponentially.",
+    "Joint state-control transcription replaces exponential rollout sensitivity with sparse local defect equations."
+  ],
+  "mechanism": [
+    "Discretize time into N knot points with explicit state x_k and control u_k variables.",
+    "Enforce trapezoidal or Hermite-Simpson physics defects between each adjacent pair (k, k+1).",
+    "Solve the resulting sparse nonlinear program simultaneously for all knots."
+  ],
+  "boundary": "Smooth collocation assumes continuous dynamics; sharp impacts require mode-sequence or contact-implicit extensions.",
+  "precise_terms": [
+    {
+      "term": "Direct collocation",
+      "plain_anchor": "Trajectory optimization that treats both states and controls at knot points as variables linked by local physics defects."
+    },
+    {
+      "term": "Single shooting sensitivity",
+      "plain_anchor": "Exponential amplification of early control changes over long unstable rollouts."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/direct-collocation-trajectory-optimization.md",
+    "source_sha256": "e8ab738ce2dcd5beaf4fd1a6c5049f11627298f2610317bc960798d0895b0112",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Zero defect error at discrete collocation knots does not guarantee exact continuous-time physics if knots are too sparse."
+  },
+  "challenge": "Does direct collocation ignore physics because it does not integrate from t=0 on each step? No—physics is enforced as explicit equality constraints between every pair of knots.",
+  "transfer": {
+    "scenario": "A spacecraft trajectory planner tries to optimize a 6-month slingshot around Mars by tweaking only initial thruster burns at launch, and the solver diverges wildly.",
+    "question": "Why does transcribing intermediate positions and burns as joint variables fix convergence?"
+  },
+  "rubric": {
+    "strong": "Identifies exponential sensitivity of single-shooting on unstable or long horizons and explains how direct collocation uses sparse local physics constraints across knots.",
+    "partial": "Says breaking the path into segments is easier without mentioning sensitivity explosion or sparsity.",
+    "misconception": "Thinks direct collocation ignores real physics because it does not integrate sequentially from t=0 during every step."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

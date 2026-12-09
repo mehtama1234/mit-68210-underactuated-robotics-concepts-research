@@ -1,0 +1,68 @@
+{
+  "root_folder_id": "1QJhgTUV1xJFXwEN8HOiIeI6eON80WCmu",
+  "subfolder_id": "1eZ7g1MaMfoY1RQfY5ZIysG7HOgw_uj8f",
+  "files": {
+    "direct-collocation-trajectory-optimization-clean-writeup.md": {
+      "id": "1wZlSCDCbV-WlVreGFzfQCKGaaVr03_JEZzDXAXrJny8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:53+00:00"
+    },
+    "direct-collocation-trajectory-optimization-notebooklm-source.md": {
+      "id": "1RJdavb0EeAtZmIIkn4OGpatvmyb_Cg7E1ge_aTKe4HU",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:56+00:00"
+    },
+    "energy-shaping-pendulum-swingup-clean-writeup.md": {
+      "id": "1xGYrGQXt-E2B_QxYty5_dS13PFyjkYU0oIn7FAzxn1Q",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:17:59+00:00"
+    },
+    "energy-shaping-pendulum-swingup-notebooklm-source.md": {
+      "id": "1Tp0BMCfpV5LwkZTy59O8yRY50vwrQYm0tFIwC6EvMPc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:18:02+00:00"
+    },
+    "lqr-linearization-and-riccati-feedback-clean-writeup.md": {
+      "id": "1cUFGV3TEldjmlZVavLtrXqVLRet5Scjx4LcPw_XQcP4",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:18:04+00:00"
+    },
+    "lqr-linearization-and-riccati-feedback-notebooklm-source.md": {
+      "id": "1aN0YhtFIeQEL1Nb7YcJKjP5nHOcASQ9QEiOXNWNjBpU",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:18:07+00:00"
+    },
+    "lyapunov-region-of-attraction-clean-writeup.md": {
+      "id": "1_SwKK7tu606pu_QfOpKrWPJX71bCFCqgUcETWKlMbko",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:18:09+00:00"
+    },
+    "lyapunov-region-of-attraction-notebooklm-source.md": {
+      "id": "19dnvVZfyGeEWqP0iDjIN6eRkW4tDjAkqQ9kzV4SRfFo",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:18:11+00:00"
+    },
+    "direct-collocation-trajectory-optimization-podcast-prompt.txt": {
+      "id": "1YzOyTfLrTtp0avNmNL_d-iAbvMoat_or",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:18:12+00:00"
+    },
+    "energy-shaping-pendulum-swingup-podcast-prompt.txt": {
+      "id": "1xZ0bYEYViW921NsFOS2N6KfC7oRLePNY",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:18:13+00:00"
+    },
+    "lqr-linearization-and-riccati-feedback-podcast-prompt.txt": {
+      "id": "1Y9b4_ueoOKDSC_9Wiwg8BG7f7H1eu47A",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:18:14+00:00"
+    },
+    "lyapunov-region-of-attraction-podcast-prompt.txt": {
+      "id": "1iEnrH4JjzG93ty67tWhhrWTqgo6p9F9o",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:18:15+00:00"
+    }
+  },
+  "subfolder_url": "https://drive.google.com/drive/folders/1eZ7g1MaMfoY1RQfY5ZIysG7HOgw_uj8f",
+  "updated_at": "2026-12-09T16:18:15+00:00"
+}

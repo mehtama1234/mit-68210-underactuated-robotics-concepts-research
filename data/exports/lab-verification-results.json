@@ -1,0 +1,59 @@
+{
+  "domain_id": "mit-68210-underactuated-robotics-concepts-research",
+  "labs": [
+    {
+      "lab_id": "lab01_energy_shaping_pendulum_swingup",
+      "topic": "Energy-Shaping Pendulum Swing-Up",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "u_max_fraction_of_gravity": 0.35,
+        "constant_torque_max_angle_deg": 38.22,
+        "constant_torque_final_err_deg": 172.89,
+        "energy_shaping_max_angle_deg": 180.0,
+        "energy_shaping_final_err_deg": 0.0,
+        "upright_captured": true
+      },
+      "takeaway": "With motor torque capped at 35% of gravity, constant torque stalls at 38.2 deg; energy shaping pumps to 180.0 deg and locks upright within 0.00 deg."
+    },
+    {
+      "lab_id": "lab02_lqr_linearization_and_riccati_feedback",
+      "topic": "LQR Linearization and Riccati Feedback",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "riccati_gain_k0": 4.317,
+        "riccati_gain_k1": 3.104,
+        "init_10deg_final_err_deg": 0.0001,
+        "init_70deg_final_err_deg": 99.24,
+        "small_tilt_stabilized": true,
+        "large_tilt_failed": true
+      },
+      "takeaway": "Riccati LQR gain K=[4.32, 3.10] stabilizes a 10-deg tilt to 0.0001 deg, but fails on a 70-deg tilt (99.2 deg) where linearization and torque limits break down."
+    },
+    {
+      "lab_id": "lab03_direct_collocation_trajectory_optimization",
+      "topic": "Direct Collocation vs. Single Shooting",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "unstable_pole": 1.5,
+        "single_shooting_sens_2s": 0.839,
+        "single_shooting_sens_6s": 273.26,
+        "collocation_local_coupling": 1.0375,
+        "sensitivity_explosion_ratio": 263.4
+      },
+      "takeaway": "Over a 6 s unstable rollout, single-shooting sensitivity explodes to 273.3x, while direct collocation keeps every local knot constraint bounded at 1.038."
+    },
+    {
+      "lab_id": "lab04_lyapunov_region_of_attraction",
+      "topic": "Lyapunov Region of Attraction",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "certified_rho": 0.52,
+        "inside_point_V": 0.36,
+        "outside_point_V": 4.84,
+        "inside_point_converges": true,
+        "outside_point_converges": false
+      },
+      "takeaway": "Certified Lyapunov bowl V(x) <= 0.52 guarantees recovery for all interior states (V=0.36 converges=True), while outside the rim (V=4.84) trajectories escape."
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-theme="research-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mit-68210-underactuated-robotics-concepts-research — Signal-Desk Active Learning Workbench</title>
+<style>
+  :root {
+    --page: #faf7f2; --paper: #ffffff; --sand: #f2ece3; --ink: #1f1916; --muted: #655952;
+    --line: #e2d8cc; --line-strong: #c8bbae; --rust: #b54726; --espresso: #2c221e;
+    --on-espresso: #faf7f2; --selected-fill: rgba(181, 71, 38, 0.10); --radius: 10px;
+    --font-display: Georgia, "Iowan Old Style", serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  [data-theme="research-dark"] {
+    color-scheme: dark;
+    --page: #151210; --paper: #1e1916; --sand: #27201c; --ink: #f4ede4; --muted: #b0a398;
+    --line: #342b26; --line-strong: #4d4038; --rust: #e07a54; --espresso: #f4c2a3;
+    --on-espresso: #1c1512; --selected-fill: rgba(224, 122, 84, 0.14);
+  }
+  [data-theme="pitch"] {
+    color-scheme: light;
+    --page: #ffffff; --paper: #ffffff; --sand: #f6f4f0; --ink: #111111; --muted: #57534e;
+    --line: #e5e0d8; --line-strong: #1f1916; --rust: #a63d1e; --espresso: #111111;
+    --on-espresso: #ffffff; --selected-fill: rgba(166, 61, 30, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--page); line-height: 1.55; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--sand); border-bottom: 1.5px solid var(--line-strong); padding: 12px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { font: 600 1.05rem/1.2 var(--font-display); }
+  .brand small { display: block; font: 500 0.78rem/1.2 var(--font-mono); color: var(--muted); }
+  .themes { display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--paper); }
+  .themes button { border: 0; border-inline-start: 1px solid var(--line); background: transparent; color: var(--muted); padding: 6px 10px; font: 600 12px/1 var(--font-body); cursor: pointer; }
+  .themes button:first-child { border-inline-start: 0; }
+  .themes button[aria-pressed="true"] { background: var(--espresso); color: var(--on-espresso); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 64px; display: flex; flex-direction: column; gap: 18px; }
+  .panel { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .panel--accent { border-top: 4px solid var(--rust); }
+  .eyebrow { margin: 0; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); }
+  h1 { margin: 6px 0 4px; font: 600 clamp(1.5rem, 2.5vw, 2rem)/1.2 var(--font-display); }
+  h2 { margin: 4px 0 8px; font: 600 1.2rem/1.25 var(--font-display); }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .between { justify-content: space-between; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .pill[aria-pressed="true"] { background: var(--rust); border-color: var(--rust); color: #fff; }
+  .pill--tag { cursor: default; background: var(--sand); border-color: var(--line); font-family: var(--font-mono); font-size: 11px; }
+  input[type="search"] { flex: 1 1 220px; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--page); color: var(--ink); font: inherit; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .tab { padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--sand); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--espresso); border-color: var(--espresso); color: var(--on-espresso); }
+  .ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 10px 0 0; }
+  .ladder li { background: var(--page); border: 1px solid var(--line); border-top: 3px solid var(--rust); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+  .ladder b { display: block; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; color: var(--rust); margin-bottom: 4px; }
+  textarea { width: 100%; min-height: 76px; margin-top: 8px; padding: 10px; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--page); color: var(--ink); font-family: inherit; }
+  .rubric { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .rubric > div { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); font-size: 0.9rem; }
+  .labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
+  .metric { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); font: 500 11px/1.25 var(--font-mono); }
+  .metric b { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+  .bar { height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; margin-top: 8px; }
+  .bar > span { display: block; height: 100%; background: var(--rust); transition: width 180ms ease; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">mit-68210-underactuated-robotics-concepts-research<small>Signal-Desk OS · First-Principles Active Learning Workbench</small></div>
+  <div class="themes" role="group" aria-label="Color theme">
+    <button type="button" data-set-theme="research-dark" aria-pressed="true">Dark</button>
+    <button type="button" data-set-theme="research" aria-pressed="false">Paper</button>
+    <button type="button" data-set-theme="pitch" aria-pressed="false">Pitch</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel panel--accent">
+    <p class="eyebrow">Generated 2026-12-09 · Recall-first MML &amp; 5-Rung Why-Ladder</p>
+    <h1>mit-68210-underactuated-robotics-concepts-research — Active Learning Workbench</h1>
+    <div class="meta" id="summary-line">4 validated MML packets · 4 Zero-GPU labs · Press / to search</div>
+    <div class="bar" aria-label="Local mastery progress"><span id="mastery-bar" style="width:0%"></span></div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <input id="search" type="search" placeholder="Search concepts, plain answers, or mechanisms (press /)..." aria-label="Search concepts">
+      <div class="row" id="limit-pills"></div>
+    </div>
+  </section>
+  <div id="app"></div>
+  <section class="panel" id="labs-section" style="display:none">
+    <p class="eyebrow">Deterministic Zero-GPU verification labs</p>
+    <h2>Verified Simulation Results</h2>
+    <div class="labs-grid" id="labs-grid"></div>
+  </section>
+</main>
+<script>
+const DATA = {"domain_id": "mit-68210-underactuated-robotics-concepts-research", "packets": [{"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:direct-collocation-trajectory-optimization", "kind": "domain_synthesis", "domain_id": "mit-68210-underactuated-robotics-concepts-research", "title": "Why Optimizing States and Controls Together Beats Shooting Forward From Start to Finish", "question_and_purpose": "Why is aiming a long robot motion strictly from the starting point so fragile compared to pinning checkpoints along the whole path?", "prior_understanding": "unknown", "everyday_words": ["aim", "pin", "path", "local", "wild"], "layer_1_plain_answer": "When you aim an unstable robot strictly from step zero, a tiny nudge at the start explodes into a wild miss ten seconds later. Instead, drop checkpoint pins along the whole path and ask each neighbor pair to obey local physics. Adjusting local pins together stays calm and finds smooth paths fast. If pins are spaced too far apart, the path can cheat physics between pins.", "why_ladder": {"what_changed": "Direct collocation makes both the trajectory states x(t_k) and controls u(t_k) explicit decision variables linked by local spline physics constraints instead of integrating forward from t=0 in one long shooting chain.", "why_it_helps": "Local constraints create sparse banded gradients and avoid exponential sensitivity where a tiny tweak at t=0 wildly explodes the endpoint at t=T.", "why_that_matters": "Long-horizon forward shooting gets numerically ill-conditioned on unstable systems like balancing robots, causing optimizers to stall or diverge.", "fundamental_limit": "feedback_or_delay", "simple_picture": "Drawing a smooth curve between two cities by pinning thumbtacks every mile and adjusting neighboring tacks locally, instead of aiming a cannon from mile zero and praying it lands 100 miles away.", "disproof_test": "Use too few time knots on a fast-oscillating motion: the smooth cubic spline between knots violates real physics mid-segment even when all knot constraints read zero error."}, "familiar_situation": {"example": "Planning a cross-country road trip by picking major highway junctions first instead of choosing one fixed steering angle in your driveway.", "what_analogy_does_not_preserve": "Road junctions are static map points, whereas collocation enforces continuous differential equations (velocities and accelerations) across every knot pair."}, "concepts": [{"word": "aim", "meaning": "Choosing only controls at the start and rolling physics forward to see where the robot lands."}, {"word": "pin", "meaning": "Making each intermediate state and control an explicit variable in the solver."}, {"word": "local", "meaning": "Checking physics only between adjacent checkpoint pairs so errors never compound exponentially."}], "relationships": ["Forward integration across unstable dynamics amplifies early control tweaks exponentially.", "Joint state-control transcription replaces exponential rollout sensitivity with sparse local defect equations."], "mechanism": ["Discretize time into N knot points with explicit state x_k and control u_k variables.", "Enforce trapezoidal or Hermite-Simpson physics defects between each adjacent pair (k, k+1).", "Solve the resulting sparse nonlinear program simultaneously for all knots."], "boundary": "Smooth collocation assumes continuous dynamics; sharp impacts require mode-sequence or contact-implicit extensions.", "precise_terms": [{"term": "Direct collocation", "plain_anchor": "Trajectory optimization that treats both states and controls at knot points as variables linked by local physics defects."}, {"term": "Single shooting sensitivity", "plain_anchor": "Exponential amplification of early control changes over long unstable rollouts."}], "evidence": {"source": "research/deep-surveys/direct-collocation-trajectory-optimization.md", "source_sha256": "e8ab738ce2dcd5beaf4fd1a6c5049f11627298f2610317bc960798d0895b0112", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Zero defect error at discrete collocation knots does not guarantee exact continuous-time physics if knots are too sparse."}, "challenge": "Does direct collocation ignore physics because it does not integrate from t=0 on each step? No—physics is enforced as explicit equality constraints between every pair of knots.", "transfer": {"scenario": "A spacecraft trajectory planner tries to optimize a 6-month slingshot around Mars by tweaking only initial thruster burns at launch, and the solver diverges wildly.", "question": "Why does transcribing intermediate positions and burns as joint variables fix convergence?"}, "rubric": {"strong": "Identifies exponential sensitivity of single-shooting on unstable or long horizons and explains how direct collocation uses sparse local physics constraints across knots.", "partial": "Says breaking the path into segments is easier without mentioning sensitivity explosion or sparsity.", "misconception": "Thinks direct collocation ignores real physics because it does not integrate sequentially from t=0 during every step."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:energy-shaping-pendulum-swingup", "kind": "domain_synthesis", "domain_id": "mit-68210-underactuated-robotics-concepts-research", "title": "Why Pumping Natural Momentum Swings Up a Weak-Motor Pendulum Gravity Alone Blocks", "question_and_purpose": "How can a weak motor lift a heavy pendulum all the way upside down when it cannot even hold the weight sideways?", "prior_understanding": "unknown", "everyday_words": ["weak", "pump", "swing", "energy", "top"], "layer_1_plain_answer": "A weak motor pushing steadily in one direction stalls halfway up against gravity. Instead, push gently along the motion on each pass to pump extra energy into the swing until total energy matches the top. Once the pendulum coasts near the top, a gentle balance rule catches and holds it upright. If the motor is stronger than gravity, it can hoist straight up without pumping.", "why_ladder": {"what_changed": "Energy-shaping control adds torque in the direction of velocity whenever total mechanical energy is below the upright target, then hands off to a local balancing controller near the top.", "why_it_helps": "Pumping small bursts of energy across several swings accumulates enough kinetic energy to reach the upright peak even when the motor is far too weak to lift the arm statically.", "why_that_matters": "Actuator torque limits make direct brute-force lifting physically impossible, forcing controllers to cooperate with natural gravity and inertia.", "fundamental_limit": "boundary_constraint", "simple_picture": "Pumping your legs on a playground swing in rhythm with gravity to climb higher than your legs could ever push you from a dead stop.", "disproof_test": "Apply constant maximum torque in one fixed direction when motor strength is 35 percent of peak gravity torque: the pendulum stalls partway up and never reaches the top."}, "familiar_situation": {"example": "Rocking a car stuck in a snow rut back and forth in rhythm so momentum carries it over the lip.", "what_analogy_does_not_preserve": "Car tires rely on nonlinear snow friction, whereas an energy-shaping pendulum controller uses an exact closed-form mechanical energy formula to stop pumping right at the upright level."}, "concepts": [{"word": "weak", "meaning": "Having less peak motor torque than gravity exerts when the pendulum is horizontal."}, {"word": "pump", "meaning": "Adding small pushes in the direction of motion so energy grows over multiple swings."}, {"word": "top", "meaning": "The upright inverted equilibrium where a local balance rule takes over."}], "relationships": ["Static torque limits prevent brute-force lifting past the horizontal stall angle.", "Velocity-aligned pumping accumulates mechanical energy across swings until the upright level is reached."], "mechanism": ["Compute current mechanical energy E = 0.5*m*l^2*thetadot^2 - m*g*l*cos(theta).", "Apply clipped torque u = -k * thetadot * (E - E_top) to pump energy toward E_top.", "Switch to a local linear balance controller once the pendulum enters the top capture basin."], "boundary": "If joint friction drains more energy per swing than the torque-limited motor can inject, the pendulum cannot reach the upright energy level.", "precise_terms": [{"term": "Underactuated system", "plain_anchor": "A mechanical system that cannot instantaneously accelerate in every direction due to fewer actuators or torque limits."}, {"term": "Energy-shaping control", "plain_anchor": "Pumping or bleeding mechanical energy until the system enters the capture basin of a local upright stabilizer."}], "evidence": {"source": "research/deep-surveys/energy-shaping-pendulum-swingup.md", "source_sha256": "483c6ca3eafd101d0e6cb9dca2c5bc395d67f70671424657e214844cb66ab6a6", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Frictionless energy-shaping equations alone fail if unmodeled damping exceeds the motor's per-swing energy injection."}, "challenge": "Could increasing proportional gain on angle error lift a torque-limited pendulum straight up? No—actuator saturation clips the torque below gravity regardless of gain.", "transfer": {"scenario": "A small acrobatic drone with limited thrust must flip through a narrow gap.", "question": "Why does diving briefly to build speed before pitching up succeed when brute-force hovering upward fails?"}, "rubric": {"strong": "Explains actuator torque limits, energy pumping along natural dynamics, and handing off to a local stabilizer near the upright equilibrium.", "partial": "Says swinging builds momentum without mentioning energy targeting and local top stabilization.", "misconception": "Thinks stronger feedback gains on a naive position error will lift a torque-limited pendulum straight up."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:lqr-linearization-and-riccati-feedback", "kind": "domain_synthesis", "domain_id": "mit-68210-underactuated-robotics-concepts-research", "title": "Why Local Linearization Turns Nonlinear Balancing Into One Optimal Feedback Gain", "question_and_purpose": "How can a robot balance a ten-joint upright body automatically without an engineer hand-tuning dozens of fighting knobs?", "prior_understanding": "unknown", "everyday_words": ["tilt", "small", "cost", "effort", "balance"], "layer_1_plain_answer": "For any small tilt near upright, curved robot physics acts almost like a clean straight-line rule. Writing a simple cost that weighs tilt error against motor effort lets one exact equation compute the best coupled balance rule for every joint at once. Once a tilt grows large, the straight-line rule stops matching real physics and nonlinear planning must take over.", "why_ladder": {"what_changed": "Linear Quadratic Regulator (LQR) linearizes nonlinear robot dynamics around an upright point and solves the Riccati equation for the exact optimal linear feedback gain K.", "why_it_helps": "Solving one matrix equation automatically balances state error against motor effort across all coupled joints simultaneously—even in high dimensions where hand-tuning PID gains fails.", "why_that_matters": "High-dimensional coupled systems like humanoids or quadrotors have cross-coupled dynamics where tuning one joint's gain destabilizes another.", "fundamental_limit": "feedback_or_delay", "simple_picture": "Balancing a broomstick on your palm by moving your hand in exact proportion to both tilt angle and tilt speed, calculated once from the broom's length and weight.", "disproof_test": "Tilt the inverted pendulum 70 degrees away from upright: the linear tangent approximation breaks down and pure linear LQR fails to catch it."}, "familiar_situation": {"example": "Zooming in on a tiny piece of a curved road until it looks straight so simple steering corrections hold the lane cleanly.", "what_analogy_does_not_preserve": "Driving a straight lane has one steering wheel, whereas LQR automatically computes coupled cross-terms across every joint and velocity simultaneously."}, "concepts": [{"word": "small", "meaning": "Close enough to upright that curved sin(theta) physics behaves like a straight line."}, {"word": "cost", "meaning": "A weighted score adding up tilt error and motor effort."}, {"word": "balance", "meaning": "Holding the upright posture against small pushes using proportional state feedback."}], "relationships": ["Local linearization turns coupled nonlinear equations into a linear matrix system (A, B).", "Solving the Riccati equation yields the exact coupled feedback gain K minimizing quadratic cost."], "mechanism": ["Linearize f(x, u) around the upright equilibrium to obtain matrices A and B.", "Choose state penalty Q and effort penalty R.", "Solve the Algebraic Riccati Equation for S and apply u = -K(x - x*) with K = R^-1 B^T S."], "boundary": "Pure infinite-horizon LQR ignores hard actuator torque limits and breaks down once large angles leave the linear tangent region.", "precise_terms": [{"term": "Linear Quadratic Regulator (LQR)", "plain_anchor": "The exact optimal linear feedback law minimizing quadratic state error plus control effort on linearized dynamics."}, {"term": "Algebraic Riccati Equation", "plain_anchor": "The matrix equation whose solution gives both the optimal feedback gain and a local cost-to-go bowl."}], "evidence": {"source": "research/deep-surveys/lqr-linearization-and-riccati-feedback.md", "source_sha256": "92d01e0a60ec7ee42955a21949094ca0b2495f562b1d27786a2b79a30041407e", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Local LQR optimality does not guarantee global stabilization when angles grow large or motors saturate."}, "challenge": "Can LQR flip a pendulum up from hanging straight down? No—at the bottom, the linearized upright model has the wrong sign for gravity.", "transfer": {"scenario": "A reusable rocket balances vertically during landing with coupled pitch, lateral drift, and gimbal angle.", "question": "Why does one LQR matrix outperform three separate hand-tuned single-axis controllers?"}, "rubric": {"strong": "Explains local linearization around hover plus Riccati optimal gain handling coupled states and actuator effort tradeoffs, noting large-angle limits.", "partial": "Says LQR is optimal without naming local linearization or cross-coupled state handling.", "misconception": "Thinks LQR works globally for arbitrarily large flips and 180-degree swings."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:lyapunov-region-of-attraction", "kind": "domain_synthesis", "domain_id": "mit-68210-underactuated-robotics-concepts-research", "title": "Why a Downhill Energy Bowl Certifies Safety Without Simulating Every Possible Trajectory", "question_and_purpose": "How can an engineer prove a drone stabilizer will recover from any gust up to 20 mph without running infinite test flights?", "prior_understanding": "unknown", "everyday_words": ["bowl", "rim", "inside", "downhill", "proof"], "layer_1_plain_answer": "Running a thousand test flights still leaves untested gaps where a gust could flip the drone. Instead, build a virtual energy bowl around the steady hover and check that motion points strictly downhill everywhere inside the rim. Since nothing can roll uphill across the rim, every start inside has a complete proof of safe recovery. Past the rim where motors max out, the guarantee ends.", "why_ladder": {"what_changed": "Lyapunov analysis searches for an abstract positive bowl function V(x) whose time derivative is strictly negative everywhere inside a region around the target state.", "why_it_helps": "If every state inside the bowl strictly loses V(x) over time, no trajectory starting inside that bowl can ever escape, proving stability for infinitely many initial states at once.", "why_that_matters": "Testing 10,000 random simulations can still miss one fatal corner; a Lyapunov bowl provides a formal mathematical guarantee across an entire continuous region.", "fundamental_limit": "sample_support", "simple_picture": "Knowing a marble placed anywhere inside a greased funnel must reach the drain because every single spot on the funnel wall slopes strictly downward—without rolling a million test marbles.", "disproof_test": "Find even one point inside the claimed safe region where the system moves uphill in V(x), and the safety certificate is immediately invalidated."}, "familiar_situation": {"example": "Proving water in a bathtub will reach the drain by checking that the floor slopes downward everywhere toward the drain.", "what_analogy_does_not_preserve": "A bathtub slopes downward in physical height, whereas a control Lyapunov bowl is a mathematical function of both position and velocity that often requires convex optimization to find."}, "concepts": [{"word": "bowl", "meaning": "A positive scalar function V(x) that is zero at the target and grows outward."}, {"word": "downhill", "meaning": "The condition that dV/dt is strictly negative so the system always moves toward lower V."}, {"word": "rim", "meaning": "The outer level-set boundary where the downhill guarantee still holds."}], "relationships": ["Finite random simulations cannot cover all continuous states in a neighborhood.", "A negative-derivative level set traps all interior trajectories and proves convergence simultaneously."], "mechanism": ["Define a positive-definite candidate bowl V(x) around the equilibrium x = 0.", "Verify Vdot(x) = grad(V) . f(x) < 0 everywhere inside a level set V(x) <= rho.", "Certify the entire set V(x) <= rho as a guaranteed Region of Attraction."], "boundary": "Model mismatch between equations and real hardware (delay, friction, or mass error) can shrink the true physical safe rim.", "precise_terms": [{"term": "Lyapunov function V(x)", "plain_anchor": "A generalized positive bowl function that strictly shrinks along system motion to prove stability."}, {"term": "Region of attraction (ROA)", "plain_anchor": "The certified safe rim of initial states guaranteed to converge back to the target equilibrium."}], "evidence": {"source": "research/deep-surveys/lyapunov-region-of-attraction.md", "source_sha256": "0043d7f5aaa890301dd6fb3eced969178d6a52c07be5bdb551538c4d6a0ecc8a", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "A mathematical Lyapunov certificate only proves stability for the assumed dynamics model, not under arbitrary unmodeled hardware faults."}, "challenge": "Does local linear stability at zero guarantee recovery from large gusts? No—nonlinearities and motor saturation can flip Vdot(x) positive far from zero.", "transfer": {"scenario": "A power-grid inverter passes 500 Monte Carlo fault simulations, yet regulators demand a formal guarantee that voltage returns to normal for all initial phase errors up to 15 degrees.", "question": "What tool certifies all states inside 15 degrees at once, and what invalidates it?"}, "rubric": {"strong": "Constructs a Lyapunov energy bowl whose derivative is strictly negative inside the 15-degree level set, certifying the entire continuous region without exhaustive simulation.", "partial": "Suggests running more dense grid simulations without offering a formal bowl-slope certificate.", "misconception": "Thinks local linear stability at zero automatically guarantees recovery from large disturbances."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}], "labs": [{"lab_id": "lab01_energy_shaping_pendulum_swingup", "topic": "Energy-Shaping Pendulum Swing-Up", "fundamental_limit": "boundary_constraint", "metrics": {"u_max_fraction_of_gravity": 0.35, "constant_torque_max_angle_deg": 38.22, "constant_torque_final_err_deg": 172.89, "energy_shaping_max_angle_deg": 180.0, "energy_shaping_final_err_deg": 0.0, "upright_captured": true}, "takeaway": "With motor torque capped at 35% of gravity, constant torque stalls at 38.2 deg; energy shaping pumps to 180.0 deg and locks upright within 0.00 deg."}, {"lab_id": "lab02_lqr_linearization_and_riccati_feedback", "topic": "LQR Linearization and Riccati Feedback", "fundamental_limit": "feedback_or_delay", "metrics": {"riccati_gain_k0": 4.317, "riccati_gain_k1": 3.104, "init_10deg_final_err_deg": 0.0001, "init_70deg_final_err_deg": 99.24, "small_tilt_stabilized": true, "large_tilt_failed": true}, "takeaway": "Riccati LQR gain K=[4.32, 3.10] stabilizes a 10-deg tilt to 0.0001 deg, but fails on a 70-deg tilt (99.2 deg) where linearization and torque limits break down."}, {"lab_id": "lab03_direct_collocation_trajectory_optimization", "topic": "Direct Collocation vs. Single Shooting", "fundamental_limit": "feedback_or_delay", "metrics": {"unstable_pole": 1.5, "single_shooting_sens_2s": 0.839, "single_shooting_sens_6s": 273.26, "collocation_local_coupling": 1.0375, "sensitivity_explosion_ratio": 263.4}, "takeaway": "Over a 6 s unstable rollout, single-shooting sensitivity explodes to 273.3x, while direct collocation keeps every local knot constraint bounded at 1.038."}, {"lab_id": "lab04_lyapunov_region_of_attraction", "topic": "Lyapunov Region of Attraction", "fundamental_limit": "sample_support", "metrics": {"certified_rho": 0.52, "inside_point_V": 0.36, "outside_point_V": 4.84, "inside_point_converges": true, "outside_point_converges": false}, "takeaway": "Certified Lyapunov bowl V(x) <= 0.52 guarantees recovery for all interior states (V=0.36 converges=True), while outside the rim (V=4.84) trajectories escape."}]};
+const STORE_KEY = "signal-desk.learn." + DATA.domain_id;
+const THEME_KEY = "signal-desk.theme.v1";
+const LIMITS = ["information","waiting_or_movement","feedback_or_delay","sample_support","boundary_constraint","incentive_or_proxy_gap"];
+let activeLimit = "all";
+let query = "";
+let mastery = {};
+try { mastery = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { mastery = {}; }
+
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setTheme === t)));
+  try { localStorage.setItem(THEME_KEY, t); } catch {}
+}
+try { const saved = localStorage.getItem(THEME_KEY); if (saved) applyTheme(saved); } catch {}
+document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
+
+const searchEl = document.getElementById("search");
+searchEl.addEventListener("input", () => { query = searchEl.value.trim().toLowerCase(); render(); });
+window.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchEl && document.activeElement.tagName !== "TEXTAREA") {
+    e.preventDefault(); searchEl.focus();
+  }
+});
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+}
+
+function updateMasteryUI() {
+  const total = DATA.packets.length || 1;
+  const strong = Object.values(mastery).filter(v => v === "strong").length;
+  const graded = Object.keys(mastery).length;
+  document.getElementById("mastery-bar").style.width = Math.round((strong / total) * 100) + "%";
+  document.getElementById("summary-line").textContent =
+    `${DATA.packets.length} validated MML packets · ${DATA.labs.length} Zero-GPU labs · ${strong} strong / ${graded} self-graded`;
+}
+
+function renderLimitPills() {
+  const host = document.getElementById("limit-pills");
+  host.innerHTML = "";
+  const counts = {};
+  DATA.packets.forEach(p => { const l = (p.why_ladder || {}).fundamental_limit || "boundary_constraint"; counts[l] = (counts[l] || 0) + 1; });
+  const mk = (id, label) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pill"; btn.textContent = label;
+    btn.setAttribute("aria-pressed", String(activeLimit === id));
+    btn.onclick = () => { activeLimit = id; renderLimitPills(); render(); };
+    host.appendChild(btn);
+  };
+  mk("all", `All (${DATA.packets.length})`);
+  LIMITS.forEach(l => { if (counts[l]) mk(l, `${l.replace(/_/g," ")} (${counts[l]})`); });
+}
+
+function render() {
+  updateMasteryUI();
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  const list = DATA.packets.filter(p => {
+    const wl = p.why_ladder || {};
+    if (activeLimit !== "all" && wl.fundamental_limit !== activeLimit) return false;
+    if (!query) return true;
+    return [p.title, p.question_and_purpose, p.layer_1_plain_answer, wl.what_changed].join(" ").toLowerCase().includes(query);
+  });
+  if (!list.length) {
+    app.innerHTML = '<div class="panel">No matching validated MML packets.</div>';
+    return;
+  }
+  list.forEach((p, idx) => {
+    const wl = p.why_ladder || {};
+    const fam = p.familiar_situation || {};
+    const tr = p.transfer || {};
+    const rb = p.rubric || {};
+    const rev = p.revision_data || {};
+    const id = p.id || p.title || String(idx);
+    const card = document.createElement("article");
+    card.className = "panel";
+    card.style.marginBottom = "14px";
+    card.innerHTML = `
+      <div class="row between">
+        <div class="row">
+          <span class="pill pill--tag">${esc(wl.fundamental_limit || "limit")}</span>
+          <span class="pill pill--tag">${esc(rev.review_status || "draft_awaiting_meaning_review")}</span>
+          ${mastery[id] ? `<span class="pill pill--tag">Self-grade: ${esc(mastery[id])}</span>` : ""}
+        </div>
+        <span class="meta">#${idx + 1}</span>
+      </div>
+      <h2>${esc(p.title || p.id)}</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab" data-tab="l1" aria-selected="true">Layer 1 · Everyday Words &amp; 5-Rung Ladder</button>
+        <button type="button" role="tab" class="tab" data-tab="l2" aria-selected="false">Layer 2 · Analogy &amp; Transfer Check</button>
+        <button type="button" role="tab" class="tab" data-tab="l3" aria-selected="false">Layer 3 · Formal &amp; Provenance</button>
+      </div>
+      <div data-pane="l1">
+        <p><strong>Puzzle:</strong> ${esc(p.question_and_purpose || "")}</p>
+        <p>${esc(p.layer_1_plain_answer || "")}</p>
+        <ol class="ladder">
+          <li><b>1 · What changed</b>${esc(wl.what_changed || "")}</li>
+          <li><b>2 · Why it helps</b>${esc(wl.why_it_helps || "")}</li>
+          <li><b>3 · Why that matters</b>${esc(wl.why_that_matters || "")}</li>
+          <li><b>4 · Simple picture</b>${esc(wl.simple_picture || "")}</li>
+          <li><b>5 · Disproof test</b>${esc(wl.disproof_test || "")}</li>
+        </ol>
+      </div>
+      <div data-pane="l2" style="display:none">
+        <p><strong>Familiar analogy:</strong> ${esc(fam.example || "")}</p>
+        <p><strong>Where the analogy breaks:</strong> ${esc(fam.what_analogy_does_not_preserve || "")}</p>
+        <p><strong>Transfer scenario:</strong> ${esc(tr.scenario || "")}<br><em>${esc(tr.question || "")}</em></p>
+        <textarea placeholder="Write your plain-language transfer answer before revealing the rubric..."></textarea>
+        <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Reveal Strong / Partial / Misconception Rubric</summary>
+          <div class="rubric">
+            <div><strong>Strong:</strong> ${esc(rb.strong || "")}</div>
+            <div><strong>Partial:</strong> ${esc(rb.partial || "")}</div>
+            <div><strong>Misconception:</strong> ${esc(rb.misconception || "")}</div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <span class="meta">Self-grade:</span>
+            <button type="button" class="pill" data-grade="strong">Strong</button>
+            <button type="button" class="pill" data-grade="partial">Partial</button>
+            <button type="button" class="pill" data-grade="review">Review again</button>
+          </div>
+        </details>
+      </div>
+      <div data-pane="l3" style="display:none">
+        <p><strong>Precise terms:</strong> ${esc(JSON.stringify(p.precise_terms || []))}</p>
+        <p class="meta"><strong>Claims allowed:</strong> ${esc(rev.claims_allowed === true ? "true" : "false")}</p>
+      </div>`;
+    card.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.tab;
+        card.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+        card.querySelectorAll("[data-pane]").forEach(pane => { pane.style.display = pane.dataset.pane === t ? "" : "none"; });
+      };
+    });
+    card.querySelectorAll("[data-grade]").forEach(btn => {
+      btn.onclick = () => {
+        mastery[id] = btn.dataset.grade;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(mastery)); } catch {}
+        render();
+      };
+    });
+    app.appendChild(card);
+  });
+}
+
+if (DATA.labs && DATA.labs.length) {
+  document.getElementById("labs-section").style.display = "";
+  const grid = document.getElementById("labs-grid");
+  DATA.labs.forEach(lab => {
+    const div = document.createElement("div");
+    div.className = "panel";
+    const metrics = Object.entries(lab.metrics || {}).slice(0, 6).map(([k, v]) =>
+      `<div class="metric">${esc(k.replace(/_/g," "))}<b>${esc(v)}</b></div>`).join("");
+    div.innerHTML = `<span class="pill pill--tag">${esc(lab.fundamental_limit || "lab")}</span><h3 style="margin:6px 0 4px">${esc(lab.topic || lab.lab_id)}</h3><div class="meta">${esc(lab.lab_id || "")}</div><div class="metric-grid">${metrics}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+renderLimitPills();
+render();
+</script>
+</body>
+</html>
