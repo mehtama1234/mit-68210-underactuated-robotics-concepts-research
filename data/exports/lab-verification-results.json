@@ -54,6 +54,123 @@
         "outside_point_converges": false
       },
       "takeaway": "Certified Lyapunov bowl V(x) <= 0.52 guarantees recovery for all interior states (V=0.36 converges=True), while outside the rim (V=4.84) trajectories escape."
+    },
+    {
+      "lab_id": "lab05_curse_of_dimensionality_dynamic_programming",
+      "topic": "Curse of Dimensionality in Dynamic Programming",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "exact_2d_vi_origin_cost": 0.0,
+        "exact_2d_vi_offset_cost": 4.4945,
+        "k_per_axis": 50,
+        "ram_wall_crossover_dim": 5,
+        "dim_sweep": [
+          {
+            "dim_d": 2,
+            "coupled_cells": 2500,
+            "coupled_gb": 0.0,
+            "fits_1gb_ram": true,
+            "decoupled_2d_cells": 2500
+          },
+          {
+            "dim_d": 3,
+            "coupled_cells": 125000,
+            "coupled_gb": 0.001,
+            "fits_1gb_ram": true,
+            "decoupled_2d_cells": 2500
+          },
+          {
+            "dim_d": 4,
+            "coupled_cells": 6250000,
+            "coupled_gb": 0.05,
+            "fits_1gb_ram": true,
+            "decoupled_2d_cells": 5000
+          },
+          {
+            "dim_d": 5,
+            "coupled_cells": 312500000,
+            "coupled_gb": 2.5,
+            "fits_1gb_ram": false,
+            "decoupled_2d_cells": 5000
+          },
+          {
+            "dim_d": 6,
+            "coupled_cells": 15625000000,
+            "coupled_gb": 125.0,
+            "fits_1gb_ram": false,
+            "decoupled_2d_cells": 7500
+          },
+          {
+            "dim_d": 8,
+            "coupled_cells": 39062500000000,
+            "coupled_gb": 312500.0,
+            "fits_1gb_ram": false,
+            "decoupled_2d_cells": 10000
+          },
+          {
+            "dim_d": 12,
+            "coupled_cells": 244140625000000000000,
+            "coupled_gb": 1953125000000.0,
+            "fits_1gb_ram": false,
+            "decoupled_2d_cells": 15000
+          }
+        ]
+      },
+      "takeaway": "Exact 2D Value Iteration converges cleanly (origin V=0.000, offset V=4.495), but at k=50 points/axis, dense grids breach the 1 GB RAM wall at d=5 (312,500,000 cells) while decoupled 2D subsystems stay under 20,000 cells."
+    },
+    {
+      "lab_id": "lab06_passive_dynamic_walking_limit_cycles",
+      "topic": "Passive Dynamic Walking and Limit Cycles",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "spoke_half_angle_rad": 0.35,
+        "poincare_contraction_factor": 0.585,
+        "nominal_6deg_omega_star": 1.408,
+        "nominal_6deg_omega_min": 0.766,
+        "perturbed_high_converged": true,
+        "perturbed_high_final_omega": 1.409,
+        "below_basin_survived": false,
+        "below_basin_fail_step": 0,
+        "slope_sweep": [
+          {
+            "slope_deg": 1.0,
+            "omega_star": 0.575,
+            "omega_min_apex": 1.037,
+            "sustains_limit_cycle": false
+          },
+          {
+            "slope_deg": 2.0,
+            "omega_star": 0.814,
+            "omega_min_apex": 0.983,
+            "sustains_limit_cycle": false
+          },
+          {
+            "slope_deg": 3.0,
+            "omega_star": 0.996,
+            "omega_min_apex": 0.929,
+            "sustains_limit_cycle": true
+          },
+          {
+            "slope_deg": 4.0,
+            "omega_star": 1.15,
+            "omega_min_apex": 0.875,
+            "sustains_limit_cycle": true
+          },
+          {
+            "slope_deg": 6.0,
+            "omega_star": 1.408,
+            "omega_min_apex": 0.766,
+            "sustains_limit_cycle": true
+          },
+          {
+            "slope_deg": 8.0,
+            "omega_star": 1.625,
+            "omega_min_apex": 0.658,
+            "sustains_limit_cycle": true
+          }
+        ]
+      },
+      "takeaway": "On a 6-deg slope with zero torque, perturbations above omega_min=0.77 rad/s contract by 0.58x per step back to omega*=1.41 rad/s; below omega_min or below the critical slope crossover, the walker stalls on step 0."
     }
   ]
 }

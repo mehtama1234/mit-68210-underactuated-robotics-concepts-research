@@ -1,0 +1,84 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:curse-of-dimensionality-dynamic-programming",
+  "kind": "domain_synthesis",
+  "domain_id": "mit-68210-underactuated-robotics-concepts-research",
+  "title": "Why Grid-Based Exact Optimal Control Hits an Exponential Wall Past Four Dimensions",
+  "question_and_purpose": "Why can we compute the exact globally best policy for a simple pendulum in two seconds, yet never do the same grid calculation for a walking humanoid?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "grid",
+    "axes",
+    "joint",
+    "wall",
+    "fast"
+  ],
+  "layer_1_plain_answer": "A simple pendulum only tracks two numbers, angle and speed, so a 50-by-50 grid has just 2,500 squares and solves fast. Every extra joint adds two new axes and multiplies the grid size by 2,500 again. By six joints, the grid hits an impossible wall larger than computer memory. If limbs never interact, small separate grids still work.",
+  "why_ladder": {
+    "what_changed": "Hamilton-Jacobi-Bellman (HJB) dynamic programming solves global optimal control exactly on a discretized state grid, revealing why high-dimensional robots must switch to local trajectory optimization or function approximation.",
+    "why_it_helps": "Counting that a k-point grid per axis grows as k^d explains why global tabular DP solves a 2D pendulum in milliseconds yet exceeds memory limits past four dimensions.",
+    "why_that_matters": "State-space volume grows exponentially with degrees of freedom, imposing an absolute computational wall on global grid enumeration.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Checking 10 positions along a 1-meter string takes 10 checks; checking every 10 cm inside a 10-dimensional room takes ten billion checks.",
+    "disproof_test": "If a 12-joint system decouples into six completely independent 2-joint subsystems, each 2D grid stays tiny and avoids the 12D product explosion."
+  },
+  "familiar_situation": {
+    "example": "Guessing a 2-digit bike lock (100 tries) versus guessing a 12-digit vault code (one trillion tries).",
+    "what_analogy_does_not_preserve": "Physical robot dynamics are smooth and structured, which is why local trajectory optimization, LQR, and neural value approximations can still succeed where blind grids fail."
+  },
+  "concepts": [
+    {
+      "word": "grid",
+      "meaning": "A table of evenly spaced points covering all possible robot positions and speeds."
+    },
+    {
+      "word": "axes",
+      "meaning": "The independent state variables (like angle and speed) that define each grid dimension."
+    },
+    {
+      "word": "wall",
+      "meaning": "The sharp memory and time limit where exponential growth outstrips hardware."
+    }
+  ],
+  "relationships": [
+    "Each added degree of freedom adds two state axes (position and velocity).",
+    "Grid cell count grows exponentially as k^d with dimension d."
+  ],
+  "mechanism": [
+    "Discretize each continuous state axis into k grid points.",
+    "Propagate Bellman cost-to-go backwards across all k^d cells until convergence.",
+    "Above the memory wall (d > 4 at k = 50), switch to trajectory optimization, LQR, or smooth value approximation."
+  ],
+  "boundary": "At k = 50 points per axis and a 1 GB memory budget, dense grids fit up to d = 4 dimensions and overflow at d = 5 unless subsystems decouple.",
+  "precise_terms": [
+    {
+      "term": "Curse of dimensionality",
+      "plain_anchor": "Exponential k^d growth in grid cells as continuous state dimensions d increase."
+    },
+    {
+      "term": "Hamilton-Jacobi-Bellman (HJB) equation",
+      "plain_anchor": "The continuous-time global optimality condition solvable by grids in low dimensions and approximated in high dimensions."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/curse-of-dimensionality-dynamic-programming.md",
+    "source_sha256": "ebe1c42eb63313239661531efc34eda64138f40aa9191fbdac80c91920c88bff",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Tabular grid intractability does not rule out polynomial-time local or approximate optimal control on smooth dynamical systems."
+  },
+  "challenge": "Can a faster GPU cluster run exact dense 10D grid value iteration at k = 50? No—50^10 is nearly 10^17 cells, exceeding planet-scale storage and memory bandwidth.",
+  "transfer": {
+    "scenario": "An engineer uses exact grid value iteration on a 2-state battery controller and tries to extend the same grid code to a 10-state microgrid.",
+    "question": "Why does RAM overflow instantly, and what control alternatives scale to 10 states?"
+  },
+  "rubric": {
+    "strong": "Computes k^d exponential grid growth and recommends switching to MPC, trajectory optimization, LQR, or approximate RL for the 10-state microgrid.",
+    "partial": "Says 10 states is too many for a grid without quantifying exponential growth or naming scalable alternatives.",
+    "misconception": "Thinks a faster GPU cluster can run exact dense 10D grid value iteration."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
