@@ -6,6 +6,7 @@
   <title>Zero-GPU Lab — MIT 6.8210 (Underactuated Robotics)</title>
   <link rel="stylesheet" href="kit/tokens.css">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="art.css">
 </head>
 <body>
   <nav class="sd-nav">
@@ -29,26 +30,17 @@
   <span class="sd-pill">boundary_constraint</span>
   <h3>Experiment 1: Torque-Limited Pendulum (u_max = 31% of Gravity) Static vs Energy Pump</h3>
   <p>Constant max torque stalls at height 0.16 m (out of 2.00 m upright), while energy-shaping pumping reaches 1.99 m (full upright top!).</p>
-  <svg class="sd-svg" viewBox="0 0 920 144" role="img" aria-label="Max Height Reached (m, upright top = 2.00 m) With Weak Motor">
-  <text x="16" y="24" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="currentColor">Max Height Reached (m, upright top = 2.00 m) With Weak Motor</text>
-  <g font-family="system-ui, sans-serif"><text x="16" y="62" font-size="13" fill="currentColor">Brute-force constant torque</text><rect x="270" y="44" width="40" height="24" rx="4" fill="#5c534d"/><text x="320" y="61" font-size="13" font-weight="700" fill="currentColor">0.16 m (stalled)</text><text x="16" y="106" font-size="13" fill="currentColor">Energy-shaping swing-up</text><rect x="270" y="88" width="500" height="24" rx="4" fill="#b54524"/><text x="780" y="105" font-size="13" font-weight="700" fill="currentColor">1.99 m (reaches top!)</text></g>
-</svg>
+  <figure class="art-fig"><figcaption class="art-fig__head"><span>Max Height Reached (m, upright top = 2.00 m) With Weak Motor</span><span class="art-chip art-chip--simulated">Simulated</span></figcaption><ul class="art-bars" role="list"><li><span class="art-bars__lab">Brute-force constant torque</span><span class="art-bars__lane"><span class="art-bars__bar art-bars__bar--soft" style="width:8.04%"></span></span><span class="art-bars__val">0.16 m (stalled)</span></li><li><span class="art-bars__lab">Energy-shaping swing-up</span><span class="art-bars__lane"><span class="art-bars__bar" style="width:100.00%"></span></span><span class="art-bars__val">1.99 m (reaches top!)</span></li></ul><p class="art-bars__axis">Bars are drawn to scale from zero.</p><p class="art-fig__src">Source: experiments/results/summary.json, written by experiments/run_all.py</p></figure>
 </div><div class="sd-box">
   <span class="sd-pill">sample_support</span>
   <h3>Experiment 2: Lyapunov Bowl V(x) Decreases Monotonically Along Motion</h3>
   <p>Starting from x=2.0 (V=2.00), Lyapunov energy shrinks monotonically to 1.56 (1s), 0.35 (2.5s), and 0.25 (4s), proving convergence.</p>
-  <svg class="sd-svg" viewBox="0 0 920 232" role="img" aria-label="Lyapunov Energy V(x) Over Time (strictly non-increasing)">
-  <text x="16" y="24" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="currentColor">Lyapunov Energy V(x) Over Time (strictly non-increasing)</text>
-  <g font-family="system-ui, sans-serif"><text x="16" y="62" font-size="13" fill="currentColor">t = 0.0 s</text><rect x="270" y="44" width="500" height="24" rx="4" fill="#5c534d"/><text x="780" y="61" font-size="13" font-weight="700" fill="currentColor">V = 2.000</text><text x="16" y="106" font-size="13" fill="currentColor">t = 1.0 s</text><rect x="270" y="88" width="390" height="24" rx="4" fill="#5c534d"/><text x="670" y="105" font-size="13" font-weight="700" fill="currentColor">V = 1.561</text><text x="16" y="150" font-size="13" fill="currentColor">t = 2.5 s</text><rect x="270" y="132" width="87" height="24" rx="4" fill="#5c534d"/><text x="367" y="149" font-size="13" font-weight="700" fill="currentColor">V = 0.348</text><text x="16" y="194" font-size="13" fill="currentColor">t = 4.0 s</text><rect x="270" y="176" width="62" height="24" rx="4" fill="#b54524"/><text x="342" y="193" font-size="13" font-weight="700" fill="currentColor">V = 0.249</text></g>
-</svg>
+  <figure class="art-fig"><figcaption class="art-fig__head"><span>Lyapunov Energy V(x) Over Time (strictly non-increasing)</span><span class="art-chip art-chip--simulated">Simulated</span></figcaption><ul class="art-bars" role="list"><li><span class="art-bars__lab">t = 0.0 s</span><span class="art-bars__lane"><span class="art-bars__bar art-bars__bar--soft" style="width:100.00%"></span></span><span class="art-bars__val">V = 2.000</span></li><li><span class="art-bars__lab">t = 1.0 s</span><span class="art-bars__lane"><span class="art-bars__bar art-bars__bar--soft" style="width:78.05%"></span></span><span class="art-bars__val">V = 1.561</span></li><li><span class="art-bars__lab">t = 2.5 s</span><span class="art-bars__lane"><span class="art-bars__bar art-bars__bar--soft" style="width:17.40%"></span></span><span class="art-bars__val">V = 0.348</span></li><li><span class="art-bars__lab">t = 4.0 s</span><span class="art-bars__lane"><span class="art-bars__bar" style="width:12.45%"></span></span><span class="art-bars__val">V = 0.249</span></li></ul><p class="art-bars__axis">Bars are drawn to scale from zero.</p><p class="art-fig__src">Source: experiments/results/summary.json, written by experiments/run_all.py</p></figure>
 </div><div class="sd-box">
   <span class="sd-pill">boundary_constraint</span>
   <h3>Experiment 3: Grid Size Explodes From 400 Cells (2D) to 10^15.6 Cells (12D)</h3>
   <p>At just 20 grid points per axis, a 2D pendulum needs 400 cells while a 12D quadrotor needs 4.1 x 10^15 cells—making dense global grid DP impossible.</p>
-  <svg class="sd-svg" viewBox="0 0 920 232" role="img" aria-label="Log10 of Dense Grid Cells (k=20 per axis)">
-  <text x="16" y="24" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="currentColor">Log10 of Dense Grid Cells (k=20 per axis)</text>
-  <g font-family="system-ui, sans-serif"><text x="16" y="62" font-size="13" fill="currentColor">2D Pendulum</text><rect x="270" y="44" width="83" height="24" rx="4" fill="#5c534d"/><text x="363" y="61" font-size="13" font-weight="700" fill="currentColor">10^2.6 cells</text><text x="16" y="106" font-size="13" fill="currentColor">4D Cart-Pole</text><rect x="270" y="88" width="166" height="24" rx="4" fill="#5c534d"/><text x="446" y="105" font-size="13" font-weight="700" fill="currentColor">10^5.2 cells</text><text x="16" y="150" font-size="13" fill="currentColor">6D Quadrotor planar</text><rect x="270" y="132" width="250" height="24" rx="4" fill="#5c534d"/><text x="530" y="149" font-size="13" font-weight="700" fill="currentColor">10^7.8 cells</text><text x="16" y="194" font-size="13" fill="currentColor">12D 3D Quadrotor</text><rect x="270" y="176" width="500" height="24" rx="4" fill="#b54524"/><text x="780" y="193" font-size="13" font-weight="700" fill="currentColor">10^15.6 cells</text></g>
-</svg>
+  <figure class="art-fig"><figcaption class="art-fig__head"><span>Log10 of Dense Grid Cells (k=20 per axis)</span><span class="art-chip art-chip--simulated">Simulated</span></figcaption><ul class="art-bars" role="list"><li><span class="art-bars__lab">2D Pendulum</span><span class="art-bars__lane"><span class="art-bars__bar art-bars__bar--soft" style="width:16.66%"></span></span><span class="art-bars__val">10^2.6 cells</span></li><li><span class="art-bars__lab">4D Cart-Pole</span><span class="art-bars__lane"><span class="art-bars__bar art-bars__bar--soft" style="width:33.31%"></span></span><span class="art-bars__val">10^5.2 cells</span></li><li><span class="art-bars__lab">6D Quadrotor planar</span><span class="art-bars__lane"><span class="art-bars__bar art-bars__bar--soft" style="width:50.03%"></span></span><span class="art-bars__val">10^7.8 cells</span></li><li><span class="art-bars__lab">12D 3D Quadrotor</span><span class="art-bars__lane"><span class="art-bars__bar" style="width:100.00%"></span></span><span class="art-bars__val">10^15.6 cells</span></li></ul><p class="art-bars__axis">Bars are drawn to scale from zero.</p><p class="art-fig__src">Source: experiments/results/summary.json, written by experiments/run_all.py</p></figure>
 </div></section></main>
 
   <footer class="sd-footer">
@@ -60,11 +52,13 @@
   <script>
     (function () {
       var btn = document.getElementById("themeToggle");
+      var root = document.documentElement;
       var saved = localStorage.getItem("sd-theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
       btn.addEventListener("click", function () {
-        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", cur);
+        var now = root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var cur = now === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", cur);
         localStorage.setItem("sd-theme", cur);
       });
     })();

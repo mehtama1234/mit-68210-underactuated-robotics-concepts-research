@@ -8,6 +8,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import artwork
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 PACKETS_DIR = ROOT / "analysis" / "why-ladder"
@@ -27,130 +29,150 @@ def sha256_file(p: Path) -> str:
     return h.hexdigest()
 
 
-READER_CSS = """/* Local-only Signal Desk Reader layered on kit tokens */
+READER_CSS = """/* Local-only Signal Desk Reader layered on kit tokens. Colours are kit tokens, so dark mode follows the system. */
 body {
   margin: 0;
-  font-family: var(--serif, "Source Serif 4", Georgia, serif);
-  background: var(--bg, #f7f3eb);
-  color: var(--ink, #1f1a17);
+  font-family: var(--font-body, "Source Serif 4", Georgia, serif);
+  background: var(--page);
+  color: var(--ink);
   line-height: 1.65;
+  font-size: 17px;
 }
+a { color: var(--ink); }
 .sd-nav {
   position: sticky;
   top: 0;
   z-index: 40;
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 1.5rem;
-  background: var(--bg, #f7f3eb);
-  border-bottom: 1px solid var(--rule, rgba(31,26,23,0.14));
-  font-family: var(--sans, "IBM Plex Sans Condensed", system-ui, sans-serif);
+  padding: 0.25rem 1.25rem;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-label, "IBM Plex Sans Condensed", system-ui, sans-serif);
 }
-.sd-nav a { color: inherit; text-decoration: none; margin-right: 1.1rem; font-weight: 600; font-size: 0.95rem; }
-.sd-nav a:hover { color: var(--accent, #b54524); }
-.sd-brand { font-family: var(--display, "Fraunces", Georgia, serif); font-weight: 700; font-size: 1.05rem; }
+.sd-nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 3px; margin-right: 1rem; font-weight: 600; font-size: 15px; }
+.sd-brand { font-family: var(--font-display, "Fraunces", Georgia, serif); font-weight: 700; font-size: 1.05rem; }
+.sd-brand a { text-decoration: none; }
 .sd-hero {
-  background: #231b17;
-  color: #f6f0e6;
-  padding: 3.2rem 1.5rem 2.8rem;
+  background: var(--espresso);
+  color: var(--on-espresso);
+  padding: 2.6rem 0 2.4rem;
 }
-.sd-wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.25rem; }
+.sd-wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; }
+.sd-first { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem; align-items: center; }
+.sd-first .art-fig { color: var(--ink); }
+.sd-first--wide { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+@media (max-width: 900px) { .sd-first { grid-template-columns: minmax(0, 1fr); } }
 .sd-kicker {
-  font-family: var(--sans, system-ui, sans-serif);
+  font-family: var(--font-label, system-ui, sans-serif);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 0.78rem;
-  color: #d97a54;
+  font-size: 14px;
+  color: var(--on-espresso-muted, var(--on-espresso));
   margin-bottom: 0.5rem;
 }
 .sd-hero h1 {
-  font-family: var(--display, "Fraunces", Georgia, serif);
+  font-family: var(--font-display, "Fraunces", Georgia, serif);
   font-size: clamp(1.9rem, 3.6vw, 2.9rem);
   line-height: 1.15;
   margin: 0.25rem 0 0.85rem;
+  display: flex; gap: 0.6rem; align-items: center;
 }
-.sd-hero .sd-lead { font-style: italic; font-size: 1.15rem; max-width: 760px; color: #e8ded0; }
+.sd-hero h1 .art-ic--lg { width: 44px; height: 44px; color: var(--ink); }
+.sd-hero .sd-lead { font-size: 1.12rem; max-width: 760px; color: var(--on-espresso); }
+.sd-hero .sd-ask { font-style: italic; font-size: 1.05rem; max-width: 760px; color: var(--on-espresso-muted, var(--on-espresso)); }
+.sd-hero a { color: var(--on-espresso); }
 .sd-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.9rem;
-  margin-top: 1.8rem;
+  max-width: 760px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.4rem;
 }
 .sd-stat {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 10px;
-  padding: 0.9rem 1rem;
+  border: 1px solid var(--espresso-rule, var(--on-espresso-muted));
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
 }
-.sd-stat strong { display: block; font-size: 1.65rem; font-family: var(--display, Georgia, serif); color: #f7c7a9; }
-.sd-stat span { font-size: 0.82rem; font-family: var(--sans, system-ui, sans-serif); color: #d6c9b8; }
-.sd-section { padding: 2.4rem 0; border-bottom: 1px solid var(--rule, rgba(31,26,23,0.12)); }
+.sd-stat strong { display: block; font-size: 1.5rem; font-family: var(--font-display, Georgia, serif); color: var(--on-espresso); }
+.sd-stat span { font-size: 14px; font-family: var(--font-label, system-ui, sans-serif); color: var(--on-espresso-muted, var(--on-espresso)); }
+.sd-section { padding: 2.4rem 0; border-bottom: 1px solid var(--line); }
 .sd-section h2 {
-  font-family: var(--display, "Fraunces", Georgia, serif);
+  font-family: var(--font-display, "Fraunces", Georgia, serif);
   font-size: 1.6rem;
   margin: 0 0 1rem;
 }
+.sd-steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; counter-reset: st; }
+.sd-steps li { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; counter-increment: st; }
+.sd-steps li b { display: block; font-family: var(--font-label, system-ui, sans-serif); font-size: 15px; }
+.sd-steps li b::before { content: counter(st) ". "; }
+.sd-steps li span { font-size: 15px; color: var(--muted); }
 .sd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
 .sd-card {
-  background: var(--surface, #fffdf9);
-  border: 1px solid var(--rule, rgba(31,26,23,0.14));
-  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   padding: 1.15rem 1.25rem;
   text-decoration: none;
   color: inherit;
   display: block;
 }
-.sd-card:hover { border-color: #b54524; }
+.sd-card:hover { border-color: var(--ink); }
+.sd-card__top { display: flex; align-items: center; gap: 0.7rem; justify-content: space-between; }
 .sd-pill {
   display: inline-block;
-  font-family: var(--sans, system-ui, sans-serif);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.18rem 0.5rem;
+  font-family: var(--font-label, system-ui, sans-serif);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.55rem;
   border-radius: 999px;
-  background: rgba(181,69,36,0.12);
-  color: #9b3518;
+  border: 1px solid var(--line);
+  background: var(--page);
+  color: var(--ink);
   margin-bottom: 0.45rem;
 }
-.sd-card h3 { font-family: var(--display, Georgia, serif); margin: 0.2rem 0 0.5rem; font-size: 1.15rem; }
-.sd-card p { margin: 0; font-size: 0.95rem; opacity: 0.88; }
+.sd-card h3 { font-family: var(--font-display, Georgia, serif); margin: 0.4rem 0 0.5rem; font-size: 1.15rem; }
+.sd-card p { margin: 0; font-size: 16px; color: var(--muted); }
+.sd-topics { background: var(--paper); border-bottom: 1px solid var(--line); }
+.sd-topics ul { list-style: none; margin: 0; padding: 0.3rem 0; display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; }
+.sd-topics a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; font-family: var(--font-label, system-ui, sans-serif); font-size: 15px; color: var(--ink); }
+.sd-topics a[aria-current] { font-weight: 700; text-decoration-thickness: 2px; }
 .sd-box {
-  background: var(--surface, #fffdf9);
-  border: 1px solid var(--rule, rgba(31,26,23,0.14));
-  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   padding: 1.25rem 1.4rem;
   margin-bottom: 1.2rem;
 }
-.sd-rung { border-left: 3px solid #b54524; padding-left: 0.9rem; margin: 0.85rem 0; }
+.sd-box h3 { margin-top: 0; }
+.sd-rung { border-left: 3px solid var(--ink); padding-left: 0.9rem; margin: 0.85rem 0; }
 .sd-rung-label {
-  font-family: var(--sans, system-ui, sans-serif);
-  font-size: 0.78rem;
+  font-family: var(--font-label, system-ui, sans-serif);
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #b54524;
+  color: var(--ink);
   font-weight: 700;
 }
-.sd-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-.sd-table th, .sd-table td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--rule, rgba(31,26,23,0.14)); }
-.sd-table th { font-family: var(--sans, system-ui, sans-serif); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
-.sd-svg { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--rule, rgba(31,26,23,0.14)); background: var(--surface, #fffdf9); }
-.sd-footer { background: #231b17; color: #d6c9b8; padding: 2rem 1.5rem; font-family: var(--sans, system-ui, sans-serif); font-size: 0.88rem; }
-.sd-footer a { color: #f7c7a9; }
-[data-theme="dark"] body, body.dark { background: #171311; color: #ece4d8; }
-[data-theme="dark"] .sd-nav, body.dark .sd-nav { background: #171311; border-color: rgba(255,255,255,0.12); }
-[data-theme="dark"] .sd-card, [data-theme="dark"] .sd-box, [data-theme="dark"] .sd-svg,
-body.dark .sd-card, body.dark .sd-box, body.dark .sd-svg { background: #221c19; border-color: rgba(255,255,255,0.14); color: #ece4d8; }
-[data-theme="dark"] .sd-pill, body.dark .sd-pill { background: rgba(217,122,84,0.2); color: #f7c7a9; }
+.sd-table-wrap { overflow-x: auto; }
+.sd-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.sd-table th, .sd-table td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); }
+.sd-table th { font-family: var(--font-label, system-ui, sans-serif); font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; }
+code { overflow-wrap: anywhere; }
+.sd-footer { background: var(--espresso); color: var(--on-espresso); padding: 2rem 1.5rem; font-family: var(--font-label, system-ui, sans-serif); font-size: 15px; }
+.sd-footer a { color: var(--on-espresso); }
 .sd-btn {
-  font-family: var(--sans, system-ui, sans-serif);
-  font-size: 0.82rem;
+  font-family: var(--font-label, system-ui, sans-serif);
+  font-size: 15px;
+  min-height: 44px;
   border: 1px solid currentColor;
   background: transparent;
   color: inherit;
   border-radius: 6px;
-  padding: 0.3rem 0.65rem;
+  padding: 0.3rem 0.8rem;
   cursor: pointer;
 }
 """
@@ -165,6 +187,7 @@ def page_shell(title: str, meta: dict, body: str) -> str:
   <title>{esc(title)} — {esc(meta["short_title"])}</title>
   <link rel="stylesheet" href="kit/tokens.css">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="art.css">
 </head>
 <body>
   <nav class="sd-nav">
@@ -186,11 +209,13 @@ def page_shell(title: str, meta: dict, body: str) -> str:
   <script>
     (function () {{
       var btn = document.getElementById("themeToggle");
+      var root = document.documentElement;
       var saved = localStorage.getItem("sd-theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
       btn.addEventListener("click", function () {{
-        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", cur);
+        var now = root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var cur = now === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", cur);
         localStorage.setItem("sd-theme", cur);
       }});
     }})();
@@ -200,50 +225,43 @@ def page_shell(title: str, meta: dict, body: str) -> str:
 """
 
 
-def pipeline_svg(packet_count: int, exp_count: int) -> str:
-    return f"""<svg class="sd-svg" viewBox="0 0 1160 220" role="img" aria-label="First-Principles Pipeline">
-  <rect x="0" y="0" width="1160" height="220" fill="none"/>
-  <g font-family="system-ui, sans-serif" font-size="14">
-    <rect x="28" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-    <text x="48" y="80" font-weight="700" fill="currentColor">1. Pinned Sources</text>
-    <text x="48" y="106" fill="currentColor" opacity="0.8">Official lectures &amp; chapters</text>
-    <text x="48" y="130" fill="currentColor" opacity="0.8">SHA-256 verified on disk</text>
-    <line x1="268" y1="105" x2="318" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
-    <rect x="318" y="45" width="250" height="120" rx="12" fill="none" stroke="#b54524" stroke-width="2.5"/>
-    <text x="338" y="80" font-weight="700" fill="#b54524">2. 5-Rung Why-Ladder</text>
-    <text x="338" y="106" fill="currentColor" opacity="0.85">{packet_count} validated MML packets</text>
-    <text x="338" y="130" fill="currentColor" opacity="0.85">Everyday words to 6 limits</text>
-    <line x1="568" y1="105" x2="618" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
-    <rect x="618" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-    <text x="638" y="80" font-weight="700" fill="currentColor">3. Zero-GPU Lab</text>
-    <text x="638" y="106" fill="currentColor" opacity="0.8">{exp_count} deterministic experiments</text>
-    <text x="638" y="130" fill="currentColor" opacity="0.8">Measured local reruns</text>
-    <line x1="858" y1="105" x2="908" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
-    <rect x="908" y="45" width="224" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-    <text x="928" y="80" font-weight="700" fill="currentColor">4. Meaning Review</text>
-    <text x="928" y="106" fill="currentColor" opacity="0.8">Human gate + transfer</text>
-    <text x="928" y="130" fill="currentColor" opacity="0.8">Atlas-ready graph</text>
-  </g>
-</svg>"""
+def pipeline_steps(packet_count: int, exp_count: int) -> str:
+    steps = [
+        ("Pinned Sources", "Official lectures &amp; chapters, SHA-256 verified on disk"),
+        ("5-Rung Why-Ladder", f"{packet_count} validated MML packets, everyday words to 6 limits"),
+        ("Zero-GPU Lab", f"{exp_count} deterministic experiments, measured local reruns"),
+        ("Meaning Review", "Human gate + transfer, atlas-ready graph"),
+    ]
+    return '<ol class="sd-steps">' + "".join(f"<li><b>{t}</b><span>{d}</span></li>" for t, d in steps) + "</ol>"
 
 
-def bar_svg(title: str, bars: list[dict]) -> str:
-    max_val = max((abs(float(b["value"])) for b in bars), default=1.0) or 1.0
-    rows = []
-    h = 56 + len(bars) * 44
-    for idx, b in enumerate(bars):
-        y = 44 + idx * 44
-        w = max(8, int((abs(float(b["value"])) / max_val) * 500))
-        color = "#b54524" if b.get("highlight") else "#5c534d"
-        rows.append(
-            f'<text x="16" y="{y + 18}" font-size="13" fill="currentColor">{esc(b["label"])}</text>'
-            f'<rect x="270" y="{y}" width="{w}" height="24" rx="4" fill="{color}"/>'
-            f'<text x="{280 + w}" y="{y + 17}" font-size="13" font-weight="700" fill="currentColor">{esc(b["display"])}</text>'
-        )
-    return f"""<svg class="sd-svg" viewBox="0 0 920 {h}" role="img" aria-label="{esc(title)}">
-  <text x="16" y="24" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="currentColor">{esc(title)}</text>
-  <g font-family="system-ui, sans-serif">{''.join(rows)}</g>
-</svg>"""
+# One line icon and one house drawing for each packet. The drawings come from the house course boards
+# (see art/); none of them carries a number, so each is labelled Illustrative.
+TOPIC_ART = {
+    "energy-shaping-pendulum-swingup": ("swing", "Unit1Fig1", "art-1",
+        "A small pendulum pushed along its swing adds one block of energy on each pass. The stack rises toward the dotted upright level."),
+    "passive-dynamic-walking-limit-cycles": ("walker", "Unit1Fig2", "art-1",
+        "A walker's steps form a loop on the floor. A bump inside the dotted zone dies away. A bump outside it ends in the pothole."),
+    "curse-of-dimensionality-dynamic-programming": ("grid", "Unit2Hero", "art-2",
+        "One axis needs a short row of cells. Two axes need a flat grid. Three axes need a solid block, far larger than the grid."),
+    "lqr-linearization-and-riccati-feedback": ("tangent", "Unit2Fig2", "art-2",
+        "A straight line touches the real curve at the upright point. The two agree near upright and part at a large tilt."),
+    "lyapunov-region-of-attraction": ("bowl", "Unit3Hero", "art-3",
+        "Paths from four starts inside the rim run down to the target at the bottom of the bowl. A start outside the rim runs away."),
+    "direct-collocation-trajectory-optimization": ("pins", "Unit3Fig2", "art-3",
+        "Top: one long aim from the start drifts far off by the end. Bottom: pinned checkpoints joined by links keep each error local."),
+}
+HOME_CAPTION = ("A pendulum on a post with a weak motor at its base. The dotted path swings wider on each pass until the "
+                "ball reaches the top. There a balancing rule takes over.")
+
+
+def topic_nav(packets: list[dict], current: str = "") -> str:
+    items = []
+    for p in packets:
+        ic = TOPIC_ART.get(p["_slug"], ("swing",))[0]
+        cur = ' aria-current="page"' if p["_slug"] == current else ""
+        items.append(f'<li><a href="packet-{esc(p["_slug"])}.html"{cur}>{artwork.icon(ic)}{esc(p["title"])}</a></li>')
+    return f'<nav class="sd-topics" aria-label="Topics"><div class="sd-wrap"><ul>{"".join(items)}</ul></div></nav>'
 
 
 def main() -> int:
@@ -260,34 +278,40 @@ def main() -> int:
 
     SITE.mkdir(parents=True, exist_ok=True)
     (SITE / "reader.css").write_text(READER_CSS, encoding="utf-8")
+    (SITE / "art.css").write_text(artwork.css(), encoding="utf-8")
 
     cards = []
     for p in packets:
         mml = p["mml"]
+        ic = TOPIC_ART.get(p["_slug"], ("swing",))[0]
         cards.append(f"""<a class="sd-card" href="packet-{esc(p['_slug'])}.html">
-  <span class="sd-pill">{esc(p['why_ladder']['fundamental_limit'])}</span>
+  <div class="sd-card__top"><span class="sd-pill">{esc(p['why_ladder']['fundamental_limit'])}</span>{artwork.icon(ic, big=True)}</div>
   <h3>{esc(p['title'])}</h3>
   <p>{esc(mml['question_and_purpose'])}</p>
 </a>""")
 
     index_body = f"""
   <header class="sd-hero">
-    <div class="sd-wrap">
+    <div class="sd-wrap sd-first sd-first--wide">
+     <div>
       <div class="sd-kicker">{esc(meta["institution"])} · {esc(meta["term"])}</div>
-      <h1>{esc(meta["hero_question"])}</h1>
-      <p class="sd-lead">{esc(meta["hero_answer"])}</p>
+      <h1>{esc(meta["title"])}</h1>
+      <p class="sd-lead">These are study notes on {esc(meta["title"])}, built from the contents page of the official course notes. They are for readers who want to know how people, birds and agile robots move with fewer motors than joints. You will learn how a controller adds energy to a swing, checks that a motion settles, and plans a path within the robot's limits.</p>
+      <p class="sd-ask">{esc(meta["hero_question"])}</p>
       <div class="sd-stats">
         <div class="sd-stat"><strong>{len(packets)}</strong><span>Validated Why-Ladder Packets</span></div>
         <div class="sd-stat"><strong>{len(limits)}</strong><span>Fundamental Limits Covered</span></div>
         <div class="sd-stat"><strong>{len(experiments)}</strong><span>Zero-GPU Verification Labs</span></div>
         <div class="sd-stat"><strong>{esc(meta["source_count"])}</strong><span>Pinned Primary Source Files</span></div>
       </div>
+     </div>
+     {artwork.figure("Unit1Hero", "art-1", "Swing up with a weak motor", "Illustrative", HOME_CAPTION)}
     </div>
   </header>
   <main class="sd-wrap">
     <section class="sd-section">
       <h2>First-Principles Pipeline</h2>
-      {pipeline_svg(len(packets), len(experiments))}
+      {pipeline_steps(len(packets), len(experiments))}
     </section>
     <section class="sd-section">
       <h2>Core Concept Packets (Everyday Words First)</h2>
@@ -306,14 +330,21 @@ def main() -> int:
             for t in mml["precise_terms"]
         )
         spans_html = "".join(f"<li><code>{esc(s)}</code></li>" for s in mml["evidence"]["source_spans"])
+        ic, art_name, scope, caption = TOPIC_ART[p["_slug"]]
+        fig = artwork.figure(art_name, scope, "The mechanism, drawn", "Illustrative", caption)
+        wide = " sd-first--wide" if art_name.endswith("Hero") else ""
         pkt_body = f"""
   <header class="sd-hero">
-    <div class="sd-wrap">
+    <div class="sd-wrap sd-first{wide}">
+     <div>
       <div class="sd-kicker">{esc(p["id"])} · {esc(wl["fundamental_limit"])}</div>
-      <h1>{esc(p["title"])}</h1>
+      <h1>{artwork.icon(ic, big=True)}<span>{esc(p["title"])}</span></h1>
       <p class="sd-lead">{esc(mml["question_and_purpose"])}</p>
+     </div>
+     {fig}
     </div>
   </header>
+  {topic_nav(packets, p["_slug"])}
   <main class="sd-wrap">
     <section class="sd-section">
       <h2>Layer 1 — Everyday Words First</h2>
@@ -348,7 +379,7 @@ def main() -> int:
     <section class="sd-section">
       <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
       <div class="sd-box">
-        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody>{terms_html}</tbody></table>
+        <div class="sd-table-wrap"><table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody>{terms_html}</tbody></table></div>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>{esc(prov["source"])}</code> (SHA-256: <code>{esc(prov["sha256"][:16])}...</code>, scope: <code>{esc(prov["inspection_scope"])}</code>)</p>
         <p><strong>Review gate:</strong> <code>{esc(p["review_status"])}</code> (<code>claims_allowed: {str(p["claims_allowed"]).lower()}</code>)</p>
         <p><strong>Evidence boundaries:</strong> {esc(mml["evidence"]["evidence_boundaries"])}</p>
@@ -365,7 +396,7 @@ def main() -> int:
   <span class="sd-pill">{esc(ex["limit"])}</span>
   <h3>{esc(ex["title"])}</h3>
   <p>{esc(ex["finding"])}</p>
-  {bar_svg(ex["chart_title"], ex["bars"])}
+  {artwork.bars(ex["chart_title"], [{"label": b["label"], "value": b["value"], "display": b["display"], "strong": b.get("highlight")} for b in ex["bars"]], "Simulated", "experiments/results/summary.json, written by experiments/run_all.py", "Bars are drawn to scale from zero.")}
 </div>""")
     exp_body = f"""
   <header class="sd-hero">
@@ -391,14 +422,14 @@ def main() -> int:
     <div class="sd-wrap">
       <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
       <h1>Pinned Sources &amp; Review Gate</h1>
-      <p class="sd-lead">Official course URL: <a style="color:#f7c7a9" href="{esc(meta['official_url'])}">{esc(meta['official_url'])}</a></p>
+      <p class="sd-lead">Official course URL: <a href="{esc(meta['official_url'])}">{esc(meta['official_url'])}</a></p>
     </div>
   </header>
   <main class="sd-wrap"><section class="sd-section">
-    <table class="sd-table">
+    <div class="sd-table-wrap"><table class="sd-table">
       <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
       <tbody>{''.join(src_rows)}</tbody>
-    </table>
+    </table></div>
   </section></main>
 """
     (SITE / "sources.html").write_text(page_shell("Evidence Ledger", meta, src_body), encoding="utf-8")

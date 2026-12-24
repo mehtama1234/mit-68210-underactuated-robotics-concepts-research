@@ -1,0 +1,55 @@
+<svg class="iso iso-c" viewBox="0 60 320 320" role="img" aria-label="A walker steps around a rust loop on the floor. A dotted zone surrounds the loop, a bump inside the zone spirals back to the loop, and a dark pothole lies outside the zone." focusable="false">
+          <defs>
+            <pattern id="mit68210-1-hc68402" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line class="hatch" x1="0" y1="0" x2="0" y2="6" />
+            </pattern>
+          </defs>
+          <g class="sc">
+            <polygon class="shadow" fill="url(#mit68210-1-hc68402)" points="160,130 318,205 160,287 2,205" />
+            <polygon class="slab fb" points="10,191 160,266 160,273 10,198" />
+            <polygon class="slab fa" points="310,191 160,266 160,273 310,198" />
+            <polygon class="slab ft" points="160,116 310,191 160,266 10,191" />
+            <path class="cl" d="M223 222.5L217 225L210 226.9L202.1 228.1L193.6 228.8L184.4 228.8L174.8 228.1L165 226.8L155.1 224.9L145.3 222.5L135.7 219.4L126.6 215.9L118 212L110.1 207.7L103.1 203.1L97.1 198.3L92.1 193.4L88.3 188.5L85.8 183.6L84.5 178.8L84.4 174.2L85.7 169.9L88.3 166L92.1 162.5L97 159.5L103 157L110 155.1L117.9 153.9L126.4 153.2L135.6 153.2L145.2 153.9L155 155.2L164.9 157.1L174.7 159.5L184.3 162.6L193.4 166.1L202 170L209.9 174.3L216.9 178.9L222.9 183.7L227.9 188.6L231.7 193.5L234.2 198.4L235.5 203.2L235.6 207.8L234.3 212.1L231.7 216L227.9 219.5L223 222.5" />
+            <path class="bar" d="M205 213.5L201.1 215.1L196.5 216.2L191.2 217L185.5 217.2L179.3 217.1L172.7 216.5L166 215.4L159.1 213.9L152.3 212.1L145.6 209.9L139.1 207.3L133 204.5L127.4 201.4L122.3 198.2L117.8 194.9L114.1 191.4L111.2 188L109.1 184.6L107.9 181.4L107.5 178.3L108.1 175.4L109.5 172.8L111.9 170.5L115 168.5L118.9 166.9L123.5 165.8L128.8 165L134.5 164.8L140.7 164.9L147.3 165.5L154 166.6L160.9 168.1L167.7 169.9L174.4 172.1L180.9 174.7L187 177.5L192.6 180.6L197.7 183.8L202.2 187.1L205.9 190.6L208.8 194L210.9 197.4L212.1 200.6L212.5 203.7L211.9 206.6L210.5 209.2L208.1 211.5L205 213.5" />
+            <polygon class="f fb" points="187.5,216.5 195,220.2 195,217.2 187.5,213.5" />
+            <polygon class="f fa" points="202.5,216.5 195,220.2 195,217.2 202.5,213.5" />
+            <polygon class="f ft" points="195,209.7 202.5,213.5 195,217.2 187.5,213.5" />
+            <polygon class="f fb" points="124.2,203.8 131.7,207.6 131.7,204.6 124.2,200.8" />
+            <polygon class="f fa" points="139.2,203.8 131.7,207.6 131.7,204.6 139.2,200.8" />
+            <polygon class="f ft" points="131.7,197.1 139.2,200.8 131.7,204.6 124.2,200.8" />
+            <polygon class="f fb" points="102.3,172.4 109.8,176.1 109.8,173.1 102.3,169.4" />
+            <polygon class="f fa" points="117.3,172.4 109.8,176.1 109.8,173.1 117.3,169.4" />
+            <polygon class="f ft" points="109.8,165.6 117.3,169.4 109.8,173.1 102.3,169.4" />
+            <polygon class="f fb" points="154,168.2 161.5,172 161.5,169 154,165.2" />
+            <polygon class="f fa" points="169,168.2 161.5,172 161.5,169 169,165.2" />
+            <polygon class="f ft" points="161.5,161.5 169,165.2 161.5,169 154,165.2" />
+            <polygon class="f fb" points="203.4,197.4 210.9,201.2 210.9,198.2 203.4,194.4" />
+            <polygon class="f fa" points="218.4,197.4 210.9,201.2 210.9,198.2 218.4,194.4" />
+            <polygon class="f ft" points="210.9,190.7 218.4,194.4 210.9,198.2 203.4,194.4" />
+            <polygon class="f fb" points="106.8,167.9 109.8,169.4 109.8,135.4 106.8,133.9" />
+            <polygon class="f fa" points="112.8,167.9 109.8,169.4 109.8,135.4 112.8,133.9" />
+            <polygon class="f ft" points="109.8,132.4 112.8,133.9 109.8,135.4 106.8,133.9" />
+            <polygon class="f fb" points="113.6,171.3 116.6,172.8 116.6,138.8 113.6,137.3" />
+            <polygon class="f fa" points="119.6,171.3 116.6,172.8 116.6,138.8 119.6,137.3" />
+            <polygon class="f ft" points="116.6,135.8 119.6,137.3 116.6,138.8 113.6,137.3" />
+            <circle class="dot kept" cx="112.8" cy="132.4" r="6.5" />
+            <path class="wirehead" d="M144.8 213.6L138.6 207.1L147.5 205.4" />
+            <path class="cl" d="M214.4 180.8L211.2 179.7L207.9 178.7L204.6 177.8L201.4 176.9L198.1 176.2L195 175.5L191.8 174.9L188.7 174.4L185.6 173.9L182.6 173.6L179.7 173.3L176.9 173.1" />
+            <path class="wirehead" d="M184.5 178L176.9 173.1L185.1 169.4" />
+            <circle class="dot off" cx="214.4" cy="180.8" r="4" />
+            <path class="ah" d="M287.5 197.8L286.6 198.1L285.6 198.3L284.4 198.5L283.1 198.5L281.7 198.5L280.2 198.3L278.6 198.1L277.1 197.7L275.5 197.3L273.9 196.8L272.4 196.2L271 195.5L269.7 194.8L268.5 194L267.4 193.3L266.6 192.5L265.8 191.7L265.3 190.9L265 190.2L264.9 189.5L265 188.8L265.3 188.2L265.8 187.7L266.5 187.2L267.4 186.9L268.4 186.7L269.6 186.5L270.9 186.5L272.3 186.5L273.8 186.7L275.4 186.9L276.9 187.3L278.5 187.7L280.1 188.2L281.6 188.8L283 189.5L284.3 190.2L285.5 191L286.6 191.7L287.4 192.5L288.2 193.3L288.7 194.1L289 194.8L289.1 195.5L289 196.2L288.7 196.8L288.2 197.3L287.5 197.8Z" />
+          </g>
+          <text class="call2" x="241.4" y="178.2" text-anchor="start">catch zone</text>
+          <text class="call2" x="282" y="236" text-anchor="middle">pothole</text>
+          <text class="call2" x="160" y="272" text-anchor="middle">bump returns</text>
+          <g class="lab-g">
+            <text class="nm rust" x="160" y="312" text-anchor="middle">Fall and catch</text>
+            <text class="sy" x="160" y="336" text-anchor="middle">one loop, checked per step</text>
+            <g class="ic" transform="translate(89.7 348) scale(1)">
+              <path class="r" d="M6 12a6 6 0 1 1 2 4.5" />
+              <path class="r" d="M5 17v-3.5h3.5" />
+              <path class="a" d="M10 11.5h4v1.5h-4z" />
+            </g>
+            <text class="vd rust" x="119.7" y="366">Loop of steps</text>
+          </g>
+        </svg>

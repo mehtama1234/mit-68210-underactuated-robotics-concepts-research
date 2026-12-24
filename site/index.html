@@ -6,6 +6,7 @@
   <title>Start — MIT 6.8210 (Underactuated Robotics)</title>
   <link rel="stylesheet" href="kit/tokens.css">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="art.css">
 </head>
 <body>
   <nav class="sd-nav">
@@ -19,70 +20,121 @@
   </nav>
   
   <header class="sd-hero">
-    <div class="sd-wrap">
+    <div class="sd-wrap sd-first sd-first--wide">
+     <div>
       <div class="sd-kicker">MIT CSAIL · Russ Tedrake (Updated 2026)</div>
-      <h1>How do humans, birds, and agile robots move dynamically when they have fewer motors than degrees of freedom?</h1>
-      <p class="sd-lead">Instead of fighting gravity with brute torque, underactuated controllers pump energy into natural dynamics, certify stability with Lyapunov bowls, and plan trajectories around physical limits.</p>
+      <h1>MIT 6.8210: Underactuated Robotics</h1>
+      <p class="sd-lead">These are study notes on MIT 6.8210: Underactuated Robotics, built from the contents page of the official course notes. They are for readers who want to know how people, birds and agile robots move with fewer motors than joints. You will learn how a controller adds energy to a swing, checks that a motion settles, and plans a path within the robot's limits.</p>
+      <p class="sd-ask">How do humans, birds, and agile robots move dynamically when they have fewer motors than degrees of freedom?</p>
       <div class="sd-stats">
         <div class="sd-stat"><strong>6</strong><span>Validated Why-Ladder Packets</span></div>
         <div class="sd-stat"><strong>3</strong><span>Fundamental Limits Covered</span></div>
         <div class="sd-stat"><strong>3</strong><span>Zero-GPU Verification Labs</span></div>
         <div class="sd-stat"><strong>1</strong><span>Pinned Primary Source Files</span></div>
       </div>
+     </div>
+     <figure class="art-fig "><figcaption class="art-fig__head"><span>Swing up with a weak motor</span><span class="art-chip art-chip--illustrative">Illustrative</span></figcaption><div class="art-fig__pad art art-1"><svg class="sd-cu__hero-svg sd-cu__hero-wide iso" viewBox="0 0 980 460" role="img" aria-label="An isometric drawing of a pendulum on a post, with a weak motor at its base. A dotted path swings wider and wider on each pass until the rust ball reaches the top, where a ring marks the hand-over to a balancing rule." focusable="false">
+        <defs>
+          <pattern id="mit68210-1-hw1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line class="hatch" x1="0" y1="0" x2="0" y2="6" />
+          </pattern>
+        </defs>
+        <g class="sc">
+          <polygon class="shadow" fill="url(#mit68210-1-hw1)" points="490,202.3 763.9,332.3 490,474.5 216.1,332.3" />
+          <polygon class="slab fb" points="230,308.1 490,438.1 490,450.2 230,320.2" />
+          <polygon class="slab fa" points="750,308.1 490,438.1 490,450.2 750,320.2" />
+          <polygon class="slab ft" points="490,178.1 750,308.1 490,438.1 230,308.1" />
+          <polygon class="f fb" points="422.4,282.1 458.8,300.3 458.8,282.9 422.4,264.7" />
+          <polygon class="f fa" points="495.2,282.1 458.8,300.3 458.8,282.9 495.2,264.7" />
+          <polygon class="f ft" points="458.8,246.5 495.2,264.7 458.8,282.9 422.4,264.7" />
+          <polygon class="f fb" points="445.8,264.7 458.8,271.2 458.8,212.3 445.8,205.8" />
+          <polygon class="f fa" points="471.8,264.7 458.8,271.2 458.8,212.3 471.8,205.8" />
+          <polygon class="f ft" points="458.8,199.3 471.8,205.8 458.8,212.3 445.8,205.8" />
+          <path class="cl" d="M458.8 313.3L463 315.2L467.5 317.2L472.3 319L477.3 320.5L482.3 321.7L487.1 322.7L491.7 323.2L495.9 323.5L499.5 323.5L502.6 323.4L504.9 323.2L506.5 323L507.2 322.8L507 322.9L505.9 323L503.8 323.3L500.6 323.5L496.4 323.5L491 323.2L484.5 322.2L477.1 320.4L468.7 317.6L459.5 313.6L449.9 308.4L440.1 301.8L430.3 294.2L421 285.7L412.3 276.6L404.5 267.3L397.8 258.3L392.2 250L387.8 242.7L384.5 236.9L382.3 232.7L381.2 230.3L381 230L381.9 231.8L383.9 235.8L387.3 241.8L392 249.7L398.4 259.3L406.7 270L416.7 281.4L428.6 292.7L442 303.2L456.5 312.1L471.6 318.7L486.6 322.6L500.9 323.5L513.7 321.5L524.8 316.9L533.8 310.5L540.8 302.9L545.8 295.1L549.1 287.7L551.2 281.6L552.4 277.3L552.8 275.1L552.8 275.3L552.2 278L550.8 282.9L548.3 289.8L544.1 298L537.7 306.6L528.6 314.6L516.4 320.6L501.2 323.4L483.3 322L463.5 315.5L443 303.9L423 287.6L404.8 267.7L389.6 245.7L377.8 223.2L369.8 201.8L365 182.6L363 166.4L362.7 153.7L363.5 144.5L364.3 138.7L364.9 136.1L364.7 136.6L364 140.5L363.1 147.9L362.7 159.1L363.8 174.4L367.5 193.7L375 216.5L387.2 241.7L404.3 267.1L426 290.4L450.8 308.9L476.8 320.4L501.6 323.4L523 317.9L539.3 304.8L549.7 286.2L554.4 264.7L554.4 242.9L551.3 222.7L546.5 205.7L541.7 192.8L538 184.4L536.2 180.7L536.7 181.7L539.4 187.5L543.8 198.1L549 213.6L553.3 233.3L554.9 256.1L551.7 279.7L542 301.2L524.8 316.9L500.4 323.5L470.9 318.5L439.4 301.4L409.9 273.9L386 239.6L370.2 203.2L363.2 168.9L364.1 140L370.9 118.3L381 103.7L391.9 95.2L401.5 90.9L408.4 89.1L411.6 88.6L410.8 88.7L405.9 89.6L397.6 92.3L386.9 98.5L375.6 110.3L366.5 129.7L362.7 157.5L367.3 192.9L382.4 232.8L408.1 271.7L441.8 303.1L478.7 320.9L512.8 321.7L538.5 305.7L552.5 276.7L554.2 240.5L545.7 203.3L530.5 170.1L512.7 143.8L495.6 124.9L481.6 112.8L472 106L467.6 103.2" />
+          <path class="wirehead" d="M458.8 205.8L458.8 98.3" />
+          <path class="bar" d="M492.9 115.4L492.5 109.2L491.2 102.8L489.2 96.2L486.4 89.7L482.9 83.4L478.8 77.5L474.3 72.1L469.3 67.3L464.1 63.3L458.8 60.2L453.5 58L448.3 56.8L443.3 56.6L438.8 57.5L434.7 59.3L431.2 62.1L428.4 65.8L426.4 70.3L425.1 75.5L424.7 81.3L425.1 87.5L426.4 93.9L428.4 100.5L431.2 107L434.7 113.2L438.8 119.2L443.3 124.6L448.3 129.3L453.5 133.3L458.8 136.5L464.1 138.7L469.3 139.9L474.3 140.1L478.8 139.2L482.9 137.4L486.4 134.5L489.2 130.8L491.2 126.3L492.5 121.1L492.9 115.4" />
+          <circle class="dot kept" cx="458.8" cy="98.3" r="10.5" />
+          <circle class="dot off" cx="458.8" cy="313.3" r="7.5" />
+          <circle class="dot" cx="458.8" cy="205.8" r="5.2" />
+        </g>
+        <path class="lead" d="M472.8 98.3L528.8 94.3" />
+        <text class="call" x="534.8" y="98.3" text-anchor="start">Hand over to a balancer</text>
+        <text class="call2" x="534.8" y="122.3" text-anchor="start">near the top</text>
+        <path class="lead" d="M372.7 136.6L474.7 154.6" />
+        <text class="call" x="480.7" y="160.6" text-anchor="start">Each pass adds a little energy</text>
+        <path class="lead" d="M428.8 288.1L338.8 298.1" />
+        <text class="call" x="332.8" y="304.1" text-anchor="end">A weak motor</text>
+        <text class="call2" x="332.8" y="326.1" text-anchor="end">it cannot lift the arm in one go</text>
+      </svg><svg class="sd-cu__hero-svg sd-cu__hero-tall iso" viewBox="0 0 320 560" role="img" aria-label="An isometric drawing of a pendulum on a post, with a weak motor at its base. A dotted path swings wider and wider on each pass until the rust ball reaches the top, where a ring marks the hand-over to a balancing rule." focusable="false">
+        <defs>
+          <pattern id="mit68210-1-ht1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line class="hatch" x1="0" y1="0" x2="0" y2="6" />
+          </pattern>
+        </defs>
+        <g class="sc">
+          <polygon class="shadow" fill="url(#mit68210-1-ht1)" points="160,110 318,185 160,267 2,185" />
+          <polygon class="slab fb" points="10,171 160,246 160,253 10,178" />
+          <polygon class="slab fa" points="310,171 160,246 160,253 310,178" />
+          <polygon class="slab ft" points="160,96 310,171 160,246 10,171" />
+          <polygon class="f fb" points="121,156 142,166.5 142,156.5 121,146" />
+          <polygon class="f fa" points="163,156 142,166.5 142,156.5 163,146" />
+          <polygon class="f ft" points="142,135.5 163,146 142,156.5 121,146" />
+          <polygon class="f fb" points="134.5,146 142,149.8 142,115.8 134.5,112" />
+          <polygon class="f fa" points="149.5,146 142,149.8 142,115.8 149.5,112" />
+          <polygon class="f ft" points="142,108.2 149.5,112 142,115.8 134.5,112" />
+          <path class="cl" d="M142 174L144.4 175.1L147 176.3L149.8 177.3L152.7 178.2L155.5 178.9L158.3 179.4L161 179.7L163.4 179.9L165.5 179.9L167.3 179.8L168.6 179.7L169.5 179.6L169.9 179.5L169.8 179.5L169.2 179.6L168 179.8L166.1 179.9L163.7 179.9L160.6 179.7L156.9 179.2L152.5 178.1L147.7 176.5L142.4 174.2L136.9 171.2L131.2 167.4L125.6 163L120.2 158.1L115.2 152.8L110.7 147.5L106.8 142.3L103.6 137.5L101 133.3L99.1 129.9L97.9 127.5L97.2 126.1L97.1 126L97.6 127L98.8 129.3L100.7 132.8L103.5 137.3L107.2 142.8L111.9 149L117.7 155.6L124.6 162.1L132.3 168.2L140.7 173.3L149.4 177.1L158 179.4L166.3 179.9L173.7 178.7L180.1 176.1L185.3 172.4L189.3 168L192.2 163.5L194.1 159.3L195.3 155.7L196 153.2L196.3 152L196.2 152.1L195.9 153.6L195.1 156.5L193.6 160.5L191.2 165.2L187.5 170.2L182.3 174.8L175.2 178.2L166.5 179.9L156.1 179L144.7 175.3L132.9 168.6L121.3 159.2L110.9 147.7L102.1 135L95.3 122.1L90.6 109.7L87.9 98.6L86.7 89.3L86.6 82L87 76.6L87.5 73.3L87.8 71.8L87.7 72.1L87.3 74.3L86.8 78.6L86.5 85L87.2 93.9L89.3 105L93.7 118.2L100.7 132.7L110.6 147.4L123.1 160.8L137.4 171.5L152.4 178.1L166.7 179.9L179.1 176.7L188.4 169.1L194.4 158.4L197.2 146L197.2 133.4L195.3 121.7L192.6 111.9L189.8 104.5L187.7 99.7L186.6 97.5L186.9 98.1L188.5 101.4L191 107.6L194 116.5L196.5 127.9L197.4 141L195.6 154.6L190 167L180.1 176.1L166 179.9L149 177L130.8 167.1L113.8 151.3L100 131.5L90.9 110.5L86.8 90.7L87.4 74.1L91.3 61.5L97.1 53.1L103.4 48.2L109 45.7L112.9 44.7L114.8 44.4L114.3 44.4L111.5 45L106.7 46.5L100.5 50.1L94 56.9L88.7 68.1L86.5 84.1L89.2 104.6L97.9 127.6L112.7 150L132.2 168.1L153.5 178.4L173.1 178.9L188 169.7L196 152.9L197 132L192.1 110.6L183.4 91.4L173.1 76.2L163.2 65.3L155.1 58.3L149.6 54.4L147.1 52.8" />
+          <path class="wirehead" d="M142 112L142 50" />
+          <path class="bar" d="M161.7 59.8L161.4 56.3L160.7 52.6L159.5 48.8L157.9 45L155.9 41.4L153.6 38L150.9 34.9L148.1 32.1L145.1 29.8L142 28L138.9 26.7L135.9 26L133.1 25.9L130.4 26.4L128.1 27.5L126.1 29.1L124.5 31.2L123.3 33.8L122.6 36.8L122.3 40.2L122.6 43.7L123.3 47.4L124.5 51.2L126.1 55L128.1 58.6L130.4 62L133.1 65.1L135.9 67.9L138.9 70.2L142 72L145.1 73.3L148.1 74L150.9 74.1L153.6 73.6L155.9 72.5L157.9 70.9L159.5 68.8L160.7 66.2L161.4 63.2L161.7 59.8" />
+          <circle class="dot kept" cx="142" cy="50" r="7" />
+          <circle class="dot off" cx="142" cy="174" r="5" />
+          <circle class="dot" cx="142" cy="112" r="3.5" />
+        </g>
+        <text class="nm rust" x="160" y="452" text-anchor="middle">Pump the swing, do not push</text>
+        <text class="sy" x="160" y="480" text-anchor="middle">a weak motor adds energy on every pass</text>
+        <g class="ic" transform="translate(58 500) scale(1)">
+          <path class="a" d="M12 3v3" />
+          <path class="a" d="M12 6L8 15" />
+          <path class="rf" d="M5.5 17.5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0" />
+          <path class="a" d="M14 20c2.5-1 4-3 4.5-6" />
+        </g>
+        <text class="vd rust" x="88" y="518">Pendulum</text>
+        <g class="ic" transform="translate(180 500) scale(1)">
+          <path class="a" d="M4 5h16" />
+          <path class="r" d="M12 20V8M8.5 11.5L12 8l3.5 3.5" />
+        </g>
+        <text class="vd" x="210" y="518">Upright top</text>
+      </svg></div><p class="art-fig__cap">A pendulum on a post with a weak motor at its base. The dotted path swings wider on each pass until the ball reaches the top. There a balancing rule takes over.</p></figure>
     </div>
   </header>
   <main class="sd-wrap">
     <section class="sd-section">
       <h2>First-Principles Pipeline</h2>
-      <svg class="sd-svg" viewBox="0 0 1160 220" role="img" aria-label="First-Principles Pipeline">
-  <rect x="0" y="0" width="1160" height="220" fill="none"/>
-  <g font-family="system-ui, sans-serif" font-size="14">
-    <rect x="28" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-    <text x="48" y="80" font-weight="700" fill="currentColor">1. Pinned Sources</text>
-    <text x="48" y="106" fill="currentColor" opacity="0.8">Official lectures &amp; chapters</text>
-    <text x="48" y="130" fill="currentColor" opacity="0.8">SHA-256 verified on disk</text>
-    <line x1="268" y1="105" x2="318" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
-    <rect x="318" y="45" width="250" height="120" rx="12" fill="none" stroke="#b54524" stroke-width="2.5"/>
-    <text x="338" y="80" font-weight="700" fill="#b54524">2. 5-Rung Why-Ladder</text>
-    <text x="338" y="106" fill="currentColor" opacity="0.85">6 validated MML packets</text>
-    <text x="338" y="130" fill="currentColor" opacity="0.85">Everyday words to 6 limits</text>
-    <line x1="568" y1="105" x2="618" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
-    <rect x="618" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-    <text x="638" y="80" font-weight="700" fill="currentColor">3. Zero-GPU Lab</text>
-    <text x="638" y="106" fill="currentColor" opacity="0.8">3 deterministic experiments</text>
-    <text x="638" y="130" fill="currentColor" opacity="0.8">Measured local reruns</text>
-    <line x1="858" y1="105" x2="908" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
-    <rect x="908" y="45" width="224" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-    <text x="928" y="80" font-weight="700" fill="currentColor">4. Meaning Review</text>
-    <text x="928" y="106" fill="currentColor" opacity="0.8">Human gate + transfer</text>
-    <text x="928" y="130" fill="currentColor" opacity="0.8">Atlas-ready graph</text>
-  </g>
-</svg>
+      <ol class="sd-steps"><li><b>Pinned Sources</b><span>Official lectures &amp; chapters, SHA-256 verified on disk</span></li><li><b>5-Rung Why-Ladder</b><span>6 validated MML packets, everyday words to 6 limits</span></li><li><b>Zero-GPU Lab</b><span>3 deterministic experiments, measured local reruns</span></li><li><b>Meaning Review</b><span>Human gate + transfer, atlas-ready graph</span></li></ol>
     </section>
     <section class="sd-section">
       <h2>Core Concept Packets (Everyday Words First)</h2>
       <div class="sd-grid"><a class="sd-card" href="packet-curse-of-dimensionality-dynamic-programming.html">
-  <span class="sd-pill">boundary_constraint</span>
+  <div class="sd-card__top"><span class="sd-pill">boundary_constraint</span><svg class="art-ic art-ic--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8 12 4l8.5 4-8.5 4z"/><path d="M3.5 8v8l8.5 4 8.5-4V8"/><path d="M12 12v8M7.8 6l8.5 4M16.2 6 7.8 10"/></svg></div>
   <h3>Why Grid-Based Exact Optimal Control Hits an Exponential Wall Past Four Dimensions</h3>
   <p>Why can we compute the exact globally best policy for a simple pendulum in two seconds, yet never do the same grid calculation for a walking humanoid?</p>
 </a><a class="sd-card" href="packet-direct-collocation-trajectory-optimization.html">
-  <span class="sd-pill">feedback_or_delay</span>
+  <div class="sd-card__top"><span class="sd-pill">feedback_or_delay</span><svg class="art-ic art-ic--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18c3-1 4-8 7-8s3 5 6 3 3-8 5-9"/><circle class="dot" cx="3" cy="18" r="1.8"/><circle class="dot" cx="10" cy="10" r="1.8"/><circle class="dot" cx="16" cy="13" r="1.8"/><circle class="dot" cx="21" cy="4" r="1.8"/></svg></div>
   <h3>Why Optimizing States and Controls Together Beats Shooting Forward From Start to Finish</h3>
   <p>Why is aiming a long robot motion strictly from the starting point so fragile compared to pinning checkpoints along the whole path?</p>
 </a><a class="sd-card" href="packet-energy-shaping-pendulum-swingup.html">
-  <span class="sd-pill">boundary_constraint</span>
+  <div class="sd-card__top"><span class="sd-pill">boundary_constraint</span><svg class="art-ic art-ic--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="1.6"/><path d="M12.6 5.4 16.6 14.6"/><circle cx="17.4" cy="17" r="2.6"/><path d="M4.5 13.5a9 9 0 0 0 6 6.3" stroke-dasharray="2 2.4"/></svg></div>
   <h3>Why Pumping Natural Momentum Swings Up a Weak-Motor Pendulum Gravity Alone Blocks</h3>
   <p>How can a weak motor lift a heavy pendulum all the way upside down when it cannot even hold the weight sideways?</p>
 </a><a class="sd-card" href="packet-lqr-linearization-and-riccati-feedback.html">
-  <span class="sd-pill">feedback_or_delay</span>
+  <div class="sd-card__top"><span class="sd-pill">feedback_or_delay</span><svg class="art-ic art-ic--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19c5-1 7-5 9-7s4-6 9-7"/><path d="M5 18 19 6" stroke-dasharray="2 2.4"/><circle class="dot" cx="12" cy="12" r="1.8"/></svg></div>
   <h3>Why Local Linearization Turns Nonlinear Balancing Into One Optimal Feedback Gain</h3>
   <p>How can a robot balance a ten-joint upright body automatically without an engineer hand-tuning dozens of fighting knobs?</p>
 </a><a class="sd-card" href="packet-lyapunov-region-of-attraction.html">
-  <span class="sd-pill">sample_support</span>
+  <div class="sd-card__top"><span class="sd-pill">sample_support</span><svg class="art-ic art-ic--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8c0 7 4 11 9 11s9-4 9-11"/><path d="M3 8h4M17 8h4"/><circle cx="12" cy="15.5" r="2.2"/></svg></div>
   <h3>Why a Downhill Energy Bowl Certifies Safety Without Simulating Every Possible Trajectory</h3>
   <p>How can an engineer prove a drone stabilizer will recover from any gust up to 20 mph without running infinite test flights?</p>
 </a><a class="sd-card" href="packet-passive-dynamic-walking-limit-cycles.html">
-  <span class="sd-pill">boundary_constraint</span>
+  <div class="sd-card__top"><span class="sd-pill">boundary_constraint</span><svg class="art-ic art-ic--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20.5 21 15"/><circle cx="12" cy="4" r="1.6"/><path d="M12 5.6 9 17.4M12 5.6l4.5 10.2"/></svg></div>
   <h3>Why Walking Robots Use Repeating Stability Loops Instead of Static Balance at Every Instant</h3>
   <p>Why does natural human walking look like controlled falling forward rather than keeping balance frozen on one flat foot?</p>
 </a></div>
@@ -98,11 +150,13 @@
   <script>
     (function () {
       var btn = document.getElementById("themeToggle");
+      var root = document.documentElement;
       var saved = localStorage.getItem("sd-theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
       btn.addEventListener("click", function () {
-        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", cur);
+        var now = root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var cur = now === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", cur);
         localStorage.setItem("sd-theme", cur);
       });
     })();

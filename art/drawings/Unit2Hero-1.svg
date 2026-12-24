@@ -1,0 +1,146 @@
+<svg class="sd-cu__hero-svg sd-cu__hero-tall iso" viewBox="0 0 320 560" role="img" aria-label="An isometric drawing of three grids on one slab: a short row of cells for one axis, a flat grid for two axes, and a solid rust block of cells for three axes, each far larger than the one before." focusable="false">
+        <defs>
+          <pattern id="mit68210-2-ht2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line class="hatch" x1="0" y1="0" x2="0" y2="6" />
+          </pattern>
+        </defs>
+        <g class="sc">
+          <polygon class="shadow" fill="url(#mit68210-2-ht2)" points="160,110 318,185 160,267 2,185" />
+          <polygon class="slab fb" points="10,171 160,246 160,253 10,178" />
+          <polygon class="slab fa" points="310,171 160,246 160,253 310,178" />
+          <polygon class="slab ft" points="160,96 310,171 160,246 10,171" />
+          <polygon class="f fb" points="116.5,126.8 124,130.5 124,125.5 116.5,121.8" />
+          <polygon class="f fa" points="131.5,126.8 124,130.5 124,125.5 131.5,121.8" />
+          <polygon class="f ft" points="124,118 131.5,121.8 124,125.5 116.5,121.8" />
+          <polygon class="f fb" points="126.2,131.6 133.8,135.4 133.8,130.4 126.2,126.6" />
+          <polygon class="f fa" points="141.2,131.6 133.8,135.4 133.8,130.4 141.2,126.6" />
+          <polygon class="f ft" points="133.8,122.9 141.2,126.6 133.8,130.4 126.2,126.6" />
+          <polygon class="f fb" points="136,136.5 143.5,140.2 143.5,135.2 136,131.5" />
+          <polygon class="f fa" points="151,136.5 143.5,140.2 143.5,135.2 151,131.5" />
+          <polygon class="f ft" points="143.5,127.8 151,131.5 143.5,135.2 136,131.5" />
+          <polygon class="f fb" points="145.8,141.4 153.2,145.1 153.2,140.1 145.8,136.4" />
+          <polygon class="f fa" points="160.7,141.4 153.2,145.1 153.2,140.1 160.7,136.4" />
+          <polygon class="f ft" points="153.2,132.6 160.7,136.4 153.2,140.1 145.8,136.4" />
+          <polygon class="f fb" points="155.5,146.2 163,150 163,145 155.5,141.2" />
+          <polygon class="f fa" points="170.5,146.2 163,150 163,145 170.5,141.2" />
+          <polygon class="f ft" points="163,137.5 170.5,141.2 163,145 155.5,141.2" />
+          <polygon class="f fb" points="83.2,152.4 91,156.3 91,153.3 83.2,149.4" />
+          <polygon class="f fa" points="98.8,152.4 91,156.3 91,153.3 98.8,149.4" />
+          <polygon class="f ft" points="91,145.5 98.8,149.4 91,153.3 83.2,149.4" />
+          <polygon class="f fb" points="73.9,157.1 81.7,160.9 81.7,157.9 73.9,154.1" />
+          <polygon class="f fa" points="89.5,157 81.7,160.9 81.7,157.9 89.5,154" />
+          <polygon class="f ft" points="81.7,150.1 89.5,154 81.7,157.9 73.9,154.1" />
+          <polygon class="f fb" points="64.6,161.7 72.4,165.6 72.4,162.6 64.6,158.7" />
+          <polygon class="f fa" points="80.2,161.7 72.4,165.6 72.4,162.6 80.2,158.7" />
+          <polygon class="f ft" points="72.4,154.8 80.2,158.7 72.4,162.6 64.6,158.7" />
+          <polygon class="f fb" points="55.3,166.4 63.1,170.2 63.1,167.2 55.3,163.4" />
+          <polygon class="f fa" points="70.9,166.3 63.1,170.2 63.1,167.2 70.9,163.3" />
+          <polygon class="f ft" points="63.1,159.4 70.9,163.3 63.1,167.2 55.3,163.4" />
+          <polygon class="f fb" points="46,171 53.8,174.9 53.8,171.9 46,168" />
+          <polygon class="f fa" points="61.6,171 53.8,174.9 53.8,171.9 61.6,168" />
+          <polygon class="f ft" points="53.8,164.1 61.6,168 53.8,171.9 46,168" />
+          <polygon class="f fb" points="92.5,157.1 100.3,160.9 100.3,157.9 92.5,154.1" />
+          <polygon class="f fa" points="108.1,157.1 100.3,160.9 100.3,157.9 108.1,154.1" />
+          <polygon class="f ft" points="100.3,150.2 108.1,154.1 100.3,157.9 92.5,154.1" />
+          <polygon class="f fb" points="83.2,161.7 91,165.6 91,162.6 83.2,158.7" />
+          <polygon class="f fa" points="98.8,161.7 91,165.6 91,162.6 98.8,158.7" />
+          <polygon class="f ft" points="91,154.8 98.8,158.7 91,162.6 83.2,158.7" />
+          <polygon class="f fb" points="73.9,166.3 81.7,170.2 81.7,167.2 73.9,163.3" />
+          <polygon class="f fa" points="89.5,166.3 81.7,170.2 81.7,167.2 89.5,163.3" />
+          <polygon class="f ft" points="81.7,159.4 89.5,163.3 81.7,167.2 73.9,163.3" />
+          <polygon class="f fb" points="64.6,171 72.4,174.9 72.4,171.9 64.6,168" />
+          <polygon class="f fa" points="80.2,171 72.4,174.9 72.4,171.9 80.2,168" />
+          <polygon class="f ft" points="72.4,164.1 80.2,168 72.4,171.9 64.6,168" />
+          <polygon class="f fb" points="55.3,175.7 63.1,179.6 63.1,176.6 55.3,172.7" />
+          <polygon class="f fa" points="70.9,175.6 63.1,179.6 63.1,176.6 70.9,172.6" />
+          <polygon class="f ft" points="63.1,168.8 70.9,172.6 63.1,176.6 55.3,172.7" />
+          <polygon class="f fb" points="101.8,161.7 109.6,165.6 109.6,162.6 101.8,158.7" />
+          <polygon class="f fa" points="117.4,161.7 109.6,165.6 109.6,162.6 117.4,158.7" />
+          <polygon class="f ft" points="109.6,154.8 117.4,158.7 109.6,162.6 101.8,158.7" />
+          <polygon class="f fb" points="92.5,166.3 100.3,170.2 100.3,167.2 92.5,163.3" />
+          <polygon class="f fa" points="108.1,166.3 100.3,170.2 100.3,167.2 108.1,163.3" />
+          <polygon class="f ft" points="100.3,159.4 108.1,163.3 100.3,167.2 92.5,163.3" />
+          <polygon class="f fb" points="83.2,171 91,174.9 91,171.9 83.2,168" />
+          <polygon class="f fa" points="98.8,171 91,174.9 91,171.9 98.8,168" />
+          <polygon class="f ft" points="91,164.1 98.8,168 91,171.9 83.2,168" />
+          <polygon class="f fb" points="73.9,175.7 81.7,179.6 81.7,176.6 73.9,172.7" />
+          <polygon class="f fa" points="89.5,175.7 81.7,179.6 81.7,176.6 89.5,172.7" />
+          <polygon class="f ft" points="81.7,168.8 89.5,172.7 81.7,176.6 73.9,172.7" />
+          <polygon class="f fb" points="64.6,180.3 72.4,184.2 72.4,181.2 64.6,177.3" />
+          <polygon class="f fa" points="80.2,180.3 72.4,184.2 72.4,181.2 80.2,177.3" />
+          <polygon class="f ft" points="72.4,173.4 80.2,177.3 72.4,181.2 64.6,177.3" />
+          <polygon class="f fb" points="111.1,166.3 118.9,170.2 118.9,167.2 111.1,163.3" />
+          <polygon class="f fa" points="126.7,166.3 118.9,170.2 118.9,167.2 126.7,163.3" />
+          <polygon class="f ft" points="118.9,159.4 126.7,163.3 118.9,167.2 111.1,163.3" />
+          <polygon class="f fb" points="101.8,171 109.6,174.9 109.6,171.9 101.8,168" />
+          <polygon class="f fa" points="117.4,171 109.6,174.9 109.6,171.9 117.4,168" />
+          <polygon class="f ft" points="109.6,164.1 117.4,168 109.6,171.9 101.8,168" />
+          <polygon class="f fb" points="92.5,175.7 100.3,179.6 100.3,176.6 92.5,172.7" />
+          <polygon class="f fa" points="108.1,175.6 100.3,179.6 100.3,176.6 108.1,172.6" />
+          <polygon class="f ft" points="100.3,168.8 108.1,172.6 100.3,176.6 92.5,172.7" />
+          <polygon class="f fb" points="83.2,180.3 91,184.2 91,181.2 83.2,177.3" />
+          <polygon class="f fa" points="98.8,180.3 91,184.2 91,181.2 98.8,177.3" />
+          <polygon class="f ft" points="91,173.4 98.8,177.3 91,181.2 83.2,177.3" />
+          <polygon class="f fb" points="73.9,184.9 81.7,188.8 81.7,185.8 73.9,181.9" />
+          <polygon class="f fa" points="89.5,184.9 81.7,188.8 81.7,185.8 89.5,181.9" />
+          <polygon class="f ft" points="81.7,178.1 89.5,181.9 81.7,185.8 73.9,181.9" />
+          <polygon class="f fb" points="120.4,171 128.2,174.9 128.2,171.9 120.4,168" />
+          <polygon class="f fa" points="136,171 128.2,174.9 128.2,171.9 136,168" />
+          <polygon class="f ft" points="128.2,164.1 136,168 128.2,171.9 120.4,168" />
+          <polygon class="f fb" points="111.1,175.6 118.9,179.6 118.9,176.6 111.1,172.6" />
+          <polygon class="f fa" points="126.7,175.6 118.9,179.6 118.9,176.6 126.7,172.6" />
+          <polygon class="f ft" points="118.9,168.8 126.7,172.6 118.9,176.6 111.1,172.6" />
+          <polygon class="f fb" points="101.8,180.3 109.6,184.2 109.6,181.2 101.8,177.3" />
+          <polygon class="f fa" points="117.4,180.3 109.6,184.2 109.6,181.2 117.4,177.3" />
+          <polygon class="f ft" points="109.6,173.4 117.4,177.3 109.6,181.2 101.8,177.3" />
+          <polygon class="f fb" points="92.5,184.9 100.3,188.8 100.3,185.8 92.5,181.9" />
+          <polygon class="f fa" points="108.1,184.9 100.3,188.8 100.3,185.8 108.1,181.9" />
+          <polygon class="f ft" points="100.3,178.1 108.1,181.9 100.3,185.8 92.5,181.9" />
+          <polygon class="f fb" points="83.2,189.6 91,193.5 91,190.5 83.2,186.6" />
+          <polygon class="f fa" points="98.8,189.6 91,193.5 91,190.5 98.8,186.6" />
+          <polygon class="f ft" points="91,182.7 98.8,186.6 91,190.5 83.2,186.6" />
+          <polygon class="gp fb" points="130,204 178,228 178,164 130,140" />
+          <polygon class="gp fa" points="226,204 178,228 178,164 226,140" />
+          <polygon class="gp ft" points="178,116 226,140 178,164 130,140" />
+          <path class="bar" d="M139.6 208.8L139.6 144.8" />
+          <path class="bar" d="M216.4 208.8L216.4 144.8" />
+          <path class="bar" d="M130 191.2L178 215.2" />
+          <path class="bar" d="M226 191.2L178 215.2" />
+          <path class="bar" d="M187.6 120.8L139.6 144.8" />
+          <path class="bar" d="M168.4 120.8L216.4 144.8" />
+          <path class="bar" d="M149.2 213.6L149.2 149.6" />
+          <path class="bar" d="M206.8 213.6L206.8 149.6" />
+          <path class="bar" d="M130 178.4L178 202.4" />
+          <path class="bar" d="M226 178.4L178 202.4" />
+          <path class="bar" d="M197.2 125.6L149.2 149.6" />
+          <path class="bar" d="M158.8 125.6L206.8 149.6" />
+          <path class="bar" d="M158.8 218.4L158.8 154.4" />
+          <path class="bar" d="M197.2 218.4L197.2 154.4" />
+          <path class="bar" d="M130 165.6L178 189.6" />
+          <path class="bar" d="M226 165.6L178 189.6" />
+          <path class="bar" d="M206.8 130.4L158.8 154.4" />
+          <path class="bar" d="M149.2 130.4L197.2 154.4" />
+          <path class="bar" d="M168.4 223.2L168.4 159.2" />
+          <path class="bar" d="M187.6 223.2L187.6 159.2" />
+          <path class="bar" d="M130 152.8L178 176.8" />
+          <path class="bar" d="M226 152.8L178 176.8" />
+          <path class="bar" d="M216.4 135.2L168.4 159.2" />
+          <path class="bar" d="M139.6 135.2L187.6 159.2" />
+          <path class="cl" d="M164.5 141.8L161.5 158.2" />
+          <path class="wirehead" d="M167.2 151.3L161.5 158.2L158.7 149.7" />
+          <path class="cl" d="M127 178.5L145 187.5" />
+          <path class="wirehead" d="M139.9 180.1L145 187.5L136 187.8" />
+        </g>
+        <text class="nm rust" x="160" y="452" text-anchor="middle">Add an axis, multiply the cells</text>
+        <text class="sy" x="160" y="480" text-anchor="middle">a grid of every pose outgrows memory</text>
+        <g class="ic" transform="translate(56 500) scale(1)">
+          <path class="a" d="M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16" />
+          <path class="rf" d="M9.3 9.3h5.4v5.4H9.3z" />
+        </g>
+        <text class="vd rust" x="90" y="518">Grid cell</text>
+        <g class="ic" transform="translate(190 500) scale(1)">
+          <path class="a" d="M5 19V6M5 19h13" />
+          <path class="r" d="M5 19l9-9M11 10h3v3" />
+        </g>
+        <text class="vd" x="224" y="518">Extra axis</text>
+      </svg>
