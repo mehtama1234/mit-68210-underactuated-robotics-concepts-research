@@ -1,0 +1,32 @@
+<svg class="iso iso-c" viewBox="0 60 320 320" role="img" aria-label="A real curve of the tilting body and a rust straight line that touches it at the upright point. The two agree near upright and drift apart at a tilt of 60 degrees, marked by a short rust gap." focusable="false">
+          <defs>
+            <pattern id="mit68210-2-hc32994" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line class="hatch" x1="0" y1="0" x2="0" y2="6" />
+            </pattern>
+          </defs>
+          <g class="sc">
+            <polygon class="shadow" fill="url(#mit68210-2-hc32994)" points="160,130 318,205 160,287 2,205" />
+            <polygon class="slab fb" points="10,191 160,266 160,273 10,198" />
+            <polygon class="slab fa" points="310,191 160,266 160,273 310,198" />
+            <polygon class="slab ft" points="160,116 310,191 160,266 10,191" />
+            <polygon class="f fa" points="33,139.5 203,224.5 203,148.5 33,63.5" />
+            <path class="cl" d="M33 101.5L203 186.5" />
+            <path class="wirehead" d="M37.3 134L41.3 135.7L45.3 137.3L49.4 138.8L53.4 140L57.5 141.2L61.5 142.1L65.5 142.9L69.6 143.6L73.6 144.1L77.6 144.5L81.7 144.8L85.7 145L89.7 145.1L93.8 145.1L97.8 145L101.9 144.9L105.9 144.7L109.9 144.5L114 144.3L118 144L122 143.7L126.1 143.5L130.1 143.3L134.1 143.1L138.2 143L142.2 142.9L146.3 142.9L150.3 143L154.3 143.2L158.4 143.5L162.4 143.9L166.4 144.4L170.5 145.1L174.5 145.9L178.5 146.8L182.6 148L186.6 149.2L190.7 150.7L194.7 152.3L198.7 154" />
+            <path class="bar" d="M37.3 149.2L198.7 138.8" />
+            <circle class="dot kept" cx="118" cy="144" r="5.5" />
+            <path class="lead" d="M174.3 145.8L174.3 140.3" />
+          </g>
+          <text class="call2" x="102" y="114" text-anchor="end">upright</text>
+          <text class="call2" x="196" y="96" text-anchor="start">60 degrees:</text><text class="call2" x="196" y="114" text-anchor="start">they part</text>
+          <text class="call2" x="57.4" y="170.2" text-anchor="start">straight rule</text>
+          <text class="call2" x="200" y="186" text-anchor="start">real curve</text>
+          <g class="lab-g">
+            <text class="nm rust" x="160" y="312" text-anchor="middle">Zoom in, it looks straight</text>
+            <text class="sy" x="160" y="336" text-anchor="middle">one rule near upright</text>
+            <g class="ic" transform="translate(69.2 348) scale(1)">
+              <path class="a" d="M4 17c4-1 6-8 8-8s4 7 8 8" />
+              <path class="r" d="M4 16L20 6" />
+            </g>
+            <text class="vd rust" x="99.2" y="366">Straight-line rule</text>
+          </g>
+        </svg>

@@ -1,0 +1,50 @@
+<svg class="iso iso-c" viewBox="0 60 320 320" role="img" aria-label="A small pendulum with an arrow along its swing adds a block to a stack of energy blocks that rises toward a dotted ceiling marked as the upright level." focusable="false">
+          <defs>
+            <pattern id="mit68210-1-hc70749" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line class="hatch" x1="0" y1="0" x2="0" y2="6" />
+            </pattern>
+          </defs>
+          <g class="sc">
+            <polygon class="shadow" fill="url(#mit68210-1-hc70749)" points="160,130 318,205 160,287 2,205" />
+            <polygon class="slab fb" points="10,191 160,266 160,273 10,198" />
+            <polygon class="slab fa" points="310,191 160,266 160,273 310,198" />
+            <polygon class="slab ft" points="160,116 310,191 160,266 10,191" />
+            <polygon class="f fb" points="89.5,173.8 110.5,184.2 110.5,176.2 89.5,165.8" />
+            <polygon class="f fa" points="131.5,173.8 110.5,184.2 110.5,176.2 131.5,165.8" />
+            <polygon class="f ft" points="110.5,155.2 131.5,165.8 110.5,176.2 89.5,165.8" />
+            <polygon class="f fb" points="104.5,165.8 110.5,168.8 110.5,132.8 104.5,129.8" />
+            <polygon class="f fa" points="116.5,165.8 110.5,168.8 110.5,132.8 116.5,129.8" />
+            <polygon class="f ft" points="110.5,126.8 116.5,129.8 110.5,132.8 104.5,129.8" />
+            <path class="wirehead" d="M110.5 129.8L142.4 163.8" />
+            <path class="cl" d="M103.4 165.4L106.4 167.4L109.4 169.2L112.5 170.7L115.5 171.9L118.5 172.7L121.4 173.3L124.3 173.6L127 173.5L129.7 173.1L132.2 172.4L134.5 171.4L136.7 170.1L138.6 168.5L140.4 166.7L142 164.5L143.3 162.1L144.4 159.5L145.2 156.7L145.8 153.6L146.2 150.4" />
+            <path class="wirehead" d="M141.1 157.8L146.2 150.4L149.6 158.7" />
+            <circle class="dot kept" cx="142.4" cy="163.8" r="6.5" />
+            <polygon class="f fb" points="187,200 214,213.5 214,197.5 187,184" />
+            <polygon class="f fa" points="241,200 214,213.5 214,197.5 241,184" />
+            <polygon class="f ft" points="214,170.5 241,184 214,197.5 187,184" />
+            <polygon class="f fb" points="187,184 214,197.5 214,181.5 187,168" />
+            <polygon class="f fa" points="241,184 214,197.5 214,181.5 241,168" />
+            <polygon class="f ft" points="214,154.5 241,168 214,181.5 187,168" />
+            <polygon class="f fb" points="187,168 214,181.5 214,165.5 187,152" />
+            <polygon class="f fa" points="241,168 214,181.5 214,165.5 241,152" />
+            <polygon class="f ft" points="214,138.5 241,152 214,165.5 187,152" />
+            <polygon class="gp fb" points="187,152 214,165.5 214,149.5 187,136" />
+            <polygon class="gp fa" points="241,152 214,165.5 214,149.5 241,136" />
+            <polygon class="gp ft" points="214,122.5 241,136 214,149.5 187,136" />
+            <path class="cl" d="M214 88.5L253 108L214 127.5L175 108Z" />
+            <path class="cl" d="M124 161L164.5 170.8" />
+            <path class="wirehead" d="M157.8 164.7L164.5 170.8L155.8 173.1" />
+          </g>
+          <text class="call2" x="188" y="115.5" text-anchor="middle">upright level</text>
+          <text class="call2" x="24" y="246" text-anchor="start">push along</text>
+          <text class="call2" x="24" y="264" text-anchor="start">the swing</text>
+          <g class="lab-g">
+            <text class="nm rust" x="160" y="312" text-anchor="middle">Push along the swing</text>
+            <text class="sy" x="160" y="336" text-anchor="middle">each pass adds one block</text>
+            <g class="ic" transform="translate(97.9 348) scale(1)">
+              <path class="a" d="M5 20h8M5 16h8M5 12h8" />
+              <path class="r" d="M17 18V6M14 9l3-3 3 3" />
+            </g>
+            <text class="vd rust" x="127.9" y="366">Energy pump</text>
+          </g>
+        </svg>

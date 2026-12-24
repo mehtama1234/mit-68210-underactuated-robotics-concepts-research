@@ -1,0 +1,59 @@
+<svg class="iso iso-c" viewBox="0 60 320 320" role="img" aria-label="Two lanes on a slab. In the top lane one long aim from the start: a dotted line and a rust line that starts a little off drift far apart at the end. In the bottom lane pinned checkpoints joined by dotted links, with a ripple around one pin that stays between its neighbours." focusable="false">
+          <defs>
+            <pattern id="mit68210-3-hc39254" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line class="hatch" x1="0" y1="0" x2="0" y2="6" />
+            </pattern>
+          </defs>
+          <g class="sc">
+            <polygon class="shadow" fill="url(#mit68210-3-hc39254)" points="160,130 318,205 160,287 2,205" />
+            <polygon class="slab fb" points="10,191 160,266 160,273 10,198" />
+            <polygon class="slab fa" points="310,191 160,266 160,273 310,198" />
+            <polygon class="slab ft" points="160,116 310,191 160,266 10,191" />
+            <path class="cl" d="M145 141.5L274 191" />
+            <path class="bar" d="M145 141.5L241 207.5" />
+            <polygon class="f fb" points="133,141.5 142,146 142,136 133,131.5" />
+            <polygon class="f fa" points="154,140 142,146 142,136 154,130" />
+            <polygon class="f ft" points="145,125.5 154,130 142,136 133,131.5" />
+            <circle class="dot off" cx="274" cy="191" r="4" />
+            <circle class="dot kept" cx="241" cy="207.5" r="5" />
+            <path class="cl" d="M73 177.5L109 186.5" />
+            <path class="cl" d="M109 186.5L121 207.5" />
+            <path class="cl" d="M121 207.5L160 215" />
+            <path class="cl" d="M160 215L178 233" />
+            <polygon class="f fb" points="67,177.5 73,180.5 73,150.5 67,147.5" />
+            <polygon class="f fa" points="79,177.5 73,180.5 73,150.5 79,147.5" />
+            <polygon class="f ft" points="73,144.5 79,147.5 73,150.5 67,147.5" />
+            <circle class="dot" cx="73" cy="143.5" r="4.2" />
+            <polygon class="f fb" points="103,186.5 109,189.5 109,159.5 103,156.5" />
+            <polygon class="f fa" points="115,186.5 109,189.5 109,159.5 115,156.5" />
+            <polygon class="f ft" points="109,153.5 115,156.5 109,159.5 103,156.5" />
+            <circle class="dot" cx="109" cy="152.5" r="4.2" />
+            <polygon class="gp fb" points="115,207.5 121,210.5 121,180.5 115,177.5" />
+            <polygon class="gp fa" points="127,207.5 121,210.5 121,180.5 127,177.5" />
+            <polygon class="gp ft" points="121,174.5 127,177.5 121,180.5 115,177.5" />
+            <circle class="dot kept" cx="121" cy="173.5" r="4.2" />
+            <polygon class="f fb" points="154,215 160,218 160,188 154,185" />
+            <polygon class="f fa" points="166,215 160,218 160,188 166,185" />
+            <polygon class="f ft" points="160,182 166,185 160,188 154,185" />
+            <circle class="dot" cx="160" cy="181" r="4.2" />
+            <polygon class="f fb" points="172,233 178,236 178,206 172,203" />
+            <polygon class="f fa" points="184,233 178,236 178,206 184,203" />
+            <polygon class="f ft" points="178,200 184,203 178,206 172,203" />
+            <circle class="dot" cx="178" cy="199" r="4.2" />
+            <path class="cl" d="M142 218L140.1 218.8L137.8 219.4L135.2 219.8L132.4 220L129.4 219.9L126.3 219.7L123.1 219.2L119.8 218.6L116.6 217.8L113.4 216.7L110.4 215.6L107.5 214.2L104.9 212.8L102.5 211.3L100.5 209.7L98.8 208.1L97.5 206.5L96.6 204.8L96.1 203.3L96.1 201.8L96.4 200.4L97.2 199.1L98.4 198L100 197L101.9 196.2L104.2 195.6L106.8 195.2L109.6 195L112.6 195.1L115.7 195.3L118.9 195.8L122.2 196.4L125.4 197.2L128.6 198.3L131.6 199.4L134.5 200.8L137.1 202.2L139.5 203.7L141.5 205.3L143.2 206.9L144.5 208.5L145.4 210.2L145.9 211.7L145.9 213.2L145.6 214.6L144.8 215.9L143.6 217L142 218" />
+          </g>
+          <text class="call2" x="213.5" y="122.2" text-anchor="middle">one long aim</text>
+          <text class="call2" x="304" y="262" text-anchor="end">a small nudge</text>
+          <text class="call2" x="304" y="280" text-anchor="end">ends far off</text>
+          <text class="call2" x="16" y="262" text-anchor="start">pinned checkpoints</text>
+          <text class="call2" x="16" y="280" text-anchor="start">stays local</text>
+          <g class="lab-g">
+            <text class="nm rust" x="160" y="312" text-anchor="middle">Pins, not one aim</text>
+            <text class="sy" x="160" y="336" text-anchor="middle">a nudge stays local</text>
+            <g class="ic" transform="translate(85.6 348) scale(1)">
+              <path class="a" d="M12 21v-9" />
+              <path class="rf" d="M9.5 8.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0" />
+            </g>
+            <text class="vd rust" x="115.6" y="366">Checkpoint pin</text>
+          </g>
+        </svg>
