@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robots With Fewer Motors Than Motions Succeed by Shaping Natural Physics — Whitepaper</title>
+  <style>
+  @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+    :root {
+      --bg: #f4ede1; --surface: #fbf8f2; --surface-alt: #ece4d5; --line: #dccfba;
+      --ink: #211a16; --muted: #54493f; --line-strong: #8f7d69; --espresso: #3a2e26;
+      --sand: #e3b98f; --accent: #9b4019; --rust: #9b4019;
+      --font-display: 'Fraunces', Georgia, serif; --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    h1 em, h2 em { font-style: italic; color: #9b4019; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background-color: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.68; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; padding: 0; background-color: var(--bg); }
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(244, 237, 225, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .topbar-brand { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .topbar-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .btn-print { font-family: var(--font-body); font-size: 0.82rem; font-weight: 600; color: #f4ede1; background-color: var(--espresso); border: 1px solid var(--espresso); padding: 0.42rem 0.9rem; border-radius: 6px; cursor: pointer; }
+    .btn-print:hover { background-color: var(--rust); border-color: var(--rust); }
+    .btn-link { font-family: var(--font-body); font-size: 0.82rem; font-weight: 500; color: var(--espresso); text-decoration: none; padding: 0.4rem 0.75rem; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-alt); }
+    .btn-link:hover { border-color: var(--rust); color: var(--rust); }
+    .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.75rem 5rem; }
+    .hero { border-bottom: 2px solid var(--espresso); padding-bottom: 2rem; margin-bottom: 2.25rem; }
+    .kicker { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); margin-bottom: 0.75rem; }
+    h1 { font-family: var(--font-display); font-size: clamp(2.0rem, 4vw, 2.85rem); line-height: 1.12; font-weight: 700; color: var(--espresso); margin: 0 0 1rem 0; letter-spacing: -0.015em; }
+    .subtitle { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.48; color: var(--muted); margin: 0 0 1.4rem 0; max-width: 820px; }
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 0.65rem 1.5rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); background: var(--surface-alt); border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 1rem; }
+    .meta-strip strong { color: var(--espresso); }
+    .abstract-box { background: var(--surface-alt); border-left: 4px solid var(--rust); padding: 1.25rem 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2.25rem; }
+    .abstract-box h2 { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 0.5rem 0; border: none; padding: 0; }
+    .abstract-box p { margin: 0; font-size: 0.98rem; color: var(--ink); }
+    h2 { font-family: var(--font-display); font-size: 1.72rem; line-height: 1.22; color: var(--espresso); margin: 3rem 0 1rem 0; padding-bottom: 0.45rem; border-bottom: 1px solid var(--line-strong); }
+    p { margin: 0 0 1rem 0; }
+    ol { margin: 0 0 1.2rem 0; padding-left: 1.4rem; }
+    li + li { margin-top: 0.55rem; }
+    code { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-alt); padding: 0.12em 0.36em; border-radius: 4px; color: var(--espresso); border: 1px solid var(--line); }
+    figure.visual-block { margin: 2rem 0 2.5rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(33, 26, 22, 0.04); break-inside: avoid; page-break-inside: avoid; }
+    .visual-header { background: var(--surface-alt); border-bottom: 1px solid var(--line); padding: 0.75rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .visual-tag { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--rust); }
+    .visual-title { font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; color: var(--espresso); margin: 0; }
+    .visual-media { padding: 1rem 1.25rem 0.75rem; background: #fbf8f2; text-align: center; }
+    .visual-media svg { width: 100%; height: auto; display: block; }
+    figcaption.callout-panel { padding: 1rem 1.25rem 1.25rem; background: var(--bg); border-top: 1px solid var(--line); }
+    .callout-lead { font-size: 0.92rem; color: var(--espresso); font-weight: 600; margin-bottom: 0.65rem; }
+    .callout-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.6rem 1.15rem; }
+    .callout-list li { font-size: 0.87rem; line-height: 1.5; color: var(--ink); display: flex; gap: 0.55rem; align-items: flex-start; }
+    .num-pill { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--rust); color: #f4ede1; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; margin-top: 0.1rem; }
+    .num-pill.teal { background: var(--espresso); }
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0 2.5rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); break-inside: avoid; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th { background: var(--surface-alt); color: var(--espresso); font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--line-strong); }
+    td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    @media print {
+      @page { size: letter; margin: 0.6in 0.65in; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { font-size: 10.5pt; background: #fbf8f2; }
+      .topbar { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      figure.visual-block, .abstract-box, .table-wrap { break-inside: avoid; page-break-inside: avoid; }
+      h2 { break-after: avoid; page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">Research Whitepaper &middot; MIT 6.8210 Underactuated Robotics</div>
+    <div class="topbar-actions">
+      <a class="btn-link" href="index.html">Portal</a>
+      <a class="btn-link" href="deck.html">Slide Deck</a>
+      <a class="btn-link" href="experiments.html">Experiments</a>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">First-Principles Control Whitepaper &middot; MIT 6.8210</div>
+      <h1>Robots With Fewer Motors Than Motions Succeed by <em>Shaping Natural Physics</em> Instead of Fighting It</h1>
+      <p class="subtitle">
+        Why a robot with weak or missing joint motors can still swing upright, walk downhill, and balance multi-joint bodies when brute-force control stalls or blows up.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Primary Source:</strong> <code>raw-material/sources/mit-underactuated-toc.html</code></span>
+        <span><strong>Labs:</strong> <code>labs/lab01</code> &ndash; <code>labs/lab06</code></span>
+        <span><strong>Status:</strong> <code>draft_awaiting_meaning_review</code> &middot; <code>claims_allowed: false</code></span>
+      </div>
+    </section>
+
+    <section class="abstract-box">
+      <h2>Working With Natural Motion Instead of Canceling Gravity</h2>
+      <p>
+        Underactuated machines have fewer independent motors than degrees of motion. Brute-force position tracking fails on these machines because gravity, momentum, and joint coupling cannot be canceled directly at every instant. Across six core mechanisms from MIT 6.8210, reliable control comes from working with natural motion: pumping energy until a swing reaches upright, stabilizing locally near the target angle, certifying safe recovery sets, breaking long plans into local knot checks, avoiding dense full-state grids, and riding gravity-powered limit cycles.
+      </p>
+    </section>
+
+    <h2>Six Verified Mechanisms and Quantitative Boundaries</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Mechanism</th><th>Fundamental Limit</th><th>Verified Lab Result</th><th>Boundary Condition</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Energy-Shaping Swing-Up</strong> (<code>lab01</code>)</td><td><code>boundary_constraint</code></td><td>With motor torque capped at 35% of gravity, constant torque stalls at 38.22&deg; (172.89&deg; error); energy pumping reaches 180.0&deg; (0.0&deg; error).</td><td>Fails if joint friction drains more energy per half-swing than the motor can add.</td></tr>
+          <tr><td><strong>LQR Linearization &amp; Riccati</strong> (<code>lab02</code>)</td><td><code>feedback_or_delay</code></td><td>Gain <code>K = [4.317, 3.104]</code> brings a 10&deg; tilt to 0.0001&deg; error, but fails on a 70&deg; tilt (99.24&deg; error).</td><td>Valid only near the straight-line balance point where torque limits do not saturate.</td></tr>
+          <tr><td><strong>Direct Collocation</strong> (<code>lab03</code>)</td><td><code>feedback_or_delay</code></td><td>Over a 6 s unstable rollout (<code>lambda = 1.5</code>), single-shooting sensitivity explodes to 273.26x, while collocation keeps local coupling at 1.0375 (263.4x ratio).</td><td>Sparse time knots or sharp impacts break smooth curve assumptions between knots.</td></tr>
+          <tr><td><strong>Lyapunov Region of Attraction</strong> (<code>lab04</code>)</td><td><code>sample_support</code></td><td>Certified level set <code>V(x) &le; 0.52</code> guarantees recovery inside (<code>V = 0.36</code> converges), while outside states escape (<code>V = 4.84</code>).</td><td>Unmodeled friction, delay, or mass errors shrink the true physical recovery zone.</td></tr>
+          <tr><td><strong>Curse of Dimensionality in DP</strong> (<code>lab05</code>)</td><td><code>boundary_constraint</code></td><td>Exact 2D value iteration converges (origin 0.0, offset 4.4945), but at <code>k = 50</code> points per axis, dense grids hit the 1 GB RAM wall at <code>d = 5</code> (3.125 &times; 10^8 cells, 2.5 GB).</td><td>Only subsystem decoupling (under 20,000 cells up to <code>d = 12</code>) avoids exponential grid growth.</td></tr>
+          <tr><td><strong>Passive Dynamic Walking</strong> (<code>lab06</code>)</td><td><code>boundary_constraint</code></td><td>On a 6&deg; slope (<code>alpha = 0.35 rad</code>), zero-torque perturbations above <code>omega_min = 0.766 rad/s</code> contract by 0.585x per step back to <code>omega_* = 1.408 rad/s</code>.</td><td>Slopes of 1&deg;&ndash;2&deg; or initial speeds below <code>omega_min</code> stall on step 0.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="visual-block">
+      <div class="visual-header">
+        <span class="visual-tag">2.5D Coffee &amp; Cream Isometric + Regime Charts &middot; Labs 01, 03 &amp; 05</span>
+        <p class="visual-title">Energy-Shaping Swing-Up, Direct Collocation Stability (263.4x), and the DP Memory Wall</p>
+      </div>
+      <div class="visual-media">
+        <svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric energy pumping pendulum and collocation vs shooting sensitivity">
+          <rect x="0" y="0" width="860" height="270" fill="#fbf8f2"/>
+          <!-- Left: 2.5D Isometric Pendulum Base + Swing Arc -->
+          <polygon points="210,45 405,140 210,235 15,140" fill="#ece4d5" stroke="#dccfba"/>
+          <polygon points="175,165 210,182 210,152 175,135" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6"/>
+          <polygon points="210,182 245,165 245,135 210,152" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6"/>
+          <polygon points="210,118 245,135 210,152 175,135" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/>
+          <!-- Swing arc + rust top balance zone -->
+          <path d="M135,145 A85,85 0 1,1 285,145" fill="none" stroke="#9b4019" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <circle cx="210" cy="60" r="10" fill="#e3b98f" stroke="#9b4019" stroke-width="2"/>
+          <text x="210" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">180.0° Upright (0.0° err)</text>
+          <text x="210" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">35% Torque Cap (Constant stalls at 38.22°)</text>
+
+          <!-- Right: Collocation vs Single Shooting -->
+          <rect x="445" y="25" width="390" height="215" rx="8" fill="#f4ede1" stroke="#dccfba"/>
+          <text x="640" y="52" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="600" fill="#211a16">6s Trajectory Sensitivity (Lab 03)</text>
+          <text x="465" y="95" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Single-Shooting Rollout (lambda=1.5)</text>
+          <rect x="465" y="105" width="340" height="24" rx="4" fill="#9b4019"/>
+          <text x="465" y="146" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">273.26x blow-up</text>
+          <text x="465" y="178" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Direct Collocation (Local Knot Splines)</text>
+          <rect x="465" y="188" width="10" height="24" rx="2" fill="#3a2e26"/>
+          <text x="485" y="205" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">1.0375 (263.4x tighter)</text>
+        </svg>
+      </div>
+      <figcaption class="callout-panel">
+        <div class="callout-lead">Pump Energy Globally, Stabilize Locally, and Plan at Knots:</div>
+        <ol class="callout-list">
+          <li><span class="num-pill">1</span><span><strong>35% Torque Cap:</strong> Energy pumping swings to <code>180.0&deg;</code> where constant push stalls at <code>38.22&deg;</code>.</span></li>
+          <li><span class="num-pill teal">2</span><span><strong>263.4x Sensitivity Cut:</strong> Collocation avoids exponential shooting blow-up over unstable rollouts.</span></li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <h2>How the Six Mechanisms Fit Together</h2>
+    <ol>
+      <li><strong>Global Reach Without Full Grids:</strong> Dense dynamic programming (<code>lab05</code>) gives globally optimal rules in 2D (<code>2,500</code> cells), but collapses past <code>d = 4</code> dimensions (<code>3.125 &times; 10^8</code> cells, <code>2.5 GB</code> at <code>d = 5</code>). High-dimensional robots replace full grids with energy shaping (<code>lab01</code>) or direct collocation (<code>lab03</code>) to plan feasible paths without exponential memory growth or forward-shooting blow-up.</li>
+      <li><strong>Local Capture and Formal Safety:</strong> Once a swing or planned path enters the neighborhood of a target balance point, Riccati LQR (<code>lab02</code>) coordinates all coupled joints at once. Lyapunov level sets (<code>lab04</code>, <code>V(x) &le; 0.52</code>) then prove which continuous states around that point are guaranteed to settle back to balance rather than relying on random test runs.</li>
+      <li><strong>Zero-Torque Periodic Motion:</strong> Where static balance wastes energy fighting gravity, passive dynamic walking (<code>lab06</code>) turns forward falling into a repeating limit cycle whose step-to-step contraction (<code>0.585x</code> on a <code>6&deg;</code> slope) stabilizes motion without motors.</li>
+    </ol>
+
+    <footer>
+      <span>Primary Source: <code>raw-material/sources/mit-underactuated-toc.html</code></span>
+      <span>Review Gate: <code>draft_awaiting_meaning_review</code> &middot; <code>claims_allowed: false</code></span>
+    </footer>
+  </main>
+</body>
+</html>

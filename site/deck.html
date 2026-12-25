@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Underactuated Robots Master Gravity and Momentum Through Six Core Control Mechanisms — Deck</title>
+<style>
+  @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+  :root {
+    --bg: #f4ede1; --surface: #fbf8f2; --surface-alt: #ece4d5; --line: #dccfba;
+    --ink: #211a16; --muted: #54493f; --line-strong: #8f7d69; --espresso: #3a2e26;
+    --sand: #e3b98f; --accent: #9b4019; --rust: #9b4019; --teal: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10); --teal-soft: rgba(143, 125, 105, 0.10);
+    --font-display: 'Fraunces', Georgia, serif; --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em { font-style: italic; color: #9b4019; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); height: 100%; }
+  .deck-chrome { position: fixed; top: 0; left: 0; right: 0; height: 52px; background: var(--surface-alt); border-bottom: 1.5px solid var(--line-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 40; gap: 12px; }
+  .chrome-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .chrome-brand { font: 700 0.95rem/1.1 var(--font-display); color: var(--espresso); white-space: nowrap; }
+  .chrome-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chrome-links a { font: 600 12px/1 var(--font-body); color: var(--muted); text-decoration: none; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls { display: flex; align-items: center; gap: 8px; }
+  .btn { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--espresso); font: 600 12px/1 var(--font-body); padding: 7px 11px; border-radius: 7px; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter { font: 600 12px/1 var(--font-mono); color: var(--espresso); padding: 0 6px; min-width: 68px; text-align: center; }
+  .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
+  .progress-fill { height: 100%; background: var(--accent); width: 14.28%; transition: width 180ms ease; }
+  .stage { padding: 68px 24px 24px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .slide { display: none; width: 100%; max-width: 1200px; min-height: 600px; background: var(--surface); border: 1.5px solid var(--line-strong); border-top: 5px solid var(--accent); border-radius: 12px; padding: 28px 34px 24px; box-shadow: 0 10px 30px rgba(33, 26, 22, 0.06); flex-direction: column; justify-content: space-between; gap: 16px; }
+  .slide.active { display: flex; }
+  .slide-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .eyebrow { font: 700 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 5px; }
+  .slide h1, .slide h2 { margin: 0; font-family: var(--font-display); color: var(--espresso); line-height: 1.18; }
+  .slide h1 { font-size: clamp(1.75rem, 2.8vw, 2.35rem); }
+  .slide h2 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); }
+  .dek { margin: 6px 0 0; color: var(--muted); font-size: 0.96rem; line-height: 1.45; max-width: 78ch; }
+  .limit-pill { font: 700 11px/1 var(--font-mono); text-transform: uppercase; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--teal); background: var(--teal-soft); color: var(--espresso); white-space: nowrap; }
+  .limit-pill--copper { border-color: var(--rust); background: var(--accent-soft); color: var(--rust); }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; flex: 1; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; }
+  .card--accent { border-left: 4px solid var(--accent); }
+  .card--teal { border-left: 4px solid var(--teal); }
+  .card h3 { margin: 0 0 6px; font: 700 0.96rem/1.25 var(--font-display); color: var(--espresso); }
+  .card p, .card li { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--ink); }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 4px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
+  .kpi { background: var(--surface-alt); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; }
+  .kpi span { display: block; font: 600 10.5px/1.2 var(--font-mono); text-transform: uppercase; color: var(--muted); }
+  .kpi strong { display: block; margin-top: 4px; font: 700 1.18rem/1.15 var(--font-mono); color: var(--espresso); }
+  .kpi strong.copper { color: var(--rust); }
+  .visual-box { background: var(--surface-alt); border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+  .visual-box svg { width: 100%; height: auto; display: block; background: #fbf8f2; border: 1px solid var(--line); border-radius: 6px; }
+  .slide-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; font: 500 11.5px/1.2 var(--font-mono); color: var(--muted); }
+  .overview-overlay { display: none; position: fixed; inset: 55px 0 0 0; background: rgba(244, 237, 225, 0.97); z-index: 35; padding: 24px; overflow-y: auto; }
+  .overview-overlay.open { display: block; }
+  .overview-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .ov-card { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 9px; padding: 12px 14px; cursor: pointer; text-align: left; }
+  .ov-card:hover, .ov-card.current { border-color: var(--accent); }
+  .ov-card small { font: 700 10.5px/1 var(--font-mono); color: var(--rust); text-transform: uppercase; }
+  .ov-card h4 { margin: 5px 0 4px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .ov-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .notes-drawer { display: none; position: fixed; left: 20px; right: 20px; bottom: 14px; max-width: 1200px; margin: 0 auto; background: var(--espresso); color: var(--bg); border-radius: 10px; padding: 14px 18px; z-index: 45; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer header { display: flex; justify-content: space-between; align-items: center; font: 700 11px/1 var(--font-mono); text-transform: uppercase; color: #f4ede1; margin-bottom: 6px; }
+  .notes-drawer p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 900px) { .grid-2-eq { grid-template-columns: 1fr; } .slide { padding: 18px; min-height: auto; } }
+  @media print {
+    @page { size: landscape; margin: 0.4in; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fbf8f2; height: auto; }
+    .deck-chrome, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide { display: flex !important; box-shadow: none; border: 1.5px solid #8f7d69; min-height: 6.7in; max-width: none; margin: 0; break-inside: avoid; page-break-after: always; }
+    .slide:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <span class="chrome-brand">Conference Deck &middot; MIT 6.8210 Underactuated Robotics</span>
+    <nav class="chrome-links" aria-label="Course pages">
+      <a href="index.html">Portal</a>
+      <a href="learn.html">Workbench</a>
+      <a href="whitepaper.html">Whitepaper</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button type="button" class="btn" id="btn-prev">&larr; Prev</button>
+    <span class="slide-counter" id="slide-counter">1 / 7</span>
+    <button type="button" class="btn" id="btn-next">Next &rarr;</button>
+    <button type="button" class="btn" id="btn-grid">Map (G)</button>
+    <button type="button" class="btn" id="btn-notes">Notes (N)</button>
+    <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main class="stage">
+  <section class="slide active" data-title="Fewer Motors Than Joints Can Still Reach Every Goal" data-notes="Why standard motor controllers fail on underactuated robots, and what six physical principles replace brute-force force.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">MIT 6.8210 &middot; Underactuated Robotics</p>
+        <h1>Underactuated Robots Master <em>Gravity and Momentum</em> Through Six Core Control Mechanisms</h1>
+        <p class="dek">Why do standard motor controllers fail on underactuated robots, and what six physical principles replace brute-force torque?</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">6 Verified Labs</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Why Fewer Motors Than Joints Can Still Reach Every Goal</h3>
+        <p>Underactuated robots have fewer motors than moving axes, so controllers must guide natural dynamics rather than overpowering gravity at every instant.</p>
+        <ul>
+          <li>Energy-shaping swing-up &amp; Riccati LQR balance</li>
+          <li>Direct collocation &amp; Lyapunov recovery zones</li>
+          <li>Subsystem decoupling &amp; passive dynamic walking</li>
+        </ul>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric pendulum">
+          <polygon points="250,35 455,130 250,225 45,130" fill="#ece4d5" stroke="#dccfba"/>
+          <polygon points="215,155 250,172 250,142 215,125" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6"/>
+          <polygon points="250,172 285,155 285,125 250,142" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6"/>
+          <polygon points="250,108 285,125 250,142 215,125" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/>
+          <path d="M175,135 A78,78 0 1,1 325,135" fill="none" stroke="#9b4019" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <circle cx="250" cy="57" r="10" fill="#e3b98f" stroke="#9b4019" stroke-width="2"/>
+          <text x="250" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">Shape Motion, Don't Fight Gravity</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Source: <code>docs/DECK.md</code></span><span>1 / 7</span></div>
+  </section>
+
+  <section class="slide" data-title="Weak Motors Swing Upright by Pumping Energy" data-notes="Lab 01: 35% torque cap stalls at 38.22 deg under constant push; energy pumping reaches 180.0 deg.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Energy Shaping &middot; Lab 01</p>
+        <h2>Weak Motors Swing Upright by Pumping Energy</h2>
+        <p class="dek">A motor capped at <code>35%</code> of peak gravity torque cannot hold a pendulum sideways, stalling at <code>38.22&deg;</code>.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Constant Push vs. Velocity-Aligned Pumping</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>Constant Torque</span><strong class="copper">38.22&deg; (172.89&deg; err)</strong></div>
+          <div class="kpi"><span>Energy Pumping</span><strong>180.0&deg; (0.0&deg; err)</strong></div>
+        </div>
+        <p style="margin-top:12px;">Pushing in the direction of velocity (<code>u = -k_e * theta_dot * (E - E_d)</code>) adds mechanical energy each pass until the swing reaches upright.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Energy pumping angle comparison">
+          <text x="30" y="55" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Constant 35% Torque</text>
+          <rect x="30" y="65" width="76" height="24" rx="3" fill="#9b4019"/><text x="115" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">Stalls at 38.22&deg;</text>
+          <text x="30" y="135" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Energy-Shaping Pump</text>
+          <rect x="30" y="145" width="360" height="24" rx="3" fill="#3a2e26"/><text x="398" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">180.0&deg;</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 01 &middot; Swing-Up Control</span><span>2 / 7</span></div>
+  </section>
+
+  <section class="slide" data-title="Linear Feedback Balances Coupled Joints Near Equilibrium" data-notes="Lab 02: LQR gain K=[4.317, 3.104] settles 10 deg to 0.0001 deg, fails at 70 deg (99.24 deg err).">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Riccati LQR &middot; Lab 02</p>
+        <h2>Linear Feedback Balances Coupled Joints Near Equilibrium</h2>
+        <p class="dek">Separate single-joint loops fight each other on coupled multi-joint bodies, while linearizing yields one coordinated gain <code>K = [4.317, 3.104]</code>.</p>
+      </div>
+      <span class="limit-pill">feedback_or_delay</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--teal">
+        <h3>Local Basin Validity</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>10&deg; Tilt</span><strong>0.0001&deg; error</strong></div>
+          <div class="kpi"><span>70&deg; Tilt</span><strong class="copper">99.24&deg; error</strong></div>
+        </div>
+        <p style="margin-top:12px;">Valid only near the straight-line balance point where straight-line approximations hold and torque limits do not saturate.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LQR 10 deg vs 70 deg error">
+          <text x="30" y="55" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">10&deg; Initial Tilt</text>
+          <rect x="30" y="65" width="6" height="24" rx="2" fill="#3a2e26"/><text x="48" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">0.0001&deg; final error</text>
+          <text x="30" y="135" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">70&deg; Initial Tilt (Outside Linear Zone)</text>
+          <rect x="30" y="145" width="350" height="24" rx="3" fill="#9b4019"/><text x="388" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">99.24&deg;</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 02 &middot; LQR Linearization</span><span>3 / 7</span></div>
+  </section>
+
+  <section class="slide" data-title="Direct Collocation Stops Unstable Planning Blow-Up" data-notes="Lab 03: Single shooting explodes to 273.26x over 6s; collocation stays at 1.0375 (263.4x ratio).">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Trajectory Optimization &middot; Lab 03</p>
+        <h2>Direct Collocation Stops Unstable Planning Blow-Up</h2>
+        <p class="dek">Forward shooting from <code>t = 0</code> amplifies early command errors exponentially on unstable systems (<code>lambda = 1.5</code>).</p>
+      </div>
+      <span class="limit-pill">feedback_or_delay</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>6s Unstable Rollout Sensitivity</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>Single Shooting</span><strong class="copper">273.26x</strong></div>
+          <div class="kpi"><span>Direct Collocation</span><strong>1.0375 (263.4x cut)</strong></div>
+        </div>
+        <p style="margin-top:12px;">Placing both states and commands at <code>N</code> knots with local spline checks keeps coupling bounded.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Single shooting vs collocation">
+          <text x="30" y="55" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Single Shooting (6s)</text>
+          <rect x="30" y="65" width="350" height="24" rx="3" fill="#9b4019"/><text x="388" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">273.26x</text>
+          <text x="30" y="135" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Direct Collocation (263.4x tighter)</text>
+          <rect x="30" y="145" width="8" height="24" rx="2" fill="#3a2e26"/><text x="48" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">1.0375</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 03 &middot; Direct Collocation</span><span>4 / 7</span></div>
+  </section>
+
+  <section class="slide" data-title="Lyapunov Level Sets Certify Continuous Recovery Zones" data-notes="Lab 04: V(x) <= 0.52 certifies recovery; V=0.36 converges, V=4.84 escapes.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Formal Stability &middot; Lab 04</p>
+        <h2>Lyapunov Level Sets Certify Continuous Recovery Zones</h2>
+        <p class="dek">Random simulation checks can miss narrow failure pockets in continuous state spaces.</p>
+      </div>
+      <span class="limit-pill">sample_support</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Certified Bowl vs. Escape</h3>
+        <p>A scalar function <code>V(x) = x^T S x</code> that strictly drops inside <code>V(x) &le; 0.52</code> proves convergence for every interior state:</p>
+        <div class="kpi-row">
+          <div class="kpi"><span>Certified Set</span><strong>V(x) &le; 0.52</strong></div>
+          <div class="kpi"><span>Inside (V = 0.36)</span><strong>Converges</strong></div>
+          <div class="kpi"><span>Outside (V = 4.84)</span><strong class="copper">Escapes</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lyapunov level set">
+          <ellipse cx="250" cy="110" rx="135" ry="70" fill="#e3b98f" fill-opacity="0.35" stroke="#9b4019" stroke-width="2" stroke-dasharray="5,4"/>
+          <ellipse cx="250" cy="110" rx="80" ry="42" fill="#fbf8f2" stroke="#3a2e26" stroke-width="2"/>
+          <circle cx="250" cy="110" r="5" fill="#3a2e26"/>
+          <text x="250" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#3a2e26">V=0.36 (Safe)</text>
+          <text x="250" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9b4019" font-weight="700">Certified Boundary V &le; 0.52</text>
+          <circle cx="420" cy="55" r="5" fill="#9b4019"/><text x="410" y="42" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9b4019">V=4.84 (Escapes)</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 04 &middot; Region of Attraction</span><span>5 / 7</span></div>
+  </section>
+
+  <section class="slide" data-title="Dense Dynamic Programming Hits a Memory Wall" data-notes="Lab 05: At k=50 points/axis, dense grids hit 1 GB RAM at d=5 (3.125e8 cells, 2.5 GB). Decoupled 2D stays under 20,000 cells up to d=12.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Curse of Dimensionality &middot; Lab 05</p>
+        <h2>Dense Dynamic Programming Hits a Memory Wall</h2>
+        <p class="dek">Grid storage scales exponentially as <code>k^d</code> when each added joint brings two state dimensions.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--teal">
+        <h3>Verified Crossover at k = 50 Points/Axis</h3>
+        <ul>
+          <li><strong>2D Value Iteration:</strong> <code>2,500</code> cells (origin <code>0.0</code>, offset <code>4.4945</code>).</li>
+          <li><strong>Dense <code>d = 5</code> Grid:</strong> Crosses 1 GB RAM (<code>3.125 &times; 10^8</code> cells, <strong><code>2.5 GB</code></strong>).</li>
+          <li><strong>Decoupled 2D Subsystems:</strong> Stay under <code>20,000</code> cells up to <code>d = 12</code>.</li>
+        </ul>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DP memory wall">
+          <text x="30" y="55" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">2D Exact Value Iteration</text>
+          <rect x="30" y="65" width="8" height="24" rx="2" fill="#3a2e26"/><text x="48" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26">2,500 cells</text>
+          <text x="30" y="135" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Dense d = 5 Grid (Hits 1 GB Wall)</text>
+          <rect x="30" y="145" width="350" height="24" rx="3" fill="#9b4019"/><text x="388" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">2.5 GB</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 05 &middot; Dynamic Programming</span><span>6 / 7</span></div>
+  </section>
+
+  <section class="slide" data-title="Passive Walking Rides Gravity-Powered Limit Cycles" data-notes="Lab 06: 6 deg slope, zero motor torque, perturbations above 0.766 rad/s contract 0.585x/step to 1.408 rad/s.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Limit-Cycle Locomotion &middot; Lab 06</p>
+        <h2>Passive Walking Rides Gravity-Powered Limit Cycles</h2>
+        <p class="dek">Static flat-footed balance burns motor power fighting gravity every millisecond.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>6&deg; Slope Zero-Torque Stability</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>Minimum Speed</span><strong>0.766 rad/s</strong></div>
+          <div class="kpi"><span>Fixed Point</span><strong>1.408 rad/s</strong></div>
+          <div class="kpi"><span>Step Contraction</span><strong>0.585x / step</strong></div>
+        </div>
+        <p style="margin-top:12px;">On a <code>6&deg;</code> slope (<code>alpha = 0.35 rad</code>), perturbations above <code>0.766 rad/s</code> contract back to <code>1.408 rad/s</code>; slopes of <code>1&deg;&ndash;2&deg;</code> stall on step <code>0</code>.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Passive walker slope and limit cycle">
+          <line x1="40" y1="60" x2="460" y2="175" stroke="#211a16" stroke-width="2.5"/>
+          <polyline points="120,82 145,45 170,96 220,109 245,72 270,123 320,136 345,99 370,150" fill="none" stroke="#9b4019" stroke-width="2.5"/>
+          <text x="250" y="195" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">6&deg; Slope: 0.585x Contraction to 1.408 rad/s</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Gate: <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</span>
+      <span>7 / 7</span>
+    </div>
+  </section>
+</main>
+
+<div class="overview-overlay" id="overview-overlay"><div class="overview-grid" id="overview-grid"></div></div>
+<aside class="notes-drawer" id="notes-drawer"><header><span id="notes-title">Speaker Notes</span><button type="button" class="btn" id="btn-close-notes" style="padding:4px 8px;">Close (N)</button></header><p id="notes-body"></p></aside>
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length; let current = 0;
+  const counterEl = document.getElementById('slide-counter'), fillEl = document.getElementById('progress-fill');
+  const overviewOverlay = document.getElementById('overview-overlay'), overviewGrid = document.getElementById('overview-grid');
+  const notesDrawer = document.getElementById('notes-drawer'), notesTitle = document.getElementById('notes-title'), notesBody = document.getElementById('notes-body');
+  const btnGrid = document.getElementById('btn-grid'), btnNotes = document.getElementById('btn-notes');
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const card = document.createElement('button'); card.type = 'button';
+      card.className = 'ov-card' + (idx === current ? ' current' : '');
+      const eyebrow = s.querySelector('.eyebrow')?.textContent || `Card ${idx + 1}`;
+      const title = s.dataset.title || `Card ${idx + 1}`;
+      const dek = s.querySelector('.dek')?.textContent || '';
+      card.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} &middot; ${eyebrow.split('·')[0]}</small><h4>${title}</h4><p>${dek.slice(0, 95)}${dek.length > 95 ? '...' : ''}</p>`;
+      card.addEventListener('click', () => { goTo(idx); toggleGrid(false); });
+      overviewGrid.appendChild(card);
+    });
+  }
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counterEl.textContent = `${current + 1} / ${total}`;
+    fillEl.style.width = `${((current + 1) / total) * 100}%`;
+    notesTitle.textContent = `Speaker Notes · ${current + 1} / ${total} (${slides[current].dataset.title || ''})`;
+    notesBody.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', `#slide-${current + 1}`);
+    if (overviewOverlay.classList.contains('open')) buildOverview();
+  }
+  function toggleGrid(force) { const open = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open'); overviewOverlay.classList.toggle('open', open); btnGrid.classList.toggle('active', open); if (open) buildOverview(); }
+  function toggleNotes(force) { const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open'); notesDrawer.classList.toggle('open', open); btnNotes.classList.toggle('active', open); }
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+  btnGrid.addEventListener('click', () => toggleGrid());
+  btnNotes.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') goTo(0);
+    else if (e.key === 'End') goTo(total - 1);
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'Escape') { toggleGrid(false); toggleNotes(false); }
+  });
+  const m = window.location.hash.match(/^#slide-(\d+)$/);
+  if (m) { const i = parseInt(m[1], 10) - 1; if (!Number.isNaN(i)) goTo(i); } else goTo(0);
+})();
+</script>
+</body>
+</html>
