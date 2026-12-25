@@ -7,6 +7,22 @@
   <link rel="stylesheet" href="kit/tokens.css">
   <link rel="stylesheet" href="reader.css">
   <link rel="stylesheet" href="art.css">
+<style id="s2s-house-kit">
+/* Sense-to-Silicon House Kit: Fraunces, Inter Tight, JetBrains Mono + Coffee & Cream */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/fraunces-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:400;font-display:swap;src:url("guide/fonts/fraunces-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/inter-tight-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url("guide/fonts/inter-tight-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url("guide/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+:root{
+  --paper:#f4ede1;--card:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--mute:#54493f;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --face-top:#fbf8f2;--face-left:#ebe3d6;--face-right:#ddd3c4;
+  --font-display:"Fraunces",Georgia,serif;--font-read:"Fraunces",Georgia,serif;
+  --font-ui:"Inter Tight",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+</style>
 </head>
 <body>
   <nav class="sd-nav">
@@ -139,7 +155,46 @@
   <p>Why does natural human walking look like controlled falling forward rather than keeping balance frozen on one flat foot?</p>
 </a></div>
     </section>
-  </main>
+  
+<section class="s2s-house-figures" id="s2s-house-figures" style="margin:2.5rem auto;max-width:1040px;padding:1.5rem;background:#fbf8f2;border:1px solid #dccfba;border-radius:8px;color:#211a16;font-family:'Inter Tight',system-ui,sans-serif;">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;border-bottom:1px solid #dccfba;padding-bottom:0.75rem;">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9b4019;">Sense-to-Silicon Visual Plate</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#54493f;">Coffee &amp; Cream · 2.5D Isometric + Domain Chart</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;align-items:start;">
+    <figure style="margin:0;padding:1rem;background:#f4ede1;border:1px solid #dccfba;border-radius:6px;">
+      <figcaption style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;color:#211a16;margin-bottom:0.5rem;">Energy-Shaping Basin & LQR Stabilization Funnel</figcaption>
+      <svg viewBox="0 0 600 245" width="100%" role="img" aria-label="Energy-Shaping Basin & LQR Stabilization Funnel" style="display:block;height:auto;">
+        <polygon points="300,34 555,148 300,224 45,148" fill="#ece4d5" stroke="#dccfba" stroke-width="1.5"/>
+        <g class="s2s-iso-block"><polygon points="75.2,157.0 115.0,180.0 115.0,138.0 75.2,115.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="115.0,180.0 144.4,163.0 144.4,121.0 115.0,138.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="104.6,98.0 144.4,121.0 115.0,138.0 75.2,115.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><text x="115.0" y="200.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="400">Bottom Well</text></g>
+    <g class="s2s-iso-block"><polygon points="185.2,147.0 225.0,170.0 225.0,102.0 185.2,79.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="225.0,170.0 254.4,153.0 254.4,85.0 225.0,102.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="214.6,62.0 254.4,85.0 225.0,102.0 185.2,79.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><text x="225.0" y="190.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="400">Swing-Up</text></g>
+    <g class="s2s-iso-block"><polygon points="291.7,133.0 335.0,158.0 335.0,68.0 291.7,43.0" fill="#ebe3d6" stroke="#9b4019" stroke-width="2.2" stroke-linejoin="round"/><polygon points="335.0,158.0 366.2,140.0 366.2,50.0 335.0,68.0" fill="#ddd3c4" stroke="#9b4019" stroke-width="2.2" stroke-linejoin="round"/><polygon points="322.9,25.0 366.2,50.0 335.0,68.0 291.7,43.0" fill="#e3b98f" stroke="#9b4019" stroke-width="2.2" stroke-linejoin="round"/><text x="335.0" y="178.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="600">LQR Basin</text></g>
+    <g class="s2s-iso-block"><polygon points="409.9,143.0 448.0,165.0 448.0,87.0 409.9,65.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="448.0,165.0 475.7,149.0 475.7,71.0 448.0,87.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="437.6,49.0 475.7,71.0 448.0,87.0 409.9,65.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><text x="448.0" y="185.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="400">Upright</text></g>
+      </svg>
+      <p style="margin:0.5rem 0 0;font-size:0.875rem;line-height:1.45;color:#54493f;">Underactuated swing-up pumps energy until the state enters the quadratic LQR region of attraction.</p>
+    </figure>
+    <figure style="margin:0;padding:1rem;background:#f4ede1;border:1px solid #dccfba;border-radius:6px;">
+      <figcaption style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;color:#211a16;margin-bottom:0.5rem;">Lyapunov Region of Attraction & Energy-Shaping Orbit</figcaption>
+      <svg viewBox="0 0 540 245" width="100%" role="img" aria-label="Lyapunov Region of Attraction & Energy-Shaping Orbit" style="display:block;height:auto;">
+        <rect x="60" y="30" width="430" height="175" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+        <line x1="60" y1="74" x2="490" y2="74" stroke="#ece4d5" stroke-width="1"/>
+        <line x1="60" y1="118" x2="490" y2="118" stroke="#ece4d5" stroke-width="1"/>
+        <line x1="60" y1="162" x2="490" y2="162" stroke="#ece4d5" stroke-width="1"/>
+        <line x1="60" y1="205" x2="490" y2="205" stroke="#211a16" stroke-width="1.5"/>
+        <line x1="60" y1="30" x2="60" y2="205" stroke="#211a16" stroke-width="1.5"/>
+        <polyline points="70,186 135,148 205,104 270,82 335,98 405,134 470,162" fill="none" stroke="#9b4019" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="270" cy="82" r="5.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="2"/>
+        <line x1="270" y1="82" x2="270" y2="205" stroke="#9b4019" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="278" y="72" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019">LQR handoff inside V(x) ≤ ρ</text>
+        <text x="275" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Angle Error θ - π (rad)</text>
+        <text x="18" y="118" text-anchor="middle" transform="rotate(-90 18 118)" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Angular Rate θ̇ (rad/s)</text>
+      </svg>
+      <p style="margin:0.5rem 0 0;font-size:0.875rem;line-height:1.45;color:#54493f;">Deterministic domain regime curve rendered in Coffee &amp; Cream with <span style="color:#9b4019;font-weight:500;">#9b4019</span> focal operating point.</p>
+    </figure>
+  </div>
+</section>
+
+</main>
 
   <footer class="sd-footer">
     <div class="sd-wrap">
