@@ -35,7 +35,7 @@
 ### Transfer Rubric
 
 - **Strong:** Computes k^d exponential grid growth and recommends switching to MPC, trajectory optimization, LQR, or approximate RL for the 10-state microgrid.
-- **Partial:** Says 10 states is too many for a grid without quantifying exponential growth or naming scalable alternatives.
+- **Partial:** Says 10 states is too many for a grid without quantifying exponential growth or naming workable alternatives.
 - **Misconception:** Thinks a faster GPU cluster can run exact dense 10D grid value iteration.
 
 ## MML Layer 3 — Precise Terms & Evidence

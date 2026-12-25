@@ -34,7 +34,7 @@
     },
     "rubric": {
       "strong": "Computes k^d exponential grid growth and recommends switching to MPC, trajectory optimization, LQR, or approximate RL for the 10-state microgrid.",
-      "partial": "Says 10 states is too many for a grid without quantifying exponential growth or naming scalable alternatives.",
+      "partial": "Says 10 states is too many for a grid without quantifying exponential growth or naming workable alternatives.",
       "misconception": "Thinks a faster GPU cluster can run exact dense 10D grid value iteration."
     },
     "precise_terms": [
