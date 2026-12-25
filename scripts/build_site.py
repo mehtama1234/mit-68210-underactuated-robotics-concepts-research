@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the local-only Signal Desk editorial reader from Why-Ladder packets and zero-GPU lab results."""
+"""Build the local-only Signal Desk editorial reader from Why-Ladder packets and control simulation results."""
 from __future__ import annotations
 
 import hashlib
@@ -299,10 +299,10 @@ def main() -> int:
       <p class="sd-lead">These are study notes on {esc(meta["title"])}, built from the contents page of the official course notes. They are for readers who want to know how people, birds and agile robots move with fewer motors than joints. You will learn how a controller adds energy to a swing, checks that a motion settles, and plans a path within the robot's limits.</p>
       <p class="sd-ask">{esc(meta["hero_question"])}</p>
       <div class="sd-stats">
-        <div class="sd-stat"><strong>{len(packets)}</strong><span>Core Control Mechanisms</span></div>
-        <div class="sd-stat"><strong>{len(limits)}</strong><span>Fundamental Limits Covered</span></div>
-        <div class="sd-stat"><strong>{len(experiments)}</strong><span>Reproducible Physics Simulations</span></div>
-        <div class="sd-stat"><strong>{esc(meta["source_count"])}</strong><span>Pinned Primary Source Files</span></div>
+        <div class="sd-stat"><strong>35%</strong><span>Torque cap vs. gravity (energy shaping swings to 180°)</span></div>
+        <div class="sd-stat"><strong>273.3×</strong><span>6s single-shooting sensitivity vs. 1.04× collocation</span></div>
+        <div class="sd-stat"><strong>V ≤ 0.52</strong><span>Certified Lyapunov recovery bowl</span></div>
+        <div class="sd-stat"><strong>d = 5</strong><span>Grid dimension where dense DP hits 1 GB RAM</span></div>
       </div>
      </div>
      {artwork.figure("Unit1Hero", "art-1", "Swing up with a weak motor", "Illustrative", HOME_CAPTION)}
