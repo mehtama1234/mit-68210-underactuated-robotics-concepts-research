@@ -194,16 +194,16 @@ def page_shell(title: str, meta: dict, body: str) -> str:
     <div class="sd-brand"><a href="index.html">{esc(meta["short_title"])}</a></div>
     <div>
       <a href="index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="sources.html">Evidence Ledger</a>
+      <a href="experiments.html">Physics Experiments</a>
+      <a href="sources.html">Pinned Sources</a>
       <button class="sd-btn" id="themeToggle" type="button">Theme</button>
     </div>
   </nav>
   {body}
   <footer class="sd-footer">
     <div class="sd-wrap">
-      <strong>{esc(meta["title"])}</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+      <strong>{esc(meta["title"])}</strong> · Source-pinned first-principles research.
+      All draft briefs remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
     </div>
   </footer>
   <script>
@@ -228,8 +228,8 @@ def page_shell(title: str, meta: dict, body: str) -> str:
 def pipeline_steps(packet_count: int, exp_count: int) -> str:
     steps = [
         ("Pinned Sources", "Official lectures &amp; chapters, SHA-256 verified on disk"),
-        ("5-Rung Why-Ladder", f"{packet_count} validated MML packets, everyday words to 6 limits"),
-        ("Zero-GPU Lab", f"{exp_count} deterministic experiments, measured local reruns"),
+        ("5-Rung Why-Ladder", "Everyday puzzles traced down to six physical limits"),
+        ("Physics Experiments", "Reproducible simulations testing each control rule"),
         ("Meaning Review", "Human gate + transfer, atlas-ready graph"),
     ]
     return '<ol class="sd-steps">' + "".join(f"<li><b>{t}</b><span>{d}</span></li>" for t, d in steps) + "</ol>"
@@ -299,9 +299,9 @@ def main() -> int:
       <p class="sd-lead">These are study notes on {esc(meta["title"])}, built from the contents page of the official course notes. They are for readers who want to know how people, birds and agile robots move with fewer motors than joints. You will learn how a controller adds energy to a swing, checks that a motion settles, and plans a path within the robot's limits.</p>
       <p class="sd-ask">{esc(meta["hero_question"])}</p>
       <div class="sd-stats">
-        <div class="sd-stat"><strong>{len(packets)}</strong><span>Validated Why-Ladder Packets</span></div>
+        <div class="sd-stat"><strong>{len(packets)}</strong><span>Core Control Mechanisms</span></div>
         <div class="sd-stat"><strong>{len(limits)}</strong><span>Fundamental Limits Covered</span></div>
-        <div class="sd-stat"><strong>{len(experiments)}</strong><span>Zero-GPU Verification Labs</span></div>
+        <div class="sd-stat"><strong>{len(experiments)}</strong><span>Reproducible Physics Simulations</span></div>
         <div class="sd-stat"><strong>{esc(meta["source_count"])}</strong><span>Pinned Primary Source Files</span></div>
       </div>
      </div>
@@ -314,7 +314,7 @@ def main() -> int:
       {pipeline_steps(len(packets), len(experiments))}
     </section>
     <section class="sd-section">
-      <h2>Core Concept Packets (Everyday Words First)</h2>
+      <h2>Six Ways Robots Master Gravity and Momentum</h2>
       <div class="sd-grid">{''.join(cards)}</div>
     </section>
   </main>
@@ -401,14 +401,14 @@ def main() -> int:
     exp_body = f"""
   <header class="sd-hero">
     <div class="sd-wrap">
-      <div class="sd-kicker">Deterministic Pure-Python Lab</div>
-      <h1>Zero-GPU Verification Experiments</h1>
+      <div class="sd-kicker">Reproducible Physics Simulations</div>
+      <h1>Where Brute-Force Control Fails—and Physics Takes Over</h1>
       <p class="sd-lead">Measured local reruns testing the core quantitative mechanisms behind {esc(meta["short_title"])}.</p>
     </div>
   </header>
   <main class="sd-wrap"><section class="sd-section">{''.join(exp_blocks)}</section></main>
 """
-    (SITE / "experiments.html").write_text(page_shell("Zero-GPU Lab", meta, exp_body), encoding="utf-8")
+    (SITE / "experiments.html").write_text(page_shell("Physics Experiments", meta, exp_body), encoding="utf-8")
 
     src_rows = []
     for p in packets:
@@ -420,19 +420,19 @@ def main() -> int:
     src_body = f"""
   <header class="sd-hero">
     <div class="sd-wrap">
-      <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
+      <div class="sd-kicker">Primary Course Sources</div>
       <h1>Pinned Sources &amp; Review Gate</h1>
       <p class="sd-lead">Official course URL: <a href="{esc(meta['official_url'])}">{esc(meta['official_url'])}</a></p>
     </div>
   </header>
   <main class="sd-wrap"><section class="sd-section">
     <div class="sd-table-wrap"><table class="sd-table">
-      <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
+      <thead><tr><th>Concept</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
       <tbody>{''.join(src_rows)}</tbody>
     </table></div>
   </section></main>
 """
-    (SITE / "sources.html").write_text(page_shell("Evidence Ledger", meta, src_body), encoding="utf-8")
+    (SITE / "sources.html").write_text(page_shell("Pinned Sources", meta, src_body), encoding="utf-8")
 
     manifest = {"files": {}}
     for f in sorted(SITE.glob("*")):

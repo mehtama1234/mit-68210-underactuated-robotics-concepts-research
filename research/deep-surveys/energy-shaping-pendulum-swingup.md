@@ -1,6 +1,6 @@
 # Torque-Limited Swings Reach Upright Only by Pumping Natural Energy
 
-- **Repository:** `mit-68210-underactuated-robotics-concepts-research`
+- **Course:** MIT 6.8210 Underactuated Robotics
 - **Topic Slug:** `energy-shaping-pendulum-swingup`
 - **Primary Source:** `raw-material/sources/mit-underactuated-toc.html` (SHA-256: `1079c237088e43b94fa75d31f4cb71a6eb65d1027718bfcfea813ff005791985`, `selected_sections_read`)
 - **Promoted From:** `analysis/why-ladder/energy-shaping-pendulum-swingup.json`

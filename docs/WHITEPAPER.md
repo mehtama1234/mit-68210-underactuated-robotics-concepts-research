@@ -1,6 +1,6 @@
 # Robots With Fewer Motors Than Motions Succeed by Shaping Natural Physics Instead of Fighting It
 
-- **Repository:** `mit-68210-underactuated-robotics-concepts-research`
+- **Course:** MIT 6.8210 Underactuated Robotics — First-Principles Control & Dynamics
 - **Primary Source:** `raw-material/sources/mit-underactuated-toc.html` (SHA-256: `1079c237088e43b94fa75d31f4cb71a6eb65d1027718bfcfea813ff005791985`, `selected_sections_read`)
 - **Lab Verification Source:** `data/exports/lab-verification-results.json`
 - **review_status:** `draft_awaiting_meaning_review`

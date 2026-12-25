@@ -1,16 +1,16 @@
 {
   "files": {
     "art.css": "93dca82778b28e5694c1b47e7b9e58f1e49f99412e8d53d26515a5d4d573becd",
-    "experiments.html": "a16b47d27be4e4247c754aa79787891a73a3a8c23cc78886f9ed65d228fa5cb3",
-    "index.html": "c3bffeffdbfccd18eab9a8783484f327711ae659aedb0a0650fbd2771b9a17e2",
-    "learn.html": "fbae22b67acab47b688fb518adfedecd5f7f4fb0fc58834ddf085dc7aa457573",
-    "packet-curse-of-dimensionality-dynamic-programming.html": "bfd9481acefd6e52e715ccf519be058b0eb7ecd0fdf6cbf6d054010b55cb5fa0",
-    "packet-direct-collocation-trajectory-optimization.html": "47bee5082d665096d037836bf694569b627430ae78395f94ed1f52350d04c715",
-    "packet-energy-shaping-pendulum-swingup.html": "22876f2043303076a22203c7808c3f51e97f3706f6fc19efb99011342fd7fffa",
-    "packet-lqr-linearization-and-riccati-feedback.html": "85df047421b22a10709cbf4d08db38b1fb9231cac4df9a5d4898f3d23cfa4e2e",
-    "packet-lyapunov-region-of-attraction.html": "6ce8a11b082a7fca60f0cdf81aa7e41a2b7de909d48c4305b22ef092766cb3b7",
-    "packet-passive-dynamic-walking-limit-cycles.html": "57c3466134501cb4bf183e643d90412d75cee929d36c043d033c88d30b8b49c9",
+    "experiments.html": "e642a91dcde16262e0d502bd5b09b148e4f692ea9b0e565cc03cc06faa562e56",
+    "index.html": "f3607759242d78c9cff16860bb82ea1bdda4174aa4e9cf6e56f1c8dddc97330c",
+    "learn.html": "e2bf97d5719f3783c4f6a4a0804c38ed399da64883105d1d4c63e3c0f91db577",
+    "packet-curse-of-dimensionality-dynamic-programming.html": "325eab982c49de004fc47c821bf0f21097e60c83803519b8f196cb4b43ce049c",
+    "packet-direct-collocation-trajectory-optimization.html": "5d494b4cb4836e3bd85e9cbb18dbaafcc8cef94e63154664f080b065074115a7",
+    "packet-energy-shaping-pendulum-swingup.html": "08c82acfab21eadffb84a9f96e64607cd36c55c8831e523031ce9d10478a7aa1",
+    "packet-lqr-linearization-and-riccati-feedback.html": "4c3ca72f909cb066aec545b35cff7ad7dd9883c431e10ce86319c9da7f7aa6b9",
+    "packet-lyapunov-region-of-attraction.html": "20d4cbb55750fc5fd625445851e2c2c122e45a18f98c97987e12ffaddd6065ce",
+    "packet-passive-dynamic-walking-limit-cycles.html": "550a5ef9ed6b748598c7428ddb52ff882786b22eb39f7028599eda7c83168fb2",
     "reader.css": "e92eb9b371b96c5052d433b06ce34f427a025285075b76191198477a15da5e84",
-    "sources.html": "c747a4cad7240c43b1ade25a4266558ebb7f46ada2047e2d664abd464090b72a"
+    "sources.html": "ad730f2aa3450216c0a97710241be5c28b61c4bbc5b49ab63036f97d149b5a94"
   }
 }

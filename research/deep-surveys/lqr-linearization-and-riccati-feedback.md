@@ -1,6 +1,6 @@
 # Linear Feedback Balances Coupled Joints Only Near the Target Angle
 
-- **Repository:** `mit-68210-underactuated-robotics-concepts-research`
+- **Course:** MIT 6.8210 Underactuated Robotics
 - **Topic Slug:** `lqr-linearization-and-riccati-feedback`
 - **Primary Source:** `raw-material/sources/mit-underactuated-robotics-concepts-research` -> `raw-material/sources/mit-underactuated-toc.html` (SHA-256: `1079c237088e43b94fa75d31f4cb71a6eb65d1027718bfcfea813ff005791985`, `selected_sections_read`)
 - **Promoted From:** `analysis/why-ladder/lqr-linearization-and-riccati-feedback.json`
